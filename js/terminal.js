@@ -1,6 +1,5 @@
 /**
- * Interactive Developer Terminal // Ayush Thakur Portfolio
- * Emulates a developer shell (ayush_shell v2.2.0)
+ * Interactive Developer Console // AYUSH_SHELL v3.0
  */
 
 (function () {
@@ -14,194 +13,110 @@
   const commandHistory = [];
   let historyIndex = -1;
 
-  const terminalResponses = {
-    help: `
-AVAILABLE COMMANDS // AYUSH_SHELL v2.2.0:
-  • about       : Display developer identity & background
-  • skills      : List verified technical competencies
-  • projects    : Review featured systems (AURORA LEDGER, PETH, SpotOnJalgaon, AgriSmart)
-  • education   : View academic trajectory (VIT Pune, GP Jalgaon)
-  • contact     : Transmit verified social channels (GitHub, LinkedIn, Instagram)
-  • status      : Current system coordinates & operational telemetry
-  • matrix      : Execute visual hex stream
-  • clear       : Clear terminal window
-  • date        : Print current timestamp & local time
-  • theme       : Switch interface mode ('theme light', 'theme dark', 'theme toggle')
-`,
+  const responses = {
+    help: `AVAILABLE COMMANDS // AYUSH_SHELL v3.0:
+  • about       : Developer identity & creative direction
+  • skills      : Verified technical stack
+  • projects    : Featured builds (SpotOnJalgaon, AgriSmart, AURORA LEDGER, PETH)
+  • education   : Academic trajectory (VIT Pune & GP Jalgaon)
+  • experience  : Internships, hackathons & engineering activities
+  • contact     : Verified channels (GitHub, LinkedIn, Instagram, Email)
+  • theme       : Toggle Dark / Light theme ('theme dark', 'theme light')
+  • date        : Current system time
+  • clear       : Clear console output`,
 
-    about: `
-IDENTITY // AYUSH THAKUR:
-  • Role         : B.Tech Computer Science & AI Student
-  • Institute    : Vishwakarma Institute of Technology (VIT), Pune
-  • Focus Areas  : Java & Oracle Systems, Android, Full-Stack Web, Applied AI, UI/UX
-  • Philosophy   : Engineering ideas into useful digital experiences.
-`,
-
-    skills: `
-VERIFIED TECHNICAL ARSENAL:
-  [Programming]       : C, C++, Java, Python
-  [Web Engineering]   : HTML5, CSS3, JavaScript, PHP
-  [Android]           : Android Studio, Android SDK
-  [Databases]         : SQL, MySQL, Oracle Database
-  [Core Concepts]     : OOP, Data Structures & Algorithms, REST APIs, UI/UX
-  [Tools]             : Git, GitHub, VS Code
-`,
-
-    projects: `
-FEATURED ENGINEERING SYSTEMS:
-  01. AURORA LEDGER [Privacy Compliance Engine]
-      - Stack: Oracle AI Database 26ai, Java SE 11, JDBC, PL/SQL, HTML/CSS/JS
-      - Purpose: GDPR Article 17 evaluation, retention rules, legal holds, dry-run simulation & immutable audit logs.
-
-  02. PETH — Pune Metro [Audio-First Transit & Heritage AI]
-      - Stack: React 19, TypeScript, Express, Vite, @google/genai (Search + Maps + TTS)
-      - Purpose: Multilingual (EN/HI/MR), latency-aware metro companion with offline pack fallback.
-
-  03. SpotOnJalgaon [PHP Web Platform]
-      - Stack: PHP, MySQL, HTML5, CSS3, JavaScript
-      - Purpose: Local venue discovery & booking workflow (Turfs, Libraries, Halls, Gaming Zones).
-      - Live Project: https://spotonjalgaon.great-site.net/?i=1
-
-  04. AgriSmart [Android Application]
-      - Stack: Java 11, Android SDK, Volley, SQLite, Firebase
-      - Purpose: Live agro-weather, APMC mandi rates, crop & yield tools (image ML planned).
-`,
-
-    education: `
-ACADEMIC TRAJECTORY:
-  [CURRENT - PRIMARY]
-  • Degree      : B.Tech in Computer Science & Artificial Intelligence
+    about: `IDENTITY // AYUSH THAKUR:
+  • Role        : Computer Science & AI Student | Developer | Creative Technologist
   • Institute   : Vishwakarma Institute of Technology (VIT), Pune
+  • Interests   : Software Development, AI, Frontend Development, UI/UX, Creative Tech`,
 
-  [FOUNDATIONAL DIPLOMA]
-  • Qualification: Diploma in Computer Engineering @ Govt. Polytechnic, Jalgaon (2023–2026)
-  • Aggregate   : 83.18%
-  • Distinction : 150th Rank in Category — Maharashtra
-`,
+    skills: `VERIFIED TECHNICAL STACK:
+  • Languages   : C, C++, Java, Advanced Java, Python
+  • Web         : HTML5, CSS3, JavaScript, PHP, TypeScript
+  • Mobile/APIs : Android Studio, Android SDK, API Integration, Volley
+  • Databases   : SQL, MySQL, Oracle Database, PL/SQL, SQLite
+  • Foundations : OOP, DSA, UI/UX, DBMS
+  • Tools       : Git, GitHub, Firebase, VS Code`,
 
-    contact: `
-VERIFIED CHANNELS:
-  • GitHub      : https://github.com/ayush-justdev
-  • LinkedIn    : https://www.linkedin.com/in/ayush-thakur-vit/
-  • Instagram   : https://www.instagram.com/ayush._.innerverse/
-  • Location    : Pune, Maharashtra, India
-`,
+    projects: `SELECTED ENGINEERING PROJECTS:
+  01. SpotOnJalgaon [PHP / MySQL — Live Deployed]
+      - Venue discovery & reservation platform (Turfs, Libraries, Halls, Gaming Zones).
+      - Live: https://spotonjalgaon.great-site.net/?i=1
+  02. AgriSmart [Java 11 / Android SDK 34]
+      - Agro-weather, APMC mandi rates, crop & yield tools (symptom-chip lookup; ML planned).
+  03. AURORA LEDGER [Oracle 26ai / Java SE 11 — Academic Prototype]
+      - GDPR Art. 17 retention, legal holds, dry-run evaluation & immutable PL/SQL audit logs.
+  04. PETH — Pune Metro [React 19 / TypeScript / @google/genai]
+      - Audio-first multilingual (EN/HI/MR) transit & heritage hackathon prototype.`,
 
-    status: `
-SYSTEM TELEMETRY:
-  • Status      : OPERATIONAL [ONLINE]
-  • Coordinates : 18.5204° N, 73.8567° E [Pune, India]
-  • Anchor      : VIT Pune // B.Tech CS & AI
-  • Availability: Open to Internships & Collaborative Engineering Builds
-`
+    education: `ACADEMIC JOURNEY:
+  [CURRENT]
+  • B.Tech in Computer Science & Artificial Intelligence — VIT Pune
+  [FOUNDATION]
+  • Diploma in Computer Engineering — Government Polytechnic, Jalgaon (2023–2026)
+  • Aggregate: 83.18% | Distinction: 150th Rank in Category — Maharashtra`,
+
+    experience: `EXPERIENCE & ACTIVITIES:
+  • Softanic Internship Capstone : Full-stack PHP/MySQL SpotOnJalgaon platform
+  • Pune Metro Hackathon         : PETH audio-first transit & heritage companion
+  • VIT Pune Academic Systems    : AURORA LEDGER Oracle 26ai & Java SE 11 team build`,
+
+    contact: `VERIFIED CHANNELS:
+  • GitHub    : https://github.com/ayush-justdev
+  • LinkedIn  : https://www.linkedin.com/in/ayush-thakur-vit/
+  • Instagram : https://www.instagram.com/ayush._.innerverse/
+  • Email     : a2311thakur@gmail.com`
   };
-
-  function executeCommand(cmd) {
-    const rawCmd = cmd.trim();
-    const cleanCmd = rawCmd.toLowerCase();
-
-    if (!cleanCmd) return;
-
-    commandHistory.push(rawCmd);
-    historyIndex = commandHistory.length;
-
-    const userLine = document.createElement('div');
-    userLine.innerHTML = `<span style="color: var(--rgb-cyan);">ayush@vit-pune:~$</span> <span style="color: var(--text-primary);">${escapeHtml(rawCmd)}</span>`;
-    termOutput.appendChild(userLine);
-
-    if (window.SoundEngine) {
-      window.SoundEngine.action();
-    }
-
-    if (cleanCmd === 'clear') {
-      termOutput.innerHTML = '';
-      return;
-    }
-
-    if (cleanCmd === 'date') {
-      const d = new Date();
-      printOutput(`CURRENT SYSTEM TIME: ${d.toLocaleString()}`);
-      return;
-    }
-
-    if (cleanCmd === 'matrix') {
-      runMatrixEffect();
-      return;
-    }
-
-    if (cleanCmd.startsWith('theme')) {
-      const parts = cleanCmd.split(/\s+/);
-      const sub = parts[1];
-      if (window.ThemeManager) {
-        if (sub === 'light') {
-          window.ThemeManager.set('light');
-          printOutput(`[SYSTEM]: Interface switched to LIGHT MODE.`);
-        } else if (sub === 'dark') {
-          window.ThemeManager.set('dark');
-          printOutput(`[SYSTEM]: Interface switched to DARK MODE.`);
-        } else {
-          window.ThemeManager.toggle();
-          printOutput(`[SYSTEM]: Interface toggled to ${window.ThemeManager.get().toUpperCase()} MODE.`);
-        }
-      } else {
-        printOutput(`[SYSTEM]: ThemeManager unavailable.`);
-      }
-      return;
-    }
-
-    if (terminalResponses[cleanCmd]) {
-      printOutput(terminalResponses[cleanCmd]);
-    } else {
-      printOutput(`Command not recognized: '${cleanCmd}'. Type 'help' to view valid commands.`);
-    }
-
-    if (termBody) {
-      termBody.scrollTop = termBody.scrollHeight;
-    }
-  }
-
-  function printOutput(text) {
-    const outDiv = document.createElement('div');
-    outDiv.className = 'term-output';
-    outDiv.style.color = 'var(--text-secondary)';
-    outDiv.textContent = text;
-    termOutput.appendChild(outDiv);
-  }
 
   function escapeHtml(str) {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function runMatrixEffect() {
-    const matrixDiv = document.createElement('div');
-    matrixDiv.style.color = 'var(--rgb-cyan)';
-    matrixDiv.style.fontFamily = 'var(--font-mono)';
-    matrixDiv.style.fontSize = '0.8rem';
-    matrixDiv.style.margin = '0.5rem 0';
-    termOutput.appendChild(matrixDiv);
+  function printOutput(text) {
+    const out = document.createElement('div');
+    out.className = 'term-output';
+    out.textContent = text;
+    termOutput.appendChild(out);
+  }
 
-    let count = 0;
-    const interval = setInterval(() => {
-      let line = '';
-      const chars = '0123456789ABCDEF01010101XYZ';
-      for (let i = 0; i < 48; i++) {
-        line += chars[Math.floor(Math.random() * chars.length)];
-      }
-      matrixDiv.textContent = line;
-      count++;
-      if (termBody) termBody.scrollTop = termBody.scrollHeight;
+  function executeCommand(raw) {
+    const clean = raw.trim().toLowerCase();
+    if (!clean) return;
 
-      if (count > 14) {
-        clearInterval(interval);
-        matrixDiv.textContent = '>> NEURAL STREAM COMPLETED // AYUSH_SHELL STABLE.';
+    commandHistory.push(raw.trim());
+    historyIndex = commandHistory.length;
+
+    const line = document.createElement('div');
+    line.innerHTML = `<span style="color:#E62435;">ayush@vit-pune:~$</span> <span style="color:#F4F4F7;">${escapeHtml(raw.trim())}</span>`;
+    termOutput.appendChild(line);
+
+    if (window.SoundEngine) window.SoundEngine.action();
+
+    if (clean === 'clear') {
+      termOutput.innerHTML = '';
+      return;
+    }
+
+    if (clean === 'date') {
+      printOutput(`SYSTEM TIME: ${new Date().toLocaleString()}`);
+    } else if (clean.startsWith('theme')) {
+      const arg = clean.split(/\s+/)[1];
+      if (window.ThemeManager) {
+        if (arg === 'light' || arg === 'dark') window.ThemeManager.set(arg);
+        else window.ThemeManager.toggle();
+        printOutput(`Theme switched to ${window.ThemeManager.get().toUpperCase()} mode.`);
       }
-    }, 60);
+    } else if (responses[clean]) {
+      printOutput(responses[clean]);
+    } else {
+      printOutput(`Unknown command: '${clean}'. Type 'help' to list valid commands.`);
+    }
+
+    if (termBody) termBody.scrollTop = termBody.scrollHeight;
   }
 
   termInput.addEventListener('keydown', (e) => {
-    if (window.SoundEngine) {
-      window.SoundEngine.key();
-    }
+    if (window.SoundEngine) window.SoundEngine.key();
 
     if (e.key === 'Enter') {
       const val = termInput.value;
@@ -229,12 +144,11 @@ SYSTEM TELEMETRY:
     btn.addEventListener('click', () => {
       const cmd = btn.getAttribute('data-cmd');
       if (cmd) {
-        termInput.value = cmd;
         executeCommand(cmd);
         termInput.focus();
       }
     });
   });
 
-  printOutput(`>> AYUSH_SHELL v2.2.0 INITIALIZED.\n>> Environment: VIT Pune [B.Tech CS & AI]\n>> Type 'help' or click quick commands above to inspect.`);
+  printOutput(`>> AYUSH_SHELL v3.0 INITIALIZED [OBSIDIAN × SPIDER-VERSE]\n>> Type 'help' or click a command chip above.`);
 })();

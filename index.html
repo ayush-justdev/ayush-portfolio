@@ -1,1275 +1,1099 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ayush Thakur // CS &amp; AI Developer</title>
-  <meta name="description" content="Personal developer portfolio of Ayush Thakur — Computer Science & AI student at VIT Pune. Building software, Android applications, and ideas into reality.">
-  <meta name="keywords" content="Ayush Thakur, VIT Pune, Computer Science, Artificial Intelligence, Android Developer, Java, Python, C++, PHP">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#08090D">
+  <title>Ayush Thakur — Computer Science &amp; AI Developer</title>
+  <meta name="description" content="Personal developer portfolio of Ayush Thakur — B.Tech Computer Science &amp; AI student at VIT Pune building software systems, web platforms, Android apps, and applied AI.">
+  <meta name="keywords" content="Ayush Thakur, VIT Pune, Computer Science, Artificial Intelligence, Software Developer, Java, Python, C++, PHP, Android, UI/UX">
   <meta name="author" content="Ayush Thakur">
-  
-  <!-- OpenGraph / Social Meta -->
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ayush Thakur // CS &amp; AI Developer">
-  <meta property="og:description" content="Computer Science & AI student building software, Android applications, and ideas into reality.">
-  <meta name="theme-color" content="#050507">
+  <meta property="og:title" content="Ayush Thakur — Computer Science &amp; AI Developer">
+  <meta property="og:description" content="Computer Science &amp; AI Student | Developer | Creative Technologist at VIT Pune.">
 
-  <!-- Favicon SVG (Inline RGB Prism Emblem) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050507'/><polygon points='50,16 86,80 14,80' fill='none' stroke='url(%23g)' stroke-width='8'/><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2300F5FF'/><stop offset='50%25' stop-color='%238B5CF6'/><stop offset='100%25' stop-color='%23FF4ECD'/></linearGradient></defs></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308090D'/><polygon points='50,16 82,34 82,66 50,84 18,66 18,34' fill='none' stroke='%23E62435' stroke-width='5'/><line x1='50' y1='16' x2='50' y2='84' stroke='%238B5CF6' stroke-width='3'/><line x1='18' y1='34' x2='82' y2='66' stroke='%23A30F28' stroke-width='3'/><circle cx='50' cy='50' r='6' fill='%23E62435'/></svg>">
 
-  <!-- Typography Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <a href="#hero-title" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Ambient RGB Light Blooms & Cursor -->
-  <div class="ambient-rgb-blobs">
-    <div class="rgb-blob blob-1"></div>
-    <div class="rgb-blob blob-2"></div>
-    <div class="rgb-blob blob-3"></div>
-  </div>
+  <canvas id="canvas-bg" aria-hidden="true"></canvas>
+  <div class="spider-cursor" aria-hidden="true"><span class="spider-cursor-dot"></span></div>
 
-  <div class="rgb-cursor" aria-hidden="true"></div>
-  <canvas id="canvas-bg"></canvas>
-  <div class="cyber-grid-overlay" aria-hidden="true"></div>
-  <div class="scanline-overlay"></div>
-  <div class="noise-overlay"></div>
-
-  <!-- SITE HEADER / MINIMAL FROSTED HUD -->
+  <!-- SITE HEADER -->
   <header class="site-header">
     <div class="container nav-container">
-      
-      <!-- Brand Identifier -->
       <a href="#hero" class="brand" aria-label="Ayush Thakur Home">
-        <span class="brand-bracket">&lt;</span>AYUSH<span class="brand-dot">.</span>DEV<span class="brand-bracket">/&gt;</span>
-        <span class="brand-sub">VIT PUNE</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#E62435"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#8B5CF6"/>
+            <line x1="3" y1="7" x2="21" y2="17" stroke="#F4F4F7" stroke-opacity="0.7"/>
+          </svg>
+        </span>
+        <span>AYUSH<span class="brand-text-accent">.DEV</span></span>
+        <span class="brand-tag">VIT PUNE</span>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#hero" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#journey" class="nav-link">Journey</a></li>
-          <li><a href="#terminal" class="nav-link">Shell</a></li>
+          <li><a href="#journey" class="nav-link">Education</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- HUD Controls -->
       <div class="nav-actions">
-        <!-- Advance Theme Mode Toggle -->
-        <button id="theme-toggle" class="hud-btn theme-toggle-btn hud-desktop-only" title="Toggle Light / Dark UI Mode" aria-label="Toggle Theme Mode">
-          <span class="theme-icon-slot">
-            <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </span>
+        <button id="theme-toggle" type="button" class="hud-btn hud-desktop-only" aria-label="Switch UI theme">
+          <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+          </svg>
           <span class="theme-status-text">DARK</span>
         </button>
 
-        <!-- Ambient Motion Toggle (WCAG 2.2.2) -->
-        <button id="motion-toggle" class="hud-btn hud-desktop-only" title="Pause or resume background animations" aria-label="Pause background animations">
+        <button id="motion-toggle" type="button" class="hud-btn hud-desktop-only" aria-label="Pause background animations">
           <span>MOTION: <span class="motion-status">LIVE</span></span>
         </button>
 
-        <!-- SFX Synthesizer Toggle -->
-        <button id="sfx-toggle" class="hud-btn hud-desktop-only" title="Toggle audio feedback" aria-label="Toggle Sound Effects">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          </svg>
+        <button id="sfx-toggle" type="button" class="hud-btn hud-desktop-only" aria-label="Toggle sound effects">
           <span>SFX: <span class="sfx-status">OFF</span></span>
         </button>
 
-        <!-- GitHub Quick Icon -->
-        <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="hud-btn hud-desktop-only" title="GitHub Profile" aria-label="GitHub Profile">
+        <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="hud-btn hud-desktop-only" aria-label="Visit Ayush Thakur on GitHub">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
         </a>
 
-        <!-- Mobile Menu Trigger -->
-        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
-
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-nav" class="mobile-nav">
-    <a href="#hero" class="nav-link">// 00. HOME</a>
-    <a href="#about" class="nav-link">// 01. ABOUT</a>
-    <a href="#skills" class="nav-link">// 02. SKILLS</a>
-    <a href="#projects" class="nav-link">// 03. PROJECTS</a>
-    <a href="#journey" class="nav-link">// 04. JOURNEY</a>
-    <a href="#terminal" class="nav-link">// 05. SHELL</a>
-    <a href="#contact" class="nav-link">// 06. CONTACT</a>
-    <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.75rem; flex-wrap: wrap;">
-      <button id="mobile-theme-toggle" class="hud-btn theme-toggle-btn" style="flex: 1; justify-content: center;">
-        <span class="theme-icon-slot">
-          <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </span>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="#hero" class="nav-link">00 // Home</a>
+    <a href="#about" class="nav-link">01 // About</a>
+    <a href="#skills" class="nav-link">02 // Skills</a>
+    <a href="#projects" class="nav-link">03 // Projects</a>
+    <a href="#journey" class="nav-link">04 // Education</a>
+    <a href="#experience" class="nav-link">05 // Experience</a>
+    <a href="#contact" class="nav-link">06 // Contact</a>
+    <div class="mobile-hud-controls">
+      <button id="mobile-theme-toggle" type="button" class="hud-btn">
         <span class="theme-status-text">DARK</span>
       </button>
-      <button id="mobile-motion-toggle" class="hud-btn" style="flex: 1; justify-content: center;">
+      <button id="mobile-motion-toggle" type="button" class="hud-btn">
         <span>MOTION: <span class="motion-status">LIVE</span></span>
       </button>
-      <button id="mobile-sfx-toggle" class="hud-btn" style="flex: 1; justify-content: center;">
+      <button id="mobile-sfx-toggle" type="button" class="hud-btn">
         <span>SFX: <span class="sfx-status">OFF</span></span>
       </button>
     </div>
-  </div>
+  </nav>
 
-  <!-- MAIN CONTENT -->
   <main id="main-content" class="content-wrapper">
 
-    <!-- HERO SECTION // CHOREOGRAPHED INTRODUCTION -->
+    <!-- 1. HERO (MINIMAL + HERO-ONLY SUBTLE WEB) -->
     <section id="hero" class="hero-section">
-      <div class="hero-inner">
-        <h1 class="visually-hidden">Ayush Thakur — Computer Science &amp; AI Student at VIT Pune</h1>
+      <svg class="hero-web-corner" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="minimalWebGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E62435" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#A30F28" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#minimalWebGrad)" stroke-width="1">
+          <line class="web-strand" x1="360" y1="300" x2="360" y2="20"/>
+          <line class="web-strand" x1="360" y1="300" x2="560" y2="100"/>
+          <line class="web-strand" x1="360" y1="300" x2="590" y2="300"/>
+          <line class="web-strand" x1="360" y1="300" x2="560" y2="500"/>
+          <line class="web-strand" x1="360" y1="300" x2="360" y2="580"/>
+          <line class="web-strand" x1="360" y1="300" x2="140" y2="510"/>
+          <line class="web-strand" x1="360" y1="300" x2="40" y2="300"/>
+          <line class="web-strand" x1="360" y1="300" x2="140" y2="90"/>
+        </g>
+        <g stroke="url(#minimalWebGrad)" stroke-opacity="0.55" stroke-width="0.9" fill="none">
+          <path class="web-strand" d="M360 220 Q405 244 420 236 Q430 270 442 300 Q430 330 420 364 Q405 356 360 380 Q315 356 298 366 Q288 330 276 300 Q288 270 298 234 Q315 244 360 220 Z"/>
+          <path class="web-strand" d="M360 120 Q455 170 490 152 Q512 225 535 300 Q512 375 490 448 Q455 430 360 480 Q265 430 225 452 Q202 375 178 300 Q202 225 225 148 Q265 170 360 120 Z"/>
+          <path class="web-strand" d="M360 40 Q495 110 546 106 Q568 205 586 300 Q568 395 546 494 Q495 490 360 560 Q215 485 154 495 Q110 395 72 300 Q110 205 154 105 Q215 115 360 40 Z"/>
+        </g>
+        <circle cx="360" cy="300" r="3.5" fill="#E62435"/>
+      </svg>
 
-        <!-- Step 2: Availability / Developer Status Indicator -->
-        <div class="hero-eyebrow hero-step-status">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>AVAILABLE FOR INTERNSHIPS &amp; BUILDS · VIT PUNE</span>
-        </div>
-
-        <!-- Step 3: Path Drawing SVG Name Centerpiece -->
-        <div class="path-drawing-container" title="Click to replay path drawing">
-          <div class="hero-name-ambient-glow" aria-hidden="true"></div>
-
-          <svg
-            class="path-drawing-svg"
-            viewBox="0 0 1020 175"
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden="true"
-          >
+      <!-- Miles Morales-Inspired Swinging Side Illustration -->
+      <div class="hero-swinger" id="hero-swinger" aria-hidden="true">
+        <div class="hero-swinger-rig">
+          <div class="hero-swinger-glow"></div>
+          <svg class="hero-swinger-svg" viewBox="0 0 280 500" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="rgb-name-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00F5FF"/>
-                <stop offset="25%" stop-color="#3B82F6"/>
-                <stop offset="50%" stop-color="#8B5CF6"/>
-                <stop offset="75%" stop-color="#D946EF"/>
-                <stop offset="100%" stop-color="#FF4ECD"/>
+              <linearGradient id="swingerWebGrad" x1="145" y1="0" x2="145" y2="202" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F4F4F7" stop-opacity="0.1"/>
+                <stop offset="50%" stop-color="#F4F4F7" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#E62435" stop-opacity="0.9"/>
               </linearGradient>
-
-              <filter id="path-glow-filter" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
+              <linearGradient id="swingerSuitDark" x1="90" y1="200" x2="185" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E2233"/>
+                <stop offset="48%" stop-color="#0E1018"/>
+                <stop offset="100%" stop-color="#07080D"/>
+              </linearGradient>
+              <linearGradient id="swingerHoodie" x1="106" y1="238" x2="160" y2="322" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#222638"/>
+                <stop offset="60%" stop-color="#12141E"/>
+                <stop offset="100%" stop-color="#0A0B11"/>
+              </linearGradient>
+              <linearGradient id="swingerCrimsonRim" x1="100" y1="210" x2="160" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E62435"/>
+                <stop offset="100%" stop-color="#A30F28"/>
+              </linearGradient>
+              <linearGradient id="swingerVioletRim" x1="172" y1="215" x2="132" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#542B91" stop-opacity="0.28"/>
+              </linearGradient>
             </defs>
 
-            <text
-              x="50%"
-              y="54%"
-              text-anchor="middle"
-              dominant-baseline="central"
-              stroke="url(#rgb-name-gradient)"
-              stroke-width="2.6"
-              fill="rgba(255, 255, 255, 0.04)"
-              filter="url(#path-glow-filter)"
-              font-family="'Outfit', 'Space Grotesk', sans-serif"
-              font-size="80"
-              font-weight="800"
-              letter-spacing="0.06em"
-            >AYUSH THAKUR</text>
+            <!-- Primary Silk Web Line Anchored at Top -->
+            <line x1="145" y1="0" x2="145" y2="200" stroke="url(#swingerWebGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="146.5" y1="26" x2="146.5" y2="198" stroke="#8B5CF6" stroke-opacity="0.34" stroke-width="0.9"/>
+
+            <!-- Spider-Sense Reaction Arcs (on hover or trigger) -->
+            <g class="hero-swinger-sense">
+              <path d="M92 216 L78 208 L86 199 L70 193" stroke="#E62435" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 236 L74 234 L80 225 L64 223" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M162 212 L175 203 L168 195 L182 188" stroke="#E62435" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Back Extended Leg (Sculpted Quad + Tapered Calf + Sneaker) -->
+            <g class="swinger-leg-back">
+              <path d="M142 308 C156 320, 174 342, 174 358 C174 374, 165 394, 164 410 L152 409 C152 392, 158 374, 158 360 C154 346, 140 330, 132 320 Z" fill="url(#swingerSuitDark)" stroke="#08090D" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M153 324 C165 338, 173 350, 172 362 C171 376, 164 394, 163 406" stroke="url(#swingerVioletRim)" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- High-top Crimson/Black/White Sneaker -->
+              <path d="M150 406 L166 407 L180 417 C183 421, 181 426, 173 426 L149 422 C146 420, 146 410, 150 406 Z" fill="#141722" stroke="#08090D" stroke-width="1.5"/>
+              <path d="M150 409 L167 410 L178 418 L150 417 Z" fill="#E62435"/>
+              <path d="M148 421 L179 424" stroke="#F4F4F7" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Free Arm (Tapered Athletic Arm + Crimson Trim + Web Gesture Hand) -->
+            <g class="swinger-free-arm">
+              <path d="M120 250 C106 258, 92 268, 86 276 C77 284, 71 293, 66 300 L59 294 C65 284, 72 273, 81 264 C91 254, 106 244, 118 242 Z" fill="url(#swingerSuitDark)" stroke="#08090D" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M117 244 C104 248, 90 256, 81 266 C73 274, 67 283, 62 292" stroke="#E62435" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <!-- Splayed Hand -->
+              <path d="M65 297 L55 310 M62 296 L48 304 M67 300 L64 313" stroke="#E62435" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="63" cy="297" r="4.8" fill="#161925" stroke="#E62435" stroke-width="1.4"/>
+            </g>
+
+            <!-- Raised Gripping Arm (Reaching Straight Up to Web at 145, 200) -->
+            <g class="swinger-grip-arm">
+              <path d="M140 248 C148 234, 152 218, 149 199 L139 200 C141 218, 138 230, 132 242 Z" fill="url(#swingerSuitDark)" stroke="#08090D" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M147 236 C150 223, 151 212, 148 201" stroke="url(#swingerVioletRim)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M144 218 L143 202" stroke="#E62435" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Gripping Fist -->
+              <rect x="137.5" y="191" width="14" height="14" rx="5.5" fill="#E62435" stroke="#08090D" stroke-width="1.6"/>
+              <line x1="139.5" y1="196" x2="149.5" y2="196" stroke="#08090D" stroke-width="1.2"/>
+              <line x1="139.5" y1="200" x2="149.5" y2="200" stroke="#08090D" stroke-width="1.2"/>
+            </g>
+
+            <!-- V-Taper Torso & Sleek Hooded Streetwear Vest -->
+            <g class="swinger-torso">
+              <path d="M115 244 C126 237, 145 239, 152 250 L149 312 C142 320, 128 320, 122 310 L115 244 Z" fill="url(#swingerHoodie)" stroke="#08090D" stroke-width="1.7" stroke-linejoin="round"/>
+              <!-- Crimson Shoulder/Lapel Accent + Violet Rim -->
+              <path d="M117 246 L124 308" stroke="url(#swingerCrimsonRim)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M150 252 L147 309" stroke="url(#swingerVioletRim)" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Angular Geometric Chest Emblem -->
+              <polygon points="134,261 142,273 134,286 126,273" fill="none" stroke="#E62435" stroke-width="2.1"/>
+              <path d="M122 265 L134 272 L146 265 M122 280 L134 275 L146 280" stroke="#E62435" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="134" cy="273.5" r="2.2" fill="#E62435"/>
+              <!-- Dropped Collar / Hoodie Edge -->
+              <path d="M112 246 C122 234, 141 235, 152 247 C142 254, 123 253, 112 246 Z" fill="#141724" stroke="#E62435" stroke-width="1.6"/>
+            </g>
+
+            <!-- Tucked Front Leg (Dynamic Acrobatic Crouch + High-Top Sneaker) -->
+            <g class="swinger-leg-tucked">
+              <path d="M126 308 C108 300, 82 298, 76 312 C73 324, 86 346, 90 364 L102 362 C100 345, 92 329, 92 320 C99 318, 114 322, 126 320 Z" fill="url(#swingerSuitDark)" stroke="#08090D" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M122 307 C106 300, 86 300, 79 310" stroke="#E62435" stroke-opacity="0.88" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <!-- Crimson Sneaker -->
+              <path d="M87 360 L103 361 L113 372 C115 376, 112 380, 105 380 L83 374 C80 371, 82 363, 87 360 Z" fill="#141722" stroke="#08090D" stroke-width="1.5"/>
+              <path d="M87 363 L103 364 L111 373 L86 370 Z" fill="#E62435"/>
+              <path d="M82 373 L111 378" stroke="#F4F4F7" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Sculpted Comic-Contour Spider Mask (Tilted Toward Hero Headline) -->
+            <g class="swinger-head" transform="rotate(-10 125 224)">
+              <path d="M124 200 C138 200, 146 211, 144 225 C142 238, 134 247, 122 248 C111 247, 106 237, 105 224 C104 210, 112 200, 124 200 Z" fill="url(#swingerSuitDark)" stroke="#08090D" stroke-width="1.8"/>
+              <!-- Violet Crown Rim Light -->
+              <path d="M132 203 C142 208, 145 221, 140 233" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Subtle Mask Web Seams -->
+              <path d="M123 201 L120 223 M108 210 L120 223 M138 210 L120 223" stroke="#E62435" stroke-opacity="0.34" stroke-width="1"/>
+              <path d="M108 211 Q122 215 139 210" stroke="#E62435" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+              <!-- Sharp Asymmetric Comic Eye Lenses -->
+              <path d="M106 223 C106 215, 115 217, 117 227 C112 230, 107 228, 106 223 Z" fill="#F4F4F7" stroke="#E62435" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M122 227 C124 216, 137 214, 139 224 C137 230, 128 232, 122 227 Z" fill="#F4F4F7" stroke="#E62435" stroke-width="2.3" stroke-linejoin="round"/>
+            </g>
           </svg>
         </div>
+      </div>
 
-        <!-- Step 4: Role -->
-        <p class="hero-role hero-step-role">Computer Science &amp; AI Student | VIT Pune</p>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-status hero-anim-1">
+            <span class="sense-dot" aria-hidden="true"></span>
+            <span>VIT PUNE · B.TECH COMPUTER SCIENCE &amp; AI</span>
+          </div>
 
-        <!-- Step 5: Tagline -->
-        <p class="hero-tagline hero-step-tagline">
-          Engineering ideas into useful digital experiences across Java, Android, databases, and applied AI.
-        </p>
+          <h1 id="hero-title" tabindex="-1" class="hero-title chromatic-target">
+            <span class="hero-line"><span class="hero-word">AYUSH</span></span>
+            <span class="hero-line"><span class="hero-word hero-title-crimson">THAKUR</span></span>
+          </h1>
+          <div class="hero-accent-rule" aria-hidden="true"></div>
 
-        <!-- Step 6: Staggered Primary Actions -->
-        <div class="hero-actions hero-step-actions">
-          <a href="#projects" class="btn-rgb-primary">
-            <span>VIEW PROJECTS</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
+          <p class="hero-role hero-anim-3">
+            Computer Science &amp; AI Student <span class="sep">|</span> Developer <span class="sep">|</span> Creative Technologist
+          </p>
 
-          <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GITHUB</span>
-          </a>
+          <p class="hero-intro hero-anim-4">
+            Building reliable backend systems, mobile utilities, and thoughtful frontend interfaces — combining core computer science fundamentals with clean interactive design.
+          </p>
 
-          <a href="https://www.linkedin.com/in/ayush-thakur-vit/" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.92 0 1.67-.75 1.67-1.67 0-.93-.75-1.68-1.67-1.68-.93 0-1.68.75-1.68 1.68 0 .92.75 1.67 1.68 1.67m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-            </svg>
-            <span>LINKEDIN</span>
-          </a>
+          <div class="hero-actions hero-anim-5">
+            <a href="#projects" class="btn-primary magnetic-cta">
+              <span>Explore Projects</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <a href="#about" class="btn-secondary magnetic-cta">
+              <span>About Me</span>
+            </a>
+
+            <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-cta">
+              <span>GitHub</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta-bar hero-anim-5">
+            <span class="hero-meta-item">Base: <strong>Pune, India</strong></span>
+            <span class="hero-meta-item">Focus: <strong>Systems · AI · UI/UX</strong></span>
+            <button type="button" id="sense-pulse-btn" class="sense-trigger-link">
+              <span>Trigger Spider-Sense Ripple</span>
+            </button>
+          </div>
         </div>
-
-        <!-- Step 7: Scroll Indicator -->
-        <a href="#about" class="hero-scroll-indicator hero-step-scroll" aria-label="Scroll to About section">
-          <span>↓ SCROLL</span>
-          <span class="scroll-line-anim" aria-hidden="true"></span>
-        </a>
-
       </div>
     </section>
 
-    <!-- ABOUT SECTION // IDENTITY -->
+    <!-- 2. ABOUT ME -->
     <section id="about" class="section">
       <div class="container">
-        
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-blue);">01 — ABOUT</span>
-          <h2 class="section-title">
-            ABOUT / AYUSH
-          </h2>
-          <span class="section-line about-line"></span>
-        </div>
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">01 — About</span>
+          <h2 class="section-title">About <span class="title-accent">Me</span></h2>
+        </header>
 
         <div class="about-grid">
-          
-          <div class="about-narrative reveal-init delay-1">
-            <p class="lead-text">
-              I am currently pursuing my 
-              <strong style="color: #fff; background: var(--gradient-rgb-h); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">B.Tech in Computer Science &amp; Artificial Intelligence</strong> 
-              at Vishwakarma Institute of Technology (VIT), Pune.
+          <div class="reveal-init delay-1">
+            <p class="about-lead">
+              I'm <span>Ayush Thakur</span>, a B.Tech Computer Science &amp; AI student at Vishwakarma Institute of Technology (VIT), Pune.
+            </p>
+            <p class="about-prose">
+              I focus on building software that balances clean internal architecture with responsive, human-centered design. Across relational database compliance systems in Oracle PL/SQL and Java SE 11, PHP web platforms, native Android applications, and interactive web interfaces, I enjoy taking ideas from schema to interface.
+            </p>
+            <p class="about-prose">
+              Outside coursework, I explore applied AI, UI/UX craft, and creative frontend motion — keeping performance, clarity, and accessibility at the center of every build.
             </p>
 
-            <p class="about-p">
-              I enjoy engineering practical software projects that bridge core computational theory with real user utility. Whether structuring Android applications, developing responsive web backends, or exploring algorithmic problem solving, I focus on building reliable tools from first principles.
-            </p>
-
-            <p class="about-p">
-              Continuous learning through hands-on development is at the heart of what I do. Every project is an opportunity to dive deeper into system architectures, clean API design, and robust data structures.
-            </p>
-
-            <div style="margin-top: 1rem;">
-              <span style="font-family: var(--font-mono); font-size: 0.725rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rgb-blue); display: block; margin-bottom: 0.6rem;">
-                // PRIMARY INTERESTS &amp; FOCUS
-              </span>
-              <div class="focus-pills">
-                <span class="focus-pill">Artificial Intelligence</span>
-                <span class="focus-pill">Android Development</span>
-                <span class="focus-pill">Software Development</span>
-                <span class="focus-pill">Web Development</span>
-                <span class="focus-pill">API Integration</span>
-                <span class="focus-pill">Technology Exploration</span>
-              </div>
+            <div class="interest-row" aria-label="Interests">
+              <span class="interest-pill">Software Development</span>
+              <span class="interest-pill">Artificial Intelligence</span>
+              <span class="interest-pill">Frontend Development</span>
+              <span class="interest-pill">UI/UX Design</span>
+              <span class="interest-pill">Creative Technology</span>
             </div>
           </div>
 
           <div class="dossier-card reveal-init delay-2">
-            <div class="dossier-header">
-              <span class="dossier-title">// DEVELOPER_PROFILE</span>
-              <span class="brand-sub">ACTIVE</span>
+            <div class="dossier-head">
+              <span>PROFILE // TELEMETRY</span>
+              <span class="dossier-status">ACTIVE</span>
             </div>
-
-            <div class="dossier-list">
-              <div class="dossier-item">
-                <span class="dossier-k">Name</span>
-                <span class="dossier-v">Ayush Thakur</span>
+            <dl class="dossier-dl">
+              <div class="dossier-row">
+                <dt>Name</dt>
+                <dd>Ayush Thakur</dd>
               </div>
-
-              <div class="dossier-item">
-                <span class="dossier-k">Education</span>
-                <span class="dossier-v" style="font-weight: 500;">
-                  B.Tech CS &amp; AI @ VIT Pune
-                </span>
+              <div class="dossier-row">
+                <dt>Education</dt>
+                <dd>B.Tech CS &amp; AI, VIT Pune</dd>
               </div>
-
-              <div class="dossier-item">
-                <span class="dossier-k">Foundation</span>
-                <span class="dossier-v" style="color: var(--text-secondary);">
-                  Diploma in CO @ Govt. Polytechnic, Jalgaon (83.18%)
-                </span>
+              <div class="dossier-row">
+                <dt>Focus</dt>
+                <dd>Software, AI, Frontend, UI/UX</dd>
               </div>
-
-              <div class="dossier-item">
-                <span class="dossier-k">Core Focus</span>
-                <span class="dossier-v">Android, AI &amp; Software Systems</span>
+              <div class="dossier-row">
+                <dt>GitHub</dt>
+                <dd>6 Public Repositories</dd>
               </div>
-
-              <div class="dossier-item">
-                <span class="dossier-k">Location</span>
-                <span class="dossier-v">Pune, Maharashtra, India</span>
+              <div class="dossier-row">
+                <dt>Location</dt>
+                <dd>Pune, Maharashtra, India</dd>
               </div>
-            </div>
+            </dl>
           </div>
-
         </div>
-
       </div>
     </section>
 
-    <!-- SKILLS SECTION // STRICT VERIFIED ARSENAL -->
+    <!-- 3. TECHNICAL SKILLS -->
     <section id="skills" class="section">
       <div class="container">
-        
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-violet);">02 — TECHNICAL ARSENAL</span>
-          <h2 class="section-title">
-            SKILLS &amp; TECHNOLOGIES
-          </h2>
-          <span class="section-line skills-line"></span>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.75rem; font-family: var(--font-mono);">
-            // Strictly technologies actively worked with in development environments.
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">02 — Skills</span>
+          <h2 class="section-title">Technical <span class="title-accent">Skills</span></h2>
+          <p class="section-subtitle">
+            Technologies and computer science foundations actively used across my repositories and academic projects.
           </p>
-        </div>
+        </header>
 
         <div class="skills-grid">
+          <article class="skill-card reveal-init">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Programming Languages</h3>
+              <span class="skill-code">01 / LANG</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">C</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Advanced Java</span>
+              <span class="skill-tag">Python</span>
+            </div>
+            <p class="skill-note">Object-oriented design, JDBC middleware, and algorithmic problem solving.</p>
+          </article>
 
-          <!-- Programming -->
-          <div class="skill-category-card reveal-init">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon">&lt;/&gt;</span> Programming
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">LANGS</span>
+          <article class="skill-card reveal-init delay-1">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Frontend &amp; Web</h3>
+              <span class="skill-code">02 / WEB</span>
             </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>C</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>C++</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Java</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Python</span>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">TypeScript</span>
             </div>
-          </div>
+            <p class="skill-note">Semantic interfaces, interactive Canvas/CSS motion, and server-side PHP workflows.</p>
+          </article>
 
-          <!-- Web -->
-          <div class="skill-category-card reveal-init delay-1">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon" aria-hidden="true">🌐</span> Web
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">STACK</span>
+          <article class="skill-card reveal-init delay-2">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Android &amp; APIs</h3>
+              <span class="skill-code">03 / MOBILE</span>
             </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>HTML5</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>CSS3</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>JavaScript</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>PHP</span>
+            <div class="skill-tags">
+              <span class="skill-tag">Android Studio</span>
+              <span class="skill-tag">Android SDK</span>
+              <span class="skill-tag">API Integration</span>
+              <span class="skill-tag">Volley</span>
             </div>
-          </div>
+            <p class="skill-note">Native Java Android apps, REST JSON clients, and location/cloud integrations.</p>
+          </article>
 
-          <!-- Android -->
-          <div class="skill-category-card reveal-init delay-2">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon" aria-hidden="true">📱</span> Android
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">MOBILE</span>
+          <article class="skill-card reveal-init delay-3">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Databases</h3>
+              <span class="skill-code">04 / DATA</span>
             </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Android Studio</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Android SDK</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>REST API Integration</span>
+            <div class="skill-tags">
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Oracle Database</span>
+              <span class="skill-tag">PL/SQL</span>
+              <span class="skill-tag">SQLite</span>
             </div>
-          </div>
+            <p class="skill-note">Relational schema modeling, stored packages, audit triggers, and local persistence.</p>
+          </article>
 
-          <!-- Databases -->
-          <div class="skill-category-card reveal-init delay-2">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon" aria-hidden="true">🗄️</span> Databases
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">DATA</span>
+          <article class="skill-card reveal-init delay-4">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">CS &amp; Design</h3>
+              <span class="skill-code">05 / CORE</span>
             </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>SQL</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>MySQL</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Oracle Database</span>
+            <div class="skill-tags">
+              <span class="skill-tag">OOP</span>
+              <span class="skill-tag">DSA</span>
+              <span class="skill-tag">UI/UX</span>
+              <span class="skill-tag">DBMS</span>
             </div>
-          </div>
+            <p class="skill-note">Data structures, modular architecture, accessible typography, and visual craft.</p>
+          </article>
 
-          <!-- Computer Science -->
-          <div class="skill-category-card reveal-init delay-3">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon" aria-hidden="true">🧠</span> Concepts
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">CORE</span>
+          <article class="skill-card reveal-init delay-5">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Tools &amp; Platforms</h3>
+              <span class="skill-code">06 / TOOLS</span>
             </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>OOP</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>DSA</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Database Management</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>UI/UX Design</span>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Firebase</span>
+              <span class="skill-tag">VS Code</span>
             </div>
-          </div>
-
-          <!-- Tools -->
-          <div class="skill-category-card reveal-init delay-4">
-            <div class="skill-cat-header">
-              <h3 class="skill-cat-title">
-                <span class="skill-cat-icon" aria-hidden="true">⚡</span> Tools
-              </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">WORKFLOW</span>
-            </div>
-            <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Git</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>GitHub</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>VS Code</span>
-            </div>
-          </div>
-
+            <p class="skill-note">Version control, Firebase Auth/RTDB integration, and clean debugging workflows.</p>
+          </article>
         </div>
-
       </div>
     </section>
 
-    <!-- PROJECTS SECTION // 4 FEATURED SYSTEMS -->
+    <!-- 4. FEATURED PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
-
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-cyan);">03 — FEATURED SYSTEMS</span>
-          <h2 class="section-title">
-            ENGINEERED WORKS
-          </h2>
-          <span class="section-line projects-line"></span>
-          <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.75rem; font-family: var(--font-mono); letter-spacing: 0.02em;">
-            // Compliance engines, AI transit tools, web platforms, and Android utilities.
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">03 — Projects</span>
+          <h2 class="section-title">Featured <span class="title-accent">Projects</span></h2>
+          <p class="section-subtitle">
+            Interactive carousel for SpotOnJalgaon and AgriSmart alongside system and AI prototypes — verified from source code.
           </p>
-        </div>
+        </header>
 
-        <div class="project-showcase-container reveal-init">
-          <!-- Top Project HUD Navigation Bar -->
-          <div class="project-outer-header">
-            <div class="project-counter-box">
-              <span class="project-current-num" id="project-current-num">01</span>
-              <span class="project-slash">/</span>
-              <span class="project-total-num">04</span>
-            </div>
-
-            <div class="project-name-indicator" id="project-name-indicator">
-              <span class="eyebrow-dot" id="project-indicator-dot" style="background: var(--rgb-violet);"></span>
-              <span id="project-active-title">AURORA LEDGER</span>
-            </div>
-
-            <div class="project-nav-buttons">
-              <button class="project-nav-btn" id="project-prev-btn" aria-label="Previous project" title="Previous Project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 18l-6-6 6-6"/>
-                </svg>
+        <!-- Interactive Project Carousel (SpotOnJalgaon + AgriSmart) -->
+        <div class="carousel-shell reveal-init" id="featured-carousel">
+          <div class="carousel-topbar">
+            <div class="project-switcher-tabs" role="tablist" aria-label="Featured Carousel Projects">
+              <button type="button" class="project-switch-tab active" data-project-target="0" role="tab" aria-selected="true">
+                01 // SpotOnJalgaon
               </button>
-              <button class="project-nav-btn" id="project-next-btn" aria-label="Next project" title="Next Project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6"/>
-                </svg>
+              <button type="button" class="project-switch-tab" data-project-target="1" role="tab" aria-selected="false">
+                02 // AgriSmart
               </button>
             </div>
+
+            <div class="carousel-controls">
+              <span class="carousel-counter"><strong id="project-current-num">01</strong> / 02</span>
+              <button type="button" id="project-prev-btn" class="circle-nav-btn" aria-label="Previous featured project">‹</button>
+              <button type="button" id="project-next-btn" class="circle-nav-btn" aria-label="Next featured project">›</button>
+            </div>
           </div>
 
-          <!-- Project Cards Stage -->
-          <div class="project-cards-stage" id="project-cards-stage">
-
-            <!-- ==========================================
-                 PROJECT 01: AURORA LEDGER
-                 ========================================== -->
-            <article class="project-showcase-card active" data-index="0" data-project-id="aurora-ledger">
-              <div class="project-info-column">
-                <div>
-                  <div class="project-top-meta">
-                    <span class="project-tag-type" style="background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); color: var(--rgb-violet);">
-                      Database &amp; Java System
-                    </span>
-                    <span class="project-id-num">// 01</span>
-                  </div>
-
-                  <h3 class="project-title">AURORA LEDGER</h3>
-                  <div class="project-origin-tag">
-                    <span class="eyebrow-dot" style="background: var(--rgb-violet);"></span>
-                    <span>GDPR Article 17 Compliance Engine • VIT Pune Major Project</span>
-                  </div>
-
-                  <p class="project-summary">
-                    An automated Right to Be Forgotten privacy compliance and data governance engine built on Oracle AI Database 26ai and pure Java SE 11, evaluating erasure requests at the individual item level before anonymization.
-                  </p>
-
-                  <ul class="project-features-list">
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Item-Level Evaluation:</strong> PL/SQL packages score each snapshotted record against retention rules and legal holds.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Dry-Run Simulation:</strong> Defaults to safe forecast mode before irreversible soft-purge anonymization.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Immutable Audit Trail:</strong> Trigger-enforced append-only logs (ORA-20050) with Firebase RS256 admin auth.</span>
-                    </li>
-                  </ul>
-
-                  <div class="project-tech-tags">
-                    <span class="p-tech-tag">Oracle 26ai</span>
-                    <span class="p-tech-tag">Java SE 11</span>
-                    <span class="p-tech-tag">PL/SQL</span>
-                    <span class="p-tech-tag">JDBC</span>
-                    <span class="p-tech-tag">HTML / CSS / JS</span>
-                  </div>
-                </div>
-
-                <div class="project-bottom-actions">
-                  <button type="button" class="btn-rgb-primary" data-inspect-project="aurora-ledger">
-                    <span>Inspect Architecture</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                    </svg>
-                  </button>
-                  <a href="https://github.com/ayush-justdev/aurora-ledger" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub ↗</span>
-                  </a>
-                </div>
+          <!-- Slide 01: SpotOnJalgaon -->
+          <article class="featured-slide active" data-project-index="0" data-project-id="spotonjalgaon">
+            <div>
+              <div class="project-meta-strip">
+                <span class="project-badge">PHP &amp; MySQL Platform</span>
+                <span class="project-badge crimson">Live Deployed</span>
               </div>
+              <h3 class="project-title">SpotOnJalgaon</h3>
+              <p class="project-context">Internship Capstone • Local Venue Discovery &amp; Booking</p>
+              <p class="project-desc">
+                A full-stack venue discovery and reservation platform for Jalgaon connecting citizens with sports turfs, study libraries, marriage halls, and gaming zones alongside an owner management portal.
+              </p>
+              <ul class="project-bullets">
+                <li><strong>4 Venue Portals:</strong> Category browsing and detail pages backed by MySQL venue and image tables.</li>
+                <li><strong>Booking Workflow:</strong> Session-authenticated customer reservations tracking Pending, Confirmed, and Rejected states.</li>
+                <li><strong>Owner Portal:</strong> Venue submission forms, status toggles, request approvals, and Chart.js visualizations.</li>
+              </ul>
+              <div class="tech-stack-row">
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">HTML5 / CSS3</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">Bootstrap 5</span>
+              </div>
+              <div class="project-cta-row">
+                <a href="https://spotonjalgaon.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button type="button" class="btn-secondary" data-inspect-project="spotonjalgaon">
+                  <span>Inspect Details</span>
+                </button>
+                <a href="https://github.com/ayush-justdev/SpotOnJalgaon" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                  <span>GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
 
-              <div class="project-media-column">
-                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.24) 0%, rgba(0, 240, 255, 0.12) 50%, transparent 75%);" aria-hidden="true"></div>
-                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="aurora-carousel">
-                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Multi-Gate Erasure Evaluation">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
-                        <div class="browser-address">localhost:3000/admin-panel/</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/aurora_gate_view.svg" alt="AURORA LEDGER Item-Level Evaluation View" class="browser-screen-img" />
-                      </div>
+            <div class="media-stage-wrap" data-carousel-id="spoton-carousel">
+              <div class="shot-stage">
+                <div class="shot-card active" data-shot-index="0" data-label="01 // Landing &amp; Search Hero">
+                  <div class="browser-frame">
+                    <div class="browser-topbar">
+                      <div class="frame-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+                      <span class="frame-url">https://spotonjalgaon.great-site.net/?i=1</span>
                     </div>
-                  </div>
-                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // 3-Tier Oracle &amp; Java Architecture">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
-                        <div class="browser-address">oracle://FREEPDB1/AURORA_APP</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/aurora_audit_view.svg" alt="AURORA LEDGER Multi-Tier Architecture View" class="browser-screen-img" />
-                      </div>
+                    <div class="browser-screen">
+                      <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon hero and search interface" width="1024" height="540" fetchpriority="high">
                     </div>
                   </div>
                 </div>
-                <div class="screenshot-meta-bar">
-                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous View">‹</button>
-                  <div class="screenshot-active-badge">
-                    <span class="eyebrow-dot" style="background: var(--rgb-violet);"></span>
-                    <span class="screenshot-label-text">01 // Multi-Gate Erasure Evaluation</span>
-                  </div>
-                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next View">›</button>
-                </div>
-                <div class="screenshot-tabs-strip" role="tablist" aria-label="AURORA LEDGER Views">
-                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Evaluation</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Architecture</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- ==========================================
-                 PROJECT 02: PETH PUNE
-                 ========================================== -->
-            <article class="project-showcase-card" data-index="1" data-project-id="peth-pune">
-              <div class="project-info-column">
-                <div>
-                  <div class="project-top-meta">
-                    <span class="project-tag-type" style="background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.35); color: var(--rgb-cyan);">
-                      AI Transit Web App
-                    </span>
-                    <span class="project-id-num">// 02</span>
-                  </div>
-
-                  <h3 class="project-title">PETH — Pune Metro</h3>
-                  <div class="project-origin-tag">
-                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
-                    <span>Pune Metro Hackathon • Audio-First Transit &amp; Heritage</span>
-                  </div>
-
-                  <p class="project-summary">
-                    An audio-first, multilingual (English, Hindi, Marathi) Pune Metro companion delivering Google Search and Maps grounded transit narration dynamically paced to inter-station arrival windows.
-                  </p>
-
-                  <ul class="project-features-list">
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>3-Mode State Machine:</strong> Transitions across Station, In-Train, and Exit views with GPS telemetry &amp; Demo Lab controls.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Latency-Aware Pacing:</strong> Dynamic word budgeting per language, Gemini TTS, and 6-second arrival closing reserve.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Receipts &amp; Offline Packs:</strong> Side-by-side Grounded vs. Ungrounded proofs plus 25 offline segment fact packs.</span>
-                    </li>
-                  </ul>
-
-                  <div class="project-tech-tags">
-                    <span class="p-tech-tag">React 19</span>
-                    <span class="p-tech-tag">TypeScript</span>
-                    <span class="p-tech-tag">@google/genai</span>
-                    <span class="p-tech-tag">Express + Vite</span>
-                    <span class="p-tech-tag">Tailwind CSS</span>
-                  </div>
-                </div>
-
-                <div class="project-bottom-actions">
-                  <button type="button" class="btn-rgb-primary" data-inspect-project="peth-pune">
-                    <span>Inspect Architecture</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                    </svg>
-                  </button>
-                  <a href="https://github.com/ayush-justdev/peth-pune" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub ↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="project-media-column">
-                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(0, 240, 255, 0.22) 0%, rgba(59, 130, 246, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
-                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="peth-carousel">
-                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // In-Train Audio Narration &amp; Pacing">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
-                        <div class="browser-address">peth://in-train/PMR-L3</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/peth_transit_view.svg" alt="PETH Pune In-Train Audio Pacing View" class="browser-screen-img" />
-                      </div>
+                <div class="shot-card next" data-shot-index="1" data-label="02 // Study Library Search">
+                  <div class="browser-frame">
+                    <div class="browser-topbar">
+                      <div class="frame-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+                      <span class="frame-url">spotonjalgaon/includes/libraries.php</span>
                     </div>
-                  </div>
-                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Search &amp; Maps Grounding Receipts">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
-                        <div class="browser-address">peth://receipts/grounded-vs-ungrounded</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/peth_receipts_view.svg" alt="PETH Pune Grounded Receipts View" class="browser-screen-img" />
-                      </div>
+                    <div class="browser-screen">
+                      <img src="assets/images/spoton_library_search.png" alt="SpotOnJalgaon study libraries search page" width="1024" height="540" loading="lazy" fetchpriority="low">
                     </div>
                   </div>
                 </div>
-                <div class="screenshot-meta-bar">
-                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous View">‹</button>
-                  <div class="screenshot-active-badge">
-                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
-                    <span class="screenshot-label-text">01 // In-Train Audio Narration &amp; Pacing</span>
-                  </div>
-                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next View">›</button>
-                </div>
-                <div class="screenshot-tabs-strip" role="tablist" aria-label="PETH Views">
-                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Transit UI</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Receipts</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- ==========================================
-                 PROJECT 03: SPOTONJALGAON (PHP WEB)
-                 ========================================== -->
-            <article class="project-showcase-card" data-index="2" data-project-id="spotonjalgaon">
-              <div class="project-info-column">
-                <div>
-                  <div class="project-top-meta">
-                    <span class="project-tag-type" style="background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: var(--rgb-blue);">
-                      PHP &amp; MySQL Web App
-                    </span>
-                    <span class="project-id-num">// 03</span>
-                  </div>
-
-                  <h3 class="project-title">SpotOnJalgaon</h3>
-                  <div class="project-origin-tag">
-                    <span class="eyebrow-dot" style="background: #10b981;"></span>
-                    <span>Softanic Internship Capstone • Jalgaon Venue Booking</span>
-                  </div>
-
-                  <p class="project-summary">
-                    A full-stack venue discovery and reservation platform for Jalgaon connecting citizens with local sports turfs, study libraries, marriage halls, and gaming zones alongside a dedicated venue-owner portal.
-                  </p>
-
-                  <ul class="project-features-list">
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Multicategory Discovery:</strong> Browsing across Turfs, Libraries, Marriage Halls, and Gaming Zones.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Booking Workflow:</strong> Session-authenticated customer reservations persisted in MySQL.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Owner Portal:</strong> Venue onboarding, booking approval/rejection controls, and Chart.js metrics.</span>
-                    </li>
-                  </ul>
-
-                  <div class="project-tech-tags">
-                    <span class="p-tech-tag">PHP</span>
-                    <span class="p-tech-tag">MySQL</span>
-                    <span class="p-tech-tag">HTML5 / CSS3</span>
-                    <span class="p-tech-tag">JavaScript</span>
-                    <span class="p-tech-tag">Bootstrap 5</span>
-                  </div>
-                </div>
-
-                <div class="project-bottom-actions">
-                  <a href="https://spotonjalgaon.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" class="btn-rgb-primary">
-                    <span>Live Platform ↗</span>
-                  </a>
-                  <button type="button" class="btn-rgb-secondary" data-inspect-project="spotonjalgaon">
-                    <span>Inspect Architecture</span>
-                  </button>
-                  <a href="https://github.com/ayush-justdev/SpotOnJalgaon" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub ↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="project-media-column">
-                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(59, 130, 246, 0.22) 0%, rgba(139, 92, 246, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
-                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="spoton-carousel">
-                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Hero &amp; Discovery Interface">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
-                        <div class="browser-address">https://spotonjalgaon.great-site.net/?i=1</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon Hero UI" class="browser-screen-img" />
-                      </div>
+                <div class="shot-card hidden" data-shot-index="2" data-label="03 // Venue Directory Grid">
+                  <div class="browser-frame">
+                    <div class="browser-topbar">
+                      <div class="frame-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+                      <span class="frame-url">spotonjalgaon/catalog</span>
                     </div>
-                  </div>
-                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Library &amp; Category Filters">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
-                        <div class="browser-address">spotonjalgaon/libraries</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_library_search.png" alt="SpotOnJalgaon Study Libraries UI" class="browser-screen-img" />
-                      </div>
-                    </div>
-                  </div>
-                  <div class="shot-3d-card hidden" data-shot-index="2" data-label="03 // Venue Catalog Grid">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
-                        <div class="browser-address">spotonjalgaon/catalog</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_grid.png" alt="SpotOnJalgaon Venue Catalog UI" class="browser-screen-img" />
-                      </div>
-                    </div>
-                  </div>
-                  <div class="shot-3d-card prev" data-shot-index="3" data-label="04 // Listing &amp; Booking Details">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
-                        <div class="browser-address">spotonjalgaon/booking</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_listing.png" alt="SpotOnJalgaon Booking Details UI" class="browser-screen-img" />
-                      </div>
+                    <div class="browser-screen">
+                      <img src="assets/images/spoton_grid.png" alt="SpotOnJalgaon venue cards grid" width="1024" height="540" loading="lazy" fetchpriority="low">
                     </div>
                   </div>
                 </div>
-                <div class="screenshot-meta-bar">
-                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot">‹</button>
-                  <div class="screenshot-active-badge">
-                    <span class="eyebrow-dot" style="background: #10b981;"></span>
-                    <span class="screenshot-label-text">01 // Hero &amp; Discovery Interface</span>
+                <div class="shot-card prev" data-shot-index="3" data-label="04 // Listing &amp; Booking Flow">
+                  <div class="browser-frame">
+                    <div class="browser-topbar">
+                      <div class="frame-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+                      <span class="frame-url">spotonjalgaon/includes/process_booking.php</span>
+                    </div>
+                    <div class="browser-screen">
+                      <img src="assets/images/spoton_listing.png" alt="SpotOnJalgaon venue detail and booking flow" width="1024" height="540" loading="lazy" fetchpriority="low">
+                    </div>
                   </div>
-                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next Screenshot">›</button>
-                </div>
-                <div class="screenshot-tabs-strip" role="tablist" aria-label="SpotOnJalgaon Views">
-                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Hero</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Libraries</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Catalog</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Booking</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- ==========================================
-                 PROJECT 04: AGRISMART (ANDROID / JAVA)
-                 ========================================== -->
-            <article class="project-showcase-card" data-index="3" data-project-id="agrismart">
-              <div class="project-info-column">
-                <div>
-                  <div class="project-top-meta">
-                    <span class="project-tag-type" style="background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.35); color: var(--rgb-cyan);">
-                      Android Application
-                    </span>
-                    <span class="project-id-num">// 04</span>
-                  </div>
-
-                  <h3 class="project-title">AgriSmart</h3>
-                  <div class="project-origin-tag">
-                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
-                    <span>Diploma Engineering Project • Govt. Polytechnic, Jalgaon</span>
-                  </div>
-
-                  <p class="project-summary">
-                    A native Java Android application providing farmers with OpenWeatherMap telemetry, live APMC mandi prices via data.gov.in, rule-based crop suitability and yield tools, and multilingual EN/HI/MR support.
-                  </p>
-
-                  <ul class="project-features-list">
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Live Weather &amp; Mandi Feeds:</strong> Real-time weather advisories and Volley-powered APMC commodity rates.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Crop &amp; Yield Tools:</strong> Offline rule-based crop scoring, yield calculator, and EN/HI/MR Light/Dark UI.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Planned Roadmap:</strong> Image-based leaf disease ML classification (currently symptom-chip lookup) &amp; multi-turn AI chat.</span>
-                    </li>
-                  </ul>
-
-                  <div class="project-tech-tags">
-                    <span class="p-tech-tag">Java 11</span>
-                    <span class="p-tech-tag">Android SDK 34</span>
-                    <span class="p-tech-tag">Volley</span>
-                    <span class="p-tech-tag">SQLite</span>
-                    <span class="p-tech-tag">Firebase</span>
-                  </div>
-                </div>
-
-                <div class="project-bottom-actions">
-                  <button type="button" class="btn-rgb-primary" data-inspect-project="agrismart">
-                    <span>Inspect Architecture</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                    </svg>
-                  </button>
-                  <a href="https://github.com/ayush-justdev/AgriSmart" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub ↗</span>
-                  </a>
                 </div>
               </div>
 
-              <div class="project-media-column">
-                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(0, 240, 255, 0.22) 0%, rgba(16, 185, 129, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
-                <div class="screenshot-carousel-stage phone-stage" data-carousel-id="agrismart-carousel">
-                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Dashboard &amp; Advisory (Dark)">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart Dashboard Dark UI" class="phone-screen-img" /></div></div>
-                  </div>
-                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Dashboard &amp; Advisory (Light)">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_light.jpg" alt="AgriSmart Dashboard Light UI" class="phone-screen-img" /></div></div>
-                  </div>
-                  <div class="shot-3d-card hidden" data-shot-index="2" data-label="03 // Agro-Telemetry &amp; Advisory">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_dark.jpg" alt="AgriSmart Agro-Telemetry UI" class="phone-screen-img" /></div></div>
-                  </div>
-                  <div class="shot-3d-card hidden" data-shot-index="3" data-label="04 // Crop Recommendation">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_crop_recommend.jpg" alt="AgriSmart Crop Recommendation UI" class="phone-screen-img" /></div></div>
-                  </div>
-                  <div class="shot-3d-card hidden" data-shot-index="4" data-label="05 // Symptom Diagnosis UI">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_diagnosis.jpg" alt="AgriSmart Disease Diagnosis UI" class="phone-screen-img" /></div></div>
-                  </div>
-                  <div class="shot-3d-card prev" data-shot-index="5" data-label="06 // Farming Tips">
-                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_farming_tips.jpg" alt="AgriSmart Farming Tips UI" class="phone-screen-img" /></div></div>
-                  </div>
-                </div>
-                <div class="screenshot-meta-bar">
-                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot">‹</button>
-                  <div class="screenshot-active-badge">
-                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
-                    <span class="screenshot-label-text">01 // Dashboard &amp; Advisory (Dark)</span>
-                  </div>
-                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next Screenshot">›</button>
-                </div>
-                <div class="screenshot-tabs-strip" role="tablist" aria-label="AgriSmart Views">
-                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Dark UI</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Light UI</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Telemetry</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Crop Logic</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="4" role="tab" aria-selected="false"><span>05</span> Diagnosis</button>
-                  <button type="button" class="shot-tab-btn" data-target-index="5" role="tab" aria-selected="false"><span>06</span> Tips</button>
-                </div>
+              <div class="shot-caption-bar">
+                <button type="button" class="circle-nav-btn shot-prev" aria-label="Previous SpotOnJalgaon screenshot">‹</button>
+                <span class="shot-caption-text">01 // Landing &amp; Search Hero</span>
+                <button type="button" class="circle-nav-btn shot-next" aria-label="Next SpotOnJalgaon screenshot">›</button>
               </div>
-            </article>
+              <div class="shot-tabs-row" role="tablist" aria-label="SpotOnJalgaon Screenshots">
+                <button type="button" class="shot-tab active" data-target-index="0" role="tab" aria-selected="true">01 Hero</button>
+                <button type="button" class="shot-tab" data-target-index="1" role="tab" aria-selected="false">02 Libraries</button>
+                <button type="button" class="shot-tab" data-target-index="2" role="tab" aria-selected="false">03 Grid</button>
+                <button type="button" class="shot-tab" data-target-index="3" role="tab" aria-selected="false">04 Booking</button>
+              </div>
+            </div>
+          </article>
 
-          </div>
+          <!-- Slide 02: AgriSmart -->
+          <article class="featured-slide" data-project-index="1" data-project-id="agrismart">
+            <div>
+              <div class="project-meta-strip">
+                <span class="project-badge violet">Native Java Android</span>
+                <span class="project-badge">SDK 34 · Material 3</span>
+              </div>
+              <h3 class="project-title">AgriSmart</h3>
+              <p class="project-context">Academic Android Prototype • Agro-Weather &amp; Mandi Utilities</p>
+              <p class="project-desc">
+                A native Java Android utility delivering OpenWeatherMap advisories, government APMC mandi prices via data.gov.in, offline rule-based crop suitability and yield tools, and single-turn Gemini Q&amp;A across English, Hindi, and Marathi UI.
+              </p>
+              <ul class="project-bullets">
+                <li><strong>Weather &amp; APMC Feeds:</strong> Live weather suitability checks and Volley-powered commodity rates across 12 crops.</li>
+                <li><strong>Offline Crop &amp; Yield Tools:</strong> Rule-based crop recommendations (weather, rainfall, soil texture) and acreage yield estimator.</li>
+                <li><strong>Verified Scope:</strong> Disease screen pairs camera/gallery preview with symptom-chip lookup; image-based ML classification is planned future work.</li>
+              </ul>
+              <div class="tech-stack-row">
+                <span class="tech-pill">Java 11</span>
+                <span class="tech-pill">Android Studio</span>
+                <span class="tech-pill">Volley</span>
+                <span class="tech-pill">SQLite</span>
+                <span class="tech-pill">Firebase Auth &amp; RTDB</span>
+              </div>
+              <div class="project-cta-row">
+                <button type="button" class="btn-primary" data-inspect-project="agrismart">
+                  <span>Inspect Architecture</span>
+                </button>
+                <a href="https://github.com/ayush-justdev/AgriSmart" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                  <span>GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
 
-          <!-- Bottom Thumbnail Quick Switcher Strip for Outer Projects -->
-          <div class="project-bottom-thumbnails" role="tablist" aria-label="Project Quick Selector">
-            <button type="button" class="project-thumb-pill active" data-project-target="0" role="tab" aria-selected="true">
-              <span class="pill-num">01</span>
-              <div class="pill-info">
-                <span class="pill-title">AURORA LEDGER</span>
-                <span class="pill-sub">Oracle 26ai / Java 11 · GDPR Art. 17</span>
+            <div class="media-stage-wrap" data-carousel-id="agrismart-carousel">
+              <div class="shot-stage phone-stage">
+                <div class="shot-card active" data-shot-index="0" data-label="01 // Dashboard (Dark Theme)">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart dark dashboard screen" width="432" height="912" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-card next" data-shot-index="1" data-label="02 // Dashboard (Light Theme)">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_light.jpg" alt="AgriSmart light dashboard screen" width="432" height="912" loading="lazy" fetchpriority="low">
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-card hidden" data-shot-index="2" data-label="03 // Agro-Weather Telemetry">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_dark.jpg" alt="AgriSmart agro-weather telemetry screen" width="432" height="912" loading="lazy" fetchpriority="low">
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-card hidden" data-shot-index="3" data-label="04 // Crop Recommendation Engine">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_crop_recommend.jpg" alt="AgriSmart crop recommendation screen" width="432" height="912" loading="lazy" fetchpriority="low">
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-card hidden" data-shot-index="4" data-label="05 // Symptom-Chip Disease Lookup">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_diagnosis.jpg" alt="AgriSmart symptom diagnosis lookup screen" width="432" height="912" loading="lazy" fetchpriority="low">
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-card prev" data-shot-index="5" data-label="06 // Farming Tips &amp; Guidance">
+                  <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                      <img src="assets/images/agrismart_farming_tips.jpg" alt="AgriSmart farming tips screen" width="432" height="912" loading="lazy" fetchpriority="low">
+                    </div>
+                  </div>
+                </div>
               </div>
-            </button>
-            <button type="button" class="project-thumb-pill" data-project-target="1" role="tab" aria-selected="false">
-              <span class="pill-num">02</span>
-              <div class="pill-info">
-                <span class="pill-title">PETH — Pune Metro</span>
-                <span class="pill-sub">React / TypeScript / Gemini AI</span>
+
+              <div class="shot-caption-bar">
+                <button type="button" class="circle-nav-btn shot-prev" aria-label="Previous AgriSmart screenshot">‹</button>
+                <span class="shot-caption-text">01 // Dashboard (Dark Theme)</span>
+                <button type="button" class="circle-nav-btn shot-next" aria-label="Next AgriSmart screenshot">›</button>
               </div>
-            </button>
-            <button type="button" class="project-thumb-pill" data-project-target="2" role="tab" aria-selected="false">
-              <span class="pill-num">03</span>
-              <div class="pill-info">
-                <span class="pill-title">SpotOnJalgaon</span>
-                <span class="pill-sub">PHP / MySQL · Live Platform</span>
+              <div class="shot-tabs-row" role="tablist" aria-label="AgriSmart Screenshots">
+                <button type="button" class="shot-tab active" data-target-index="0" role="tab" aria-selected="true">01 Dark</button>
+                <button type="button" class="shot-tab" data-target-index="1" role="tab" aria-selected="false">02 Light</button>
+                <button type="button" class="shot-tab" data-target-index="2" role="tab" aria-selected="false">03 Weather</button>
+                <button type="button" class="shot-tab" data-target-index="3" role="tab" aria-selected="false">04 Crop</button>
+                <button type="button" class="shot-tab" data-target-index="4" role="tab" aria-selected="false">05 Lookup</button>
+                <button type="button" class="shot-tab" data-target-index="5" role="tab" aria-selected="false">06 Tips</button>
               </div>
-            </button>
-            <button type="button" class="project-thumb-pill" data-project-target="3" role="tab" aria-selected="false">
-              <span class="pill-num">04</span>
-              <div class="pill-info">
-                <span class="pill-title">AgriSmart</span>
-                <span class="pill-sub">Android / Java · 6 Views</span>
-              </div>
-            </button>
-          </div>
+            </div>
+          </article>
         </div>
 
+        <!-- Systems & AI Showcase: AURORA LEDGER & PETH Pune -->
+        <div class="compact-showcase-header reveal-init">
+          <span class="compact-showcase-label">// Systems &amp; AI Prototypes</span>
+        </div>
+
+        <div class="compact-projects-grid">
+          <article class="project-card reveal-init" data-compact-card="aurora-ledger">
+            <div>
+              <div class="project-meta-strip">
+                <span class="project-badge violet">Oracle 26ai + Java SE 11</span>
+                <span class="project-badge crimson">Academic Prototype</span>
+              </div>
+              <h3 class="project-title" style="font-size: 1.4rem;">AURORA LEDGER</h3>
+              <p class="project-context">GDPR Article 17 Compliance Engine • VIT Pune Major Project</p>
+
+              <div class="compact-preview-frame">
+                <img src="assets/images/aurora_admin_dark.png" alt="AURORA LEDGER Compliance Studio interface" width="1280" height="720" loading="lazy" class="compact-preview-img">
+              </div>
+              <div class="compact-preview-switch">
+                <button type="button" class="preview-pill-btn active" data-preview-src="assets/images/aurora_admin_dark.png" data-preview-alt="AURORA LEDGER Admin Compliance Studio">Admin Console</button>
+                <button type="button" class="preview-pill-btn" data-preview-src="assets/images/aurora_user_hold_dark.png" data-preview-alt="AURORA LEDGER User Portal Legal Hold View">Legal Hold Portal</button>
+                <button type="button" class="preview-pill-btn" data-preview-src="assets/images/aurora_audit_view.svg" data-preview-alt="AURORA LEDGER Three-Tier Architecture Diagram">3-Tier Diagram</button>
+              </div>
+
+              <p class="project-desc" style="margin-top: 0.95rem;">
+                An educational privacy compliance engine demonstrating item-level Right-to-Erasure evaluation. Uses PL/SQL packages to check statutory retention rules and legal holds, defaults to dry-run simulation before soft-purge anonymization, and enforces immutable audit logs via database triggers.
+              </p>
+              <div class="tech-stack-row">
+                <span class="tech-pill">Oracle 26ai</span>
+                <span class="tech-pill">Java SE 11</span>
+                <span class="tech-pill">PL/SQL</span>
+                <span class="tech-pill">JDBC</span>
+                <span class="tech-pill">HTML / CSS / JS</span>
+              </div>
+            </div>
+
+            <div class="project-cta-row">
+              <button type="button" class="btn-primary" data-inspect-project="aurora-ledger">
+                <span>Inspect Architecture</span>
+              </button>
+              <a href="https://github.com/ayush-justdev/aurora-ledger" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal-init delay-1" data-compact-card="peth-pune">
+            <div>
+              <div class="project-meta-strip">
+                <span class="project-badge">React 19 + TypeScript + Gemini</span>
+                <span class="project-badge crimson">Hackathon Prototype</span>
+              </div>
+              <h3 class="project-title" style="font-size: 1.4rem;">PETH — Pune Metro</h3>
+              <p class="project-context">Build with Gemini: Pune Metro Hackathon • Urban Mobility</p>
+
+              <div class="compact-preview-frame">
+                <img src="assets/images/peth_transit_view.svg" alt="PETH Pune In-Train audio pacing interface view" width="800" height="500" loading="lazy" class="compact-preview-img">
+              </div>
+              <div class="compact-preview-switch">
+                <button type="button" class="preview-pill-btn active" data-preview-src="assets/images/peth_transit_view.svg" data-preview-alt="PETH Pune In-Train Audio Pacing View">Transit Mode</button>
+                <button type="button" class="preview-pill-btn" data-preview-src="assets/images/peth_receipts_view.svg" data-preview-alt="PETH Pune Grounded vs Ungrounded Receipts View">Grounding Receipts</button>
+              </div>
+
+              <p class="project-desc" style="margin-top: 0.95rem;">
+                An audio-first, multilingual (English, Hindi, Marathi) Pune Metro transit and heritage companion. Models Station, In-Train, and Exit states, calculates spoken word budgets against station ETA, pairs Google Search and Maps grounding receipts, and falls back to 25 offline segment packs.
+              </p>
+              <div class="tech-stack-row">
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">React 19</span>
+                <span class="tech-pill">Express</span>
+                <span class="tech-pill">Vite</span>
+                <span class="tech-pill">@google/genai</span>
+              </div>
+            </div>
+
+            <div class="project-cta-row">
+              <button type="button" class="btn-primary" data-inspect-project="peth-pune">
+                <span>Inspect Architecture</span>
+              </button>
+              <a href="https://github.com/ayush-justdev/peth-pune" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- JOURNEY SECTION // EDUCATION & ACHIEVEMENTS -->
+    <!-- 5. EDUCATION & JOURNEY (DIPLOMA EXCLUSIVELY HERE) -->
     <section id="journey" class="section">
       <div class="container">
-        
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-blue);">04 — ACADEMIC JOURNEY</span>
-          <h2 class="section-title">
-            FORMATION &amp; MILESTONES
-          </h2>
-          <span class="section-line journey-line"></span>
-        </div>
-
-        <div class="timeline-track">
-
-          <!-- Current Degree (PRIMARY IDENTITY) -->
-          <div class="timeline-node highlight-node reveal-init">
-            <div class="edu-card highlight-edu">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
-                <span class="edu-badge-current">CURRENT PURSUIT • PRIMARY IDENTITY</span>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--rgb-cyan);">
-                  UNDERGRADUATE
-                </span>
-              </div>
-
-              <h3 class="edu-degree" style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; margin: 0.6rem 0 0.25rem 0;">
-                B.Tech in Computer Science &amp; Artificial Intelligence
-              </h3>
-              <div style="color: var(--text-secondary); font-size: 1rem; font-weight: 500; margin-bottom: 0.75rem;">
-                Vishwakarma Institute of Technology (VIT), Pune
-              </div>
-              
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-                Focused on artificial intelligence principles, algorithmic analysis, systems architecture, object-oriented design, and developing full-stack software applications.
-              </p>
-
-              <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <span class="p-tech-tag">Artificial Intelligence</span>
-                <span class="p-tech-tag">Data Structures &amp; Algorithms</span>
-                <span class="p-tech-tag">Software Engineering</span>
-                <span class="p-tech-tag">Object-Oriented Design</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Foundational Diploma with State Distinction -->
-          <div class="timeline-node reveal-init delay-1">
-            <div class="edu-card">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
-                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
-                  2023 – 2026
-                </span>
-                <span class="edu-accolade-badge">
-                  ★ 150th Rank across Maharashtra
-                </span>
-              </div>
-
-              <h3 class="edu-degree" style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0 0.25rem 0; color: #fff;">
-                Diploma in CO @ Govt. Polytechnic, Jalgaon
-              </h3>
-              <div style="color: var(--text-secondary); font-size: 1rem; font-weight: 500; margin-bottom: 0.75rem;">
-                Govt. Polytechnic, Jalgaon • <span style="color: var(--rgb-cyan); font-weight: 600;">Aggregate: 83.18%</span>
-              </div>
-              
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-                Developed strong computational foundations in C, C++, Java, relational database principles, Android Studio, and web development with PHP. Secured 150th Rank in Category — Maharashtra. Capstone project included the AgriSmart agriculture assistant.
-              </p>
-
-              <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <span class="p-tech-tag">Aggregate: 83.18%</span>
-                <span class="p-tech-tag">150th Rank in Category — Maharashtra</span>
-                <span class="p-tech-tag">C / C++</span>
-                <span class="p-tech-tag">Java</span>
-                <span class="p-tech-tag">Android Studio</span>
-                <span class="p-tech-tag">PHP</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- INTERACTIVE TERMINAL SHELL -->
-    <section id="terminal" class="section">
-      <div class="container">
-        
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-violet);">05 — AYUSH_SHELL v2.2.0</span>
-          <h2 class="section-title">
-            DEVELOPER CONSOLE
-          </h2>
-          <span class="section-line skills-line"></span>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.75rem; font-family: var(--font-mono);">
-            // Type commands or click execution chips to query the portfolio state directly.
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">04 — Education</span>
+          <h2 class="section-title">Education <span class="title-accent">&amp; Journey</span></h2>
+          <p class="section-subtitle">
+            Academic progression from foundational computer engineering to undergraduate CS &amp; AI.
           </p>
-        </div>
+        </header>
 
-        <div class="terminal-command-hints reveal-init">
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--rgb-cyan);">
-            QUICK EXECUTE:
-          </span>
-          <button class="cmd-hint-btn" data-cmd="about">about</button>
-          <button class="cmd-hint-btn" data-cmd="skills">skills</button>
-          <button class="cmd-hint-btn" data-cmd="projects">projects</button>
-          <button class="cmd-hint-btn" data-cmd="education">education</button>
-          <button class="cmd-hint-btn" data-cmd="status">status</button>
-          <button class="cmd-hint-btn" data-cmd="matrix">matrix</button>
-          <button class="cmd-hint-btn" data-cmd="theme">theme</button>
-          <button class="cmd-hint-btn" data-cmd="clear">clear</button>
-        </div>
-
-        <div class="terminal-window reveal-init delay-1">
-          <div class="terminal-titlebar">
-            <div class="term-buttons">
-              <span class="term-btn-dot term-btn-red"></span>
-              <span class="term-btn-dot term-btn-yellow"></span>
-              <span class="term-btn-dot term-btn-green"></span>
+        <div class="journey-spine">
+          <article class="journey-node current reveal-init">
+            <div class="edu-card">
+              <div class="edu-top">
+                <span class="project-badge crimson">Current Pursuit • Undergraduate</span>
+                <span class="project-badge">VIT Pune</span>
+              </div>
+              <h3 class="edu-degree">B.Tech in Computer Science &amp; Artificial Intelligence</h3>
+              <p class="edu-institute">Vishwakarma Institute of Technology (VIT), Pune</p>
+              <p class="edu-summary">
+                Exploring artificial intelligence, data structures and algorithms, database systems, and software architecture while building full-stack and compliance-focused engineering projects.
+              </p>
+              <div class="tech-stack-row" style="margin-bottom:0;">
+                <span class="tech-pill">Artificial Intelligence</span>
+                <span class="tech-pill">DSA &amp; OOP</span>
+                <span class="tech-pill">Database Systems</span>
+                <span class="tech-pill">UI/UX Engineering</span>
+              </div>
             </div>
-            <span class="terminal-title">ayush@vit-pune:~ (zsh)</span>
-            <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--rgb-cyan);">
-              ● ONLINE
-            </span>
-          </div>
+          </article>
 
-          <div class="terminal-body" id="term-scroll-body">
-            <div id="term-output-area"></div>
-            
-            <div class="term-input-line">
-              <span class="term-prompt">ayush@vit-pune:~$</span>
-              <input type="text" id="term-cmd-input" class="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help' or click buttons above..." aria-label="Terminal command input">
-              <span class="term-cursor"></span>
+          <article class="journey-node reveal-init delay-1">
+            <div class="edu-card">
+              <div class="edu-top">
+                <span class="project-badge">2023 – 2026</span>
+                <span class="project-badge crimson">★ 150th Rank in ST Category — All Maharashtra</span>
+              </div>
+              <h3 class="edu-degree">Diploma in Computer Engineering</h3>
+              <p class="edu-institute">Government Polytechnic, Jalgaon • Aggregate: 83.18%</p>
+              <p class="edu-summary">
+                Established strong programming and software fundamentals in C, C++, Java, SQL, PHP web workflows, and Android Studio development. Built the AgriSmart Android prototype and completed a capstone internship project.
+              </p>
+              <div class="tech-stack-row" style="margin-bottom:0;">
+                <span class="tech-pill">83.18% Aggregate</span>
+                <span class="tech-pill">C / C++ / Java</span>
+                <span class="tech-pill">Android Studio</span>
+                <span class="tech-pill">PHP &amp; MySQL</span>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
-
       </div>
     </section>
 
-    <!-- CONTACT SECTION // LET'S BUILD SOMETHING -->
+    <!-- 6. EXPERIENCE & ACTIVITIES (+ AYUSH_SHELL) -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">05 — Experience</span>
+          <h2 class="section-title">Experience <span class="title-accent">&amp; Activities</span></h2>
+          <p class="section-subtitle">
+            Internships, hackathons, collaborative academic systems, and an interactive developer shell.
+          </p>
+        </header>
+
+        <div class="experience-layout">
+          <div class="exp-list reveal-init">
+            <article class="exp-item">
+              <span class="exp-num">01</span>
+              <div>
+                <div class="exp-meta">INTERNSHIP CAPSTONE · SOFTANIC, JALGAON</div>
+                <h3 class="exp-title">Full-Stack Web Developer — SpotOnJalgaon</h3>
+                <p class="exp-desc">
+                  Engineered a PHP and MySQL local venue discovery and reservation platform serving both citizens and venue owners, with multi-category portals, session auth, booking state tracking, and live web deployment.
+                </p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <span class="exp-num">02</span>
+              <div>
+                <div class="exp-meta">HACKATHON BUILD · BUILD WITH GEMINI, PUNE METRO</div>
+                <h3 class="exp-title">Urban Mobility Prototyper — PETH Pune</h3>
+                <p class="exp-desc">
+                  Built an audio-first Pune Metro companion in React 19, TypeScript, and Express featuring a 3-mode geolocation state machine, Google Search and Maps grounding receipts, and multilingual narration pacing.
+                </p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <span class="exp-num">03</span>
+              <div>
+                <div class="exp-meta">ACADEMIC ENGINEERING · VIT PUNE TEAM BUILD</div>
+                <h3 class="exp-title">Backend &amp; Database Systems — AURORA LEDGER</h3>
+                <p class="exp-desc">
+                  Architected an Oracle AI Database 26ai and Java SE 11 GDPR Article 17 academic prototype with PL/SQL compliance packages, immutable audit triggers, and a dual-portal web interface.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div id="terminal" class="terminal-window reveal-init delay-1">
+            <div class="terminal-titlebar">
+              <div class="term-dots" aria-hidden="true">
+                <span style="background:#E62435"></span>
+                <span style="background:#8B5CF6"></span>
+                <span style="background:#542B91"></span>
+              </div>
+              <span class="terminal-title">ayush@vit-pune:~ // AYUSH_SHELL v3.0</span>
+              <span style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--crimson);">● READY</span>
+            </div>
+
+            <div class="term-hints" aria-label="Quick terminal commands">
+              <button type="button" class="cmd-hint-btn" data-cmd="help">help</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="about">about</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="skills">skills</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="education">education</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="experience">experience</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="theme">theme</button>
+              <button type="button" class="cmd-hint-btn" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-body" id="term-scroll-body">
+              <div id="term-output-area"></div>
+              <div class="term-input-line">
+                <span class="term-prompt">ayush@vit-pune:~$</span>
+                <input type="text" id="term-cmd-input" class="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help' or click a command..." aria-label="Developer terminal command input">
+                <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
     <section id="contact" class="section">
       <div class="container">
-        
-        <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-magenta);">06 — TRANSMIT</span>
-          <h2 class="section-title">
-            LET'S BUILD SOMETHING.
-          </h2>
-          <span class="section-line contact-line"></span>
-          <p style="color: var(--text-secondary); font-size: 1.05rem; margin-top: 0.75rem;">
-            Have an idea, project, or opportunity? Let's connect.
+        <header class="section-header reveal-init">
+          <span class="section-eyebrow">06 — Contact</span>
+          <h2 class="section-title">Let's <span class="title-accent">Connect</span></h2>
+          <p class="section-subtitle">
+            Open to software &amp; AI internships, hackathon collaborations, and engineering conversations.
           </p>
-        </div>
+        </header>
 
         <div class="contact-grid">
-          
-          <div class="contact-info-col reveal-init">
-            <div class="contact-card-box">
-              <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.75rem;">
-                Verified Channels
-              </h3>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">
-                Reach out directly via my verified developer networks or send a direct transmission payload.
-              </p>
+          <div class="contact-panel reveal-init">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.45rem;">Verified Channels</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Reach out directly on GitHub, LinkedIn, Instagram, or send a note via the message form.
+            </p>
 
-              <div class="direct-channels">
-                
-                <!-- GitHub -->
-                <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <div class="channel-left">
-                    <span class="channel-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                      </svg>
-                    </span>
-                    <div>
-                      <div class="channel-name">GitHub</div>
-                      <div class="channel-action">github.com/ayush-justdev</div>
-                    </div>
-                  </div>
-                  <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--rgb-cyan);">
-                    VISIT ↗
+            <div class="channel-list">
+              <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
                   </span>
-                </a>
-
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/ayush-thakur-vit/" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <div class="channel-left">
-                    <span class="channel-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.92 0 1.67-.75 1.67-1.67 0-.93-.75-1.68-1.67-1.68-.93 0-1.68.75-1.68 1.68 0 .92.75 1.67 1.68 1.67m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-                      </svg>
-                    </span>
-                    <div>
-                      <div class="channel-name">LinkedIn</div>
-                      <div class="channel-action">linkedin.com/in/ayush-thakur-vit</div>
-                    </div>
+                  <div>
+                    <div class="channel-title">GitHub</div>
+                    <div class="channel-handle">github.com/ayush-justdev</div>
                   </div>
-                  <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--rgb-blue);">
-                    CONNECT ↗
-                  </span>
-                </a>
+                </div>
+                <span class="channel-go">OPEN</span>
+              </a>
 
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/ayush._.innerverse/" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <div class="channel-left">
-                    <span class="channel-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                      </svg>
-                    </span>
-                    <div>
-                      <div class="channel-name">Instagram</div>
-                      <div class="channel-action">@ayush._.innerverse</div>
-                    </div>
+              <a href="https://www.linkedin.com/in/ayush-thakur-vit/" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.92 0 1.67-.75 1.67-1.67 0-.93-.75-1.68-1.67-1.68-.93 0-1.68.75-1.68 1.68 0 .92.75 1.67 1.68 1.67m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">LinkedIn</div>
+                    <div class="channel-handle">linkedin.com/in/ayush-thakur-vit</div>
                   </div>
-                  <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--rgb-magenta);">
-                    FOLLOW ↗
-                  </span>
-                </a>
+                </div>
+                <span class="channel-go">CONNECT</span>
+              </a>
 
-              </div>
+              <a href="https://www.instagram.com/ayush._.innerverse/" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">Instagram</div>
+                    <div class="channel-handle">@ayush._.innerverse</div>
+                  </div>
+                </div>
+                <span class="channel-go">FOLLOW</span>
+              </a>
+
+              <a href="mailto:a2311thakur@gmail.com" class="channel-card">
+                <div class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="channel-title">Email</div>
+                    <div class="channel-handle">a2311thakur@gmail.com</div>
+                  </div>
+                </div>
+                <span class="channel-go">WRITE</span>
+              </a>
             </div>
           </div>
 
-          <div class="reveal-init delay-1">
-            <form id="transmission-form" class="transmission-form">
-              <span style="font-family: var(--font-mono); font-size: 0.725rem; letter-spacing: 0.12em; color: var(--rgb-magenta); text-transform: uppercase;">
-                // TRANSMISSION INTERFACE
-              </span>
-              
-              <div class="form-group">
-                <label for="form-name" class="form-label">Your Name</label>
-                <input type="text" id="form-name" class="form-input" placeholder="e.g. Alex" required>
-              </div>
+          <form id="transmission-form" class="contact-form reveal-init delay-1">
+            <span class="section-eyebrow" style="margin-bottom: 0;">Send a Message</span>
 
-              <div class="form-group">
-                <label for="form-email" class="form-label">Your Email</label>
-                <input type="email" id="form-email" class="form-input" placeholder="alex@domain.com" required>
-              </div>
+            <div class="form-field">
+              <label for="form-name" class="form-label">Your Name</label>
+              <input type="text" id="form-name" name="name" autocomplete="name" class="form-input" placeholder="Your full name" required>
+            </div>
 
-              <div class="form-group">
-                <label for="form-msg" class="form-label">Message</label>
-                <textarea id="form-msg" class="form-textarea" placeholder="Opportunity, collaboration, or note..." required></textarea>
-              </div>
+            <div class="form-field">
+              <label for="form-email" class="form-label">Email Address</label>
+              <input type="email" id="form-email" name="email" inputmode="email" autocomplete="email" class="form-input" placeholder="you@domain.com" required>
+            </div>
 
-              <button type="submit" class="btn-rgb-primary" style="justify-content: center; width: 100%; margin-top: 0.5rem;">
-                <span>TRANSMIT PACKET</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </button>
-            </form>
-          </div>
+            <div class="form-field">
+              <label for="form-msg" class="form-label">Message</label>
+              <textarea id="form-msg" name="message" class="form-textarea" placeholder="Opportunity, collaboration, or engineering note..." required></textarea>
+            </div>
 
+            <button type="submit" class="btn-primary" style="width: 100%;">
+              <span>Send Message</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- 8. MINIMAL FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-content">
+    <div class="container footer-grid">
       <div>
-        <div class="footer-brand">
-          AYUSH<span style="color: var(--rgb-magenta);">.</span>DEV
-        </div>
-        <div class="footer-meta" style="margin-top: 0.25rem;">
-          Vishwakarma Institute of Technology (VIT), Pune • B.Tech CS &amp; AI
-        </div>
+        <div class="footer-brand">AYUSH<span class="brand-text-accent">.DEV</span></div>
+        <div class="footer-sub">B.Tech Computer Science &amp; AI • VIT Pune</div>
       </div>
 
-      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
-        <div class="footer-meta">
-          <span style="color: var(--rgb-cyan);">LOC:</span> PUNE, MAHARASHTRA, IN
-        </div>
-        <div class="footer-meta" style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">
-          &copy; 2026 AYUSH THAKUR • BUILT WITH CURIOSITY.
-        </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ayush-thakur-vit/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+
+      <div class="footer-right">
+        <span>Pune, Maharashtra, India</span>
+        <span>&copy; 2026 Ayush Thakur</span>
       </div>
     </div>
   </footer>
 
-  <!-- PROJECT DETAIL NATIVE DIALOG -->
+  <!-- NATIVE DIALOG MODAL -->
   <dialog id="project-modal" class="modal-dialog" closedby="any" aria-labelledby="modal-dialog-title">
-    <div id="modal-content-area">
-      <!-- Populated dynamically by js/projects.js -->
-    </div>
+    <div id="modal-content-area"></div>
   </dialog>
 
-  <!-- Scripts -->
-  <script src="js/sound.js"></script>
-  <script src="js/background.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/terminal.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/background.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/terminal.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

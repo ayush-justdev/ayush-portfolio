@@ -1,11 +1,11 @@
 /**
- * Interactive Background Engine // Ayush Thakur Portfolio
- * Aesthetic: OBSIDIAN / NEURAL Technical HUD Field
- * Features:
- *  - Interactive Mouse Spotlight Grid (desktop fine pointer)
- *  - Subtle Twinkling Micro-Nodes & Magnetic Threads
- *  - Ambient Parallax Offset on Desktop
- *  - Respects prefers-reduced-motion & user Pause/Play toggle
+ * MILES MORALES: AFTER DARK // Atmospheric Background Engine
+ *  - Deep midnight black (#08090D) base with slow, subtle crimson (#A30F28 / #E62435)
+ *    and muted purple (#542B91 / #8B5CF6) light fields
+ *  - Very faint geometric web lines strictly in the hero area (fades smoothly on scroll)
+ *  - Gentle, minimal atmospheric particles
+ *  - Subtle crimson & violet Spider-Sense ripple on interaction
+ *  - Respects prefers-reduced-motion, tab visibility, and WCAG 2.2.2 pause toggle
  */
 
 (function () {
@@ -17,304 +17,202 @@
   const ctx = canvas.getContext('2d');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointerQuery = window.matchMedia('(pointer: fine)');
-  const ambientBlobs = document.querySelector('.ambient-rgb-blobs');
 
   let width = 0;
   let height = 0;
-  let particles = [];
-  let dataBeams = [];
-  let ripples = [];
-  const mouse = { x: null, y: null, radius: 150 };
   let animationFrameId = null;
   let isTabActive = !document.hidden;
   let isUserPaused = false;
   let isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
+  let scrollY = window.scrollY || 0;
+  let clock = 0;
 
-  const config = {
-    particleCount: window.innerWidth < 768 ? 18 : 44,
-    maxDistance: 115,
-    mouseConnectDist: 140,
-    baseColor: isLightMode ? '2, 132, 199' : '0, 229, 255',
-    violetColor: isLightMode ? '124, 58, 237' : '139, 92, 246',
-    magentaColor: isLightMode ? '219, 39, 119' : '217, 70, 239',
-    nodeSpeed: 0.2,
-    gridStep: 110
-  };
+  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  const particles = [];
+  const ripples = [];
 
   function shouldAnimate() {
     return isTabActive && !isUserPaused && !reducedMotionQuery.matches;
   }
 
-  function updateThemePalette() {
+  function updateThemeState() {
     isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLightMode) {
-      config.baseColor = '2, 132, 199';
-      config.violetColor = '124, 58, 237';
-      config.magentaColor = '219, 39, 119';
-    } else {
-      config.baseColor = '0, 229, 255';
-      config.violetColor = '139, 92, 246';
-      config.magentaColor = '217, 70, 239';
-    }
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      if (p.colorType === 'violet') p.color = config.violetColor;
-      else if (p.colorType === 'base') p.color = config.baseColor;
-      else p.color = config.magentaColor;
-    }
-
-    if (!shouldAnimate()) {
-      drawStaticFrame();
-    }
+    if (!shouldAnimate()) drawFrame(false);
   }
 
-  window.addEventListener('themechange', updateThemePalette);
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * config.nodeSpeed;
-      this.vy = (Math.random() - 0.5) * config.nodeSpeed;
-      this.baseRadius = Math.random() * 1.0 + 0.7;
-      this.phase = Math.random() * Math.PI * 2;
-      this.pulseSpeed = 0.02 + Math.random() * 0.02;
-
-      const rand = Math.random();
-      if (rand > 0.65) {
-        this.colorType = 'violet';
-        this.color = config.violetColor;
-      } else if (rand > 0.35) {
-        this.colorType = 'base';
-        this.color = config.baseColor;
-      } else {
-        this.colorType = 'magenta';
-        this.color = config.magentaColor;
-      }
-      this.baseAlpha = Math.random() * 0.28 + 0.18;
-    }
-
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      this.phase += this.pulseSpeed;
-
-      if (this.x < 0) this.x = width;
-      else if (this.x > width) this.x = 0;
-
-      if (this.y < 0) this.y = height;
-      else if (this.y > height) this.y = 0;
-
-      if (finePointerQuery.matches && mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const distance = Math.hypot(dx, dy);
-
-        if (distance > 0 && distance < mouse.radius) {
-          const force = (mouse.radius - distance) / mouse.radius;
-          this.x -= (dx / distance) * force * 1.2;
-          this.y -= (dy / distance) * force * 1.2;
-        }
-      }
-    }
-
-    draw() {
-      const sinVal = Math.sin(this.phase);
-      const pulseFactor = sinVal * 0.22 + 0.86;
-      const radius = this.baseRadius * pulseFactor;
-      const alpha = this.baseAlpha * pulseFactor;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${this.color}, ${alpha})`;
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  class DataBeam {
-    constructor() {
-      this.reset();
-      this.active = false;
-    }
-
-    reset() {
-      this.x = -160;
-      this.y = Math.floor(Math.random() * Math.max(1, height / config.gridStep)) * config.gridStep;
-      this.speed = 3.8 + Math.random() * 3.0;
-      this.length = 80 + Math.random() * 60;
-      this.color = Math.random() > 0.5 ? config.baseColor : config.violetColor;
-      this.alpha = 0.26;
-    }
-
-    update() {
-      if (!this.active) {
-        if (Math.random() < 0.003) {
-          this.reset();
-          this.active = true;
-        }
-        return;
-      }
-      this.x += this.speed;
-      if (this.x - this.length > width) {
-        this.active = false;
-      }
-    }
-
-    draw() {
-      if (!this.active) return;
-      ctx.save();
-      const grad = ctx.createLinearGradient(this.x - this.length, this.y, this.x, this.y);
-      grad.addColorStop(0, `rgba(${this.color}, 0)`);
-      grad.addColorStop(0.75, `rgba(${this.color}, ${this.alpha})`);
-      grad.addColorStop(1, `rgba(255, 255, 255, ${this.alpha * 1.3})`);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(this.x - this.length, this.y);
-      ctx.lineTo(this.x, this.y);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  class Ripple {
-    constructor(x, y) {
-      this.x = x;
-      this.y = y;
-      this.radius = 2;
-      this.maxRadius = 100;
-      this.speed = 2.4;
-      this.alpha = 0.35;
-      this.color = config.baseColor;
-    }
-
-    update() {
-      this.radius += this.speed;
-      this.alpha = 0.35 * (1 - this.radius / this.maxRadius);
-    }
-
-    draw() {
-      if (this.alpha <= 0) return;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${this.color}, ${this.alpha})`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    config.particleCount = width < 768 ? 18 : 44;
-    initParticles();
-    if (!shouldAnimate()) {
-      drawStaticFrame();
-    }
-  }
+  window.addEventListener('themechange', updateThemeState);
 
   function initParticles() {
-    particles = [];
-    for (let i = 0; i < config.particleCount; i++) {
-      particles.push(new Particle());
-    }
-    dataBeams = width >= 768 ? [new DataBeam(), new DataBeam()] : [];
-  }
-
-  function drawConnections() {
-    for (let i = 0; i < particles.length; i++) {
-      const p1 = particles[i];
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-
-        if (dist < config.maxDistance) {
-          const alpha = (1 - dist / config.maxDistance) * 0.11;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${config.baseColor}, ${alpha})`;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-      }
-
-      if (finePointerQuery.matches && mouse.x !== null && mouse.y !== null) {
-        const mdist = Math.hypot(mouse.x - p1.x, mouse.y - p1.y);
-        if (mdist < config.mouseConnectDist) {
-          const mAlpha = (1 - mdist / config.mouseConnectDist) * 0.2;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(${p1.color}, ${mAlpha})`;
-          ctx.lineWidth = 0.75;
-          ctx.stroke();
-        }
-      }
+    particles.length = 0;
+    const count = width < 768 ? 12 : 24;
+    for (let i = 0; i < count; i++) {
+      const r = Math.random();
+      const tone = r < 0.55 ? '230, 36, 53' : r < 0.85 ? '139, 92, 246' : '244, 244, 247';
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: -0.06 - Math.random() * 0.12,
+        r: Math.random() * 1.1 + 0.45,
+        alpha: Math.random() * 0.2 + 0.06,
+        phase: Math.random() * Math.PI * 2,
+        tone
+      });
     }
   }
 
-  function drawInteractiveGrid() {
-    const step = config.gridStep;
-    const hasDesktopMouse = finePointerQuery.matches && width >= 768 && mouse.x !== null && mouse.y !== null;
-    const spotlightRadius = 220;
+  function drawAmbientLighting(animate) {
+    if (isLightMode) return;
+    if (animate) clock += 0.008;
 
-    ctx.strokeStyle = isLightMode ? 'rgba(15, 23, 42, 0.036)' : 'rgba(255, 255, 255, 0.013)';
-    ctx.lineWidth = 1;
+    const driftX = Math.sin(clock) * 26;
+    const driftY = Math.cos(clock * 0.8) * 18;
+    const px = (pointer.x - 0.5) * -36;
+    const py = (pointer.y - 0.5) * -26;
+    const scrollProgress = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - height));
+    const sweep = Math.sin(scrollProgress * Math.PI);
 
-    for (let x = 0; x < width; x += step) {
+    // Deep Crimson / Blood Red ambient light (drifts across sections with scroll)
+    const x1 = width * (0.16 + sweep * 0.48) + px + driftX;
+    const y1 = height * (0.22 + scrollProgress * 0.34) + py + driftY;
+    const redGlow = ctx.createRadialGradient(x1, y1, 8, x1, y1, Math.max(width, height) * 0.54);
+    redGlow.addColorStop(0, 'rgba(163, 15, 40, 0.2)');
+    redGlow.addColorStop(0.42, 'rgba(230, 36, 53, 0.06)');
+    redGlow.addColorStop(1, 'rgba(8, 9, 13, 0)');
+    ctx.fillStyle = redGlow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Muted Purple / Electric Violet ambient light (counterbalances crimson field)
+    const x2 = width * (0.84 - sweep * 0.46) - px - driftX * 0.8;
+    const y2 = height * (0.44 - scrollProgress * 0.16) - py - driftY * 0.8;
+    const violetGlow = ctx.createRadialGradient(x2, y2, 8, x2, y2, Math.max(width, height) * 0.54);
+    violetGlow.addColorStop(0, 'rgba(84, 43, 145, 0.2)');
+    violetGlow.addColorStop(0.45, 'rgba(139, 92, 246, 0.055)');
+    violetGlow.addColorStop(1, 'rgba(8, 9, 13, 0)');
+    ctx.fillStyle = violetGlow;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function drawFaintHeroWeb() {
+    const heroFade = Math.max(0, 1 - scrollY / Math.max(420, height * 0.82));
+    if (heroFade <= 0.02) return;
+
+    const px = (pointer.x - 0.5) * 18;
+    const py = (pointer.y - 0.5) * 14;
+    const cx = width * 0.82 + px;
+    const cy = height * 0.36 + py - scrollY * 0.18;
+    const maxR = Math.min(width, height) * 0.5;
+    const baseAlpha = (isLightMode ? 0.06 : 0.095) * heroFade;
+
+    const spokes = 8;
+    const rings = 4;
+
+    ctx.save();
+    for (let i = 0; i < spokes; i++) {
+      const ang = (i / spokes) * Math.PI * 2 + 0.2;
+      const ex = cx + Math.cos(ang) * maxR;
+      const ey = cy + Math.sin(ang) * maxR;
+
+      const grad = ctx.createLinearGradient(cx, cy, ex, ey);
+      grad.addColorStop(0, `rgba(230, 36, 53, ${baseAlpha * 1.15})`);
+      grad.addColorStop(0.6, `rgba(139, 92, 246, ${baseAlpha * 0.7})`);
+      grad.addColorStop(1, 'rgba(8, 9, 13, 0)');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 0.9;
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(ex, ey);
       ctx.stroke();
     }
 
-    for (let y = 0; y < height; y += step) {
+    for (let r = 1; r <= rings; r++) {
+      const rad = (r / rings) * maxR * 0.8;
+      const ringAlpha = baseAlpha * (1 - r / (rings + 1.5));
+      ctx.strokeStyle = r % 2 === 1
+        ? `rgba(230, 36, 53, ${ringAlpha})`
+        : `rgba(139, 92, 246, ${ringAlpha * 0.9})`;
+      ctx.lineWidth = 0.8;
       ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
+
+      for (let i = 0; i < spokes; i++) {
+        const a1 = (i / spokes) * Math.PI * 2 + 0.2;
+        const a2 = ((i + 1) / spokes) * Math.PI * 2 + 0.2;
+        const x1 = cx + Math.cos(a1) * rad;
+        const y1 = cy + Math.sin(a1) * rad;
+        const x2 = cx + Math.cos(a2) * rad;
+        const y2 = cy + Math.sin(a2) * rad;
+        const mx = cx + ((x1 + x2) * 0.5 - cx) * 0.88;
+        const my = cy + ((y1 + y2) * 0.5 - cy) * 0.88;
+        if (i === 0) ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(mx, my, x2, y2);
+      }
+      ctx.closePath();
       ctx.stroke();
     }
+    ctx.restore();
+  }
 
-    if (hasDesktopMouse && shouldAnimate()) {
-      const startX = Math.max(0, Math.floor((mouse.x - spotlightRadius) / step) * step);
-      const endX = Math.min(width, Math.ceil((mouse.x + spotlightRadius) / step) * step);
-      const startY = Math.max(0, Math.floor((mouse.y - spotlightRadius) / step) * step);
-      const endY = Math.min(height, Math.ceil((mouse.y + spotlightRadius) / step) * step);
-
-      for (let gx = startX; gx <= endX; gx += step) {
-        for (let gy = startY; gy <= endY; gy += step) {
-          const dist = Math.hypot(mouse.x - gx, mouse.y - gy);
-          if (dist < spotlightRadius) {
-            const alpha = (1 - dist / spotlightRadius) * 0.32;
-            ctx.strokeStyle = `rgba(${config.baseColor}, ${alpha * (isLightMode ? 0.75 : 1)})`;
-            ctx.lineWidth = 1;
-            const arm = 4;
-            ctx.beginPath();
-            ctx.moveTo(gx - arm, gy);
-            ctx.lineTo(gx + arm, gy);
-            ctx.moveTo(gx, gy - arm);
-            ctx.lineTo(gx, gy + arm);
-            ctx.stroke();
-          }
+  function drawParticles(animate) {
+    for (const p of particles) {
+      if (animate) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += 0.018;
+        if (p.y < -8) {
+          p.y = height + 8;
+          p.x = Math.random() * width;
         }
+        if (p.x < 0) p.x = width;
+        else if (p.x > width) p.x = 0;
+      }
+      const pulse = 0.72 + Math.sin(p.phase) * 0.28;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.tone}, ${p.alpha * pulse * (isLightMode ? 0.55 : 1)})`;
+      ctx.fill();
+    }
+  }
+
+  function drawRipples(animate) {
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      if (animate) {
+        rp.radius += rp.speed;
+        rp.alpha = 0.45 * (1 - rp.radius / rp.maxRadius);
+      }
+      if (rp.alpha <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(230, 36, 53, ${rp.alpha})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      if (rp.radius > 16) {
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius * 0.75, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(139, 92, 246, ${rp.alpha * 0.75})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
       }
     }
   }
 
-  function drawStaticFrame() {
+  function drawFrame(animate) {
+    if (animate) {
+      pointer.x += (pointer.tx - pointer.x) * 0.05;
+      pointer.y += (pointer.ty - pointer.y) * 0.05;
+    }
+
     ctx.clearRect(0, 0, width, height);
-    drawInteractiveGrid();
-    drawConnections();
-    for (let i = 0; i < particles.length; i++) {
-      particles[i].draw();
-    }
+    drawAmbientLighting(animate);
+    drawFaintHeroWeb();
+    drawParticles(animate);
+    drawRipples(animate);
   }
 
   function render() {
@@ -322,30 +220,7 @@
       animationFrameId = null;
       return;
     }
-
-    ctx.clearRect(0, 0, width, height);
-    drawInteractiveGrid();
-
-    for (let i = 0; i < dataBeams.length; i++) {
-      dataBeams[i].update();
-      dataBeams[i].draw();
-    }
-
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      ripples[i].update();
-      ripples[i].draw();
-      if (ripples[i].alpha <= 0) {
-        ripples.splice(i, 1);
-      }
-    }
-
-    drawConnections();
-
-    for (let i = 0; i < particles.length; i++) {
-      particles[i].update();
-      particles[i].draw();
-    }
-
+    drawFrame(true);
     animationFrameId = requestAnimationFrame(render);
   }
 
@@ -354,7 +229,7 @@
     if (shouldAnimate()) {
       animationFrameId = requestAnimationFrame(render);
     } else {
-      drawStaticFrame();
+      drawFrame(false);
     }
   }
 
@@ -365,46 +240,43 @@
     }
   }
 
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    initParticles();
+    if (!shouldAnimate()) drawFrame(false);
+  }
+
   window.addEventListener('resize', resize);
 
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-
-    if (ambientBlobs && finePointerQuery.matches && shouldAnimate() && width >= 768) {
-      const offsetX = ((e.clientX / width) - 0.5) * -18;
-      const offsetY = ((e.clientY / height) - 0.5) * -18;
-      ambientBlobs.style.setProperty('--blob-px', `${offsetX.toFixed(1)}px`);
-      ambientBlobs.style.setProperty('--blob-py', `${offsetY.toFixed(1)}px`);
-    }
+  window.addEventListener('scroll', () => {
+    scrollY = window.scrollY || 0;
+    if (!shouldAnimate()) drawFrame(false);
   }, { passive: true });
 
-  window.addEventListener('mouseout', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
+  window.addEventListener('mousemove', (e) => {
+    if (!finePointerQuery.matches) return;
+    pointer.tx = e.clientX / Math.max(1, width);
+    pointer.ty = e.clientY / Math.max(1, height);
+  }, { passive: true });
 
   window.addEventListener('click', (e) => {
     if (shouldAnimate() && width >= 768 && ripples.length < 4) {
-      ripples.push(new Ripple(e.clientX, e.clientY));
+      ripples.push({ x: e.clientX, y: e.clientY, radius: 6, maxRadius: 115, speed: 2.8, alpha: 0.45 });
     }
   });
 
   document.addEventListener('visibilitychange', () => {
     isTabActive = !document.hidden;
-    if (isTabActive) {
-      startLoop();
-    } else {
-      stopLoop();
-    }
+    if (isTabActive) startLoop();
+    else stopLoop();
   });
 
   reducedMotionQuery.addEventListener('change', () => {
-    if (shouldAnimate()) {
-      startLoop();
-    } else {
+    if (shouldAnimate()) startLoop();
+    else {
       stopLoop();
-      drawStaticFrame();
+      drawFrame(false);
     }
   });
 
@@ -414,7 +286,7 @@
       document.documentElement.classList.toggle('motion-paused', isUserPaused);
       if (isUserPaused) {
         stopLoop();
-        drawStaticFrame();
+        drawFrame(false);
       } else {
         startLoop();
       }
@@ -422,6 +294,10 @@
     },
     isPaused: function () {
       return isUserPaused || reducedMotionQuery.matches;
+    },
+    triggerPulse: function (x = width * 0.72, y = height * 0.42) {
+      if (!shouldAnimate()) return;
+      ripples.push({ x, y, radius: 8, maxRadius: 210, speed: 4.5, alpha: 0.55 });
     }
   };
 
