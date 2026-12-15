@@ -51,22 +51,22 @@ Verified screenshots and vector interface cards presented inside the portfolio s
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon Web Interface" width="100%" /><br />
+    <td width="25%" align="center">
+      <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon Web Interface" width="50%" /><br />
       <sub><strong>SpotOnJalgaon</strong> — Live Venue Discovery Platform</sub>
     </td>
-    <td width="50%" align="center">
-      <img src="assets/images/aurora_admin_dark.png" alt="AURORA LEDGER Compliance Admin Console" width="100%" /><br />
+    <td width="25%" align="center">
+      <img src="assets/images/aurora_admin_dark.png" alt="AURORA LEDGER Compliance Admin Console" width="50%" /><br />
       <sub><strong>AURORA LEDGER</strong> — Compliance Studio (Dark Mode)</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <img src="assets/images/peth_transit_view.svg" alt="PETH Pune Metro Transit Card" width="100%" /><br />
+    <td width="25%" align="center">
+      <img src="assets/images/peth_transit_view.svg" alt="PETH Pune Metro Transit Card" width="50%" /><br />
       <sub><strong>PETH — Pune Metro</strong> — Corridor &amp; Audio Pacing View</sub>
     </td>
-    <td width="50%" align="center">
-      <img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart Mobile Dashboard" width="100%" /><br />
+    <td width="25%" align="center">
+      <img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart Mobile Dashboard" width="50%" /><br />
       <sub><strong>AgriSmart</strong> — Material 3 Android Dashboard</sub>
     </td>
   </tr>
