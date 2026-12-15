@@ -153,6 +153,21 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  transform: translate3d(var(--blob-px, 0px), var(--blob-py, 0px), 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .rgb-blob {
+    animation: none !important;
+    opacity: 0.06 !important;
+  }
+  .ambient-rgb-blobs {
+    transform: none !important;
+  }
+  .scanline-overlay {
+    display: none;
+  }
 }
 
 .rgb-blob {
@@ -290,7 +305,7 @@ body {
 }
 
 /* --- THEME TRANSITION SYSTEM --- */
-html, body, .site-header, .project-card, .edu-card, .dossier-card, .skill-group-card, .contact-card, .transmission-form, .terminal-window, .modal-container, .phone-mockup, .browser-mockup, .hud-btn, .btn-rgb-secondary {
+html, body, .site-header, .project-showcase-card, .edu-card, .dossier-card, .skill-category-card, .contact-card-box, .transmission-form, .terminal-window, .modal-dialog, .phone-mockup, .browser-mockup, .hud-btn, .btn-rgb-secondary {
   transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
               color 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
               border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), 

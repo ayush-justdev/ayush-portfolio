@@ -35,16 +35,29 @@ const SoundEngine = (function () {
   }
 
   function updateSoundUI() {
-    const btn = document.getElementById('sfx-toggle');
-    if (!btn) return;
-    const textSpan = btn.querySelector('.sfx-status');
-    if (isSoundEnabled) {
-      btn.classList.add('active');
-      if (textSpan) textSpan.textContent = 'ON';
-    } else {
-      btn.classList.remove('active');
-      if (textSpan) textSpan.textContent = 'OFF';
-    }
+    const btns = [
+      document.getElementById('sfx-toggle'),
+      document.getElementById('mobile-sfx-toggle')
+    ].filter(Boolean);
+    btns.forEach((btn) => {
+      const textSpan = btn.querySelector('.sfx-status');
+      if (isSoundEnabled) {
+        btn.classList.add('active');
+        if (textSpan) textSpan.textContent = 'ON';
+      } else {
+        btn.classList.remove('active');
+        if (textSpan) textSpan.textContent = 'OFF';
+      }
+    });
+  }
+
+  function unlockAudioOnGesture() {
+    if (!isSoundEnabled || audioCtx) return;
+    const resume = () => {
+      initAudioContext();
+    };
+    document.addEventListener('pointerdown', resume, { once: true, passive: true });
+    document.addEventListener('keydown', resume, { once: true, passive: true });
   }
 
   // Load user preference
@@ -52,15 +65,17 @@ const SoundEngine = (function () {
     try {
       const saved = localStorage.getItem('ayush_sfx_enabled');
       if (saved === '1') {
-        // Will be resumed on first user click
         isSoundEnabled = true;
+        unlockAudioOnGesture();
       }
     } catch (e) {}
     updateSoundUI();
   }
 
   function playChirp(freq = 800, duration = 0.05, type = 'sine', gainVal = 0.05) {
-    if (!isSoundEnabled || !audioCtx) return;
+    if (!isSoundEnabled) return;
+    if (!audioCtx) initAudioContext();
+    if (!audioCtx) return;
 
     try {
       const osc = audioCtx.createOscillator();
@@ -84,7 +99,9 @@ const SoundEngine = (function () {
   }
 
   function playHover() {
-    if (!isSoundEnabled || !audioCtx) return;
+    if (!isSoundEnabled) return;
+    if (!audioCtx) initAudioContext();
+    if (!audioCtx) return;
     try {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -104,7 +121,9 @@ const SoundEngine = (function () {
   }
 
   function playAction() {
-    if (!isSoundEnabled || !audioCtx) return;
+    if (!isSoundEnabled) return;
+    if (!audioCtx) initAudioContext();
+    if (!audioCtx) return;
     try {
       const now = audioCtx.currentTime;
       const osc1 = audioCtx.createOscillator();
@@ -134,7 +153,9 @@ const SoundEngine = (function () {
   }
 
   function playTerminalKey() {
-    if (!isSoundEnabled || !audioCtx) return;
+    if (!isSoundEnabled) return;
+    if (!audioCtx) initAudioContext();
+    if (!audioCtx) return;
     try {
       const freq = 450 + Math.random() * 200;
       const osc = audioCtx.createOscillator();
@@ -170,15 +191,17 @@ const SoundEngine = (function () {
 document.addEventListener('DOMContentLoaded', () => {
   SoundEngine.loadPreference();
 
-  const sfxBtn = document.getElementById('sfx-toggle');
-  if (sfxBtn) {
-    sfxBtn.addEventListener('click', () => {
-      SoundEngine.toggle();
+  [document.getElementById('sfx-toggle'), document.getElementById('mobile-sfx-toggle')]
+    .filter(Boolean)
+    .forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundEngine.toggle();
+      });
     });
-  }
 
   // Bind subtle hover/click sounds to interactive elements
   document.querySelectorAll('button, a, .hud-btn, .skill-badge').forEach((el) => {
+    if (el.id === 'sfx-toggle' || el.id === 'mobile-sfx-toggle') return;
     el.addEventListener('mouseenter', () => SoundEngine.hover());
     el.addEventListener('click', () => SoundEngine.click());
   });

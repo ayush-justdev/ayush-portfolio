@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" role="img" aria-label="PETH Pune In-Train Audio-First Transit &amp; Heritage View">
+  <rect width="800" height="500" fill="#060A12"/>
+  <!-- Top Bar -->
+  <rect width="800" height="56" fill="#0B111E"/>
+  <line x1="0" y1="56" x2="800" y2="56" stroke="#1E293B"/>
+  <text x="28" y="34" font-family="monospace" font-size="14" font-weight="700" fill="#22D3EE">PETH // PUNE METRO</text>
+  <rect x="560" y="15" width="66" height="26" rx="5" fill="#164E63" stroke="#22D3EE" stroke-opacity="0.6"/>
+  <text x="593" y="32" text-anchor="middle" font-family="monospace" font-size="11" fill="#F8FAFC">EN</text>
+  <rect x="634" y="15" width="66" height="26" rx="5" fill="#0F172A" stroke="#1E293B"/>
+  <text x="667" y="32" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#94A3B8">हिन्दी</text>
+  <rect x="708" y="15" width="66" height="26" rx="5" fill="#0F172A" stroke="#1E293B"/>
+  <text x="741" y="32" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#94A3B8">मराठी</text>
+
+  <!-- Route Bead Strip -->
+  <g transform="translate(28, 78)">
+    <rect width="744" height="84" rx="10" fill="#0B1220" stroke="#1E293B"/>
+    <text x="18" y="24" font-family="monospace" font-size="10.5" fill="#22D3EE">IN-TRAIN MODE · PINK LINE (PMR-L3) · ETA 42s</text>
+    <line x1="48" y1="54" x2="696" y2="54" stroke="#334155" stroke-width="3"/>
+    <line x1="48" y1="54" x2="412" y2="54" stroke="#22D3EE" stroke-width="3"/>
+    <circle cx="48" cy="54" r="7" fill="#22D3EE"/>
+    <circle cx="230" cy="54" r="6" fill="#0B1220" stroke="#22D3EE" stroke-width="2.5"/>
+    <circle cx="412" cy="54" r="8" fill="#22D3EE"/>
+    <circle cx="570" cy="54" r="5" fill="#0B1220" stroke="#8B5CF6" stroke-width="2"/>
+    <circle cx="696" cy="54" r="7" fill="#0B1220" stroke="#64748B" stroke-width="2"/>
+  </g>
+
+  <!-- Narration Card -->
+  <g transform="translate(28, 182)">
+    <rect width="744" height="196" rx="12" fill="#0D1424" stroke="#1E293B"/>
+    <text x="24" y="34" font-family="monospace" font-size="11" fill="#A78BFA">LATENCY-AWARE AUDIO NARRATION · WORD BUDGET: 78 WORDS</text>
+    <text x="24" y="72" font-family="sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Approaching Shivajinagar Civic &amp; Heritage Hub</text>
+    <text x="24" y="106" font-family="sans-serif" font-size="14" fill="#CBD5E1">"As the train glides toward the Mutha river corridor, look toward the</text>
+    <text x="24" y="128" font-family="sans-serif" font-size="14" fill="#CBD5E1">eastern skyline—connecting university campuses to historic Pune peths..."</text>
+
+    <!-- Waveform + Grounding Chips -->
+    <rect x="24" y="148" width="210" height="30" rx="6" fill="#080D18" stroke="#164E63"/>
+    <text x="129" y="167" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#22D3EE">Search + Maps Grounded</text>
+
+    <rect x="248" y="148" width="220" height="30" rx="6" fill="#080D18" stroke="#1E293B"/>
+    <text x="358" y="167" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#94A3B8">TTS: gemini-3.8-flash-lite-tts</text>
+
+    <rect x="482" y="148" width="238" height="30" rx="6" fill="#080D18" stroke="#1E293B"/>
+    <text x="601" y="167" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#34D399">6s Arrival Closing Reserve</text>
+  </g>
+
+  <!-- Bottom Controls -->
+  <rect x="28" y="398" width="744" height="74" rx="10" fill="#0B111E" stroke="#1E293B"/>
+  <text x="48" y="432" font-family="monospace" font-size="11.5" fill="#94A3B8">FALLBACK LADDER: Gemini Live Grounded → Browser TTS → Offline Cached Pack (25 Segments)</text>
+  <text x="48" y="454" font-family="monospace" font-size="11" fill="#64748B">MODES: Station (Geofence) · In-Train (Speed ≥ 5 m/s) · Exit (Nearby Places) · DemoLabDrawer</text>
+</svg>

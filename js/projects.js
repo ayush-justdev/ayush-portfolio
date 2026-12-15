@@ -1,117 +1,160 @@
 /**
- * Projects Engine & Modal Inspector // Ayush Thakur Portfolio
- * Detailed technical breakdown for:
- * 01 - AgriSmart (Android / Java)
- * 02 - SpotOnJalgaon (PHP / Softanic Internship Capstone)
+ * Projects Engine & Native Dialog Inspector // Ayush Thakur Portfolio
+ * 01 - AURORA LEDGER (Oracle 26ai / Java SE 11)
+ * 02 - PETH Pune (React / TypeScript / @google/genai)
+ * 03 - SpotOnJalgaon (PHP / MySQL)
+ * 04 - AgriSmart (Java / Android SDK)
  */
 
 const ProjectsManager = (function () {
   'use strict';
 
   const projectsData = {
-    agrismart: {
+    'aurora-ledger': {
       id: '01',
-      title: 'AgriSmart',
-      subtitle: 'Smart Agriculture Assistant & Decision Support Mobile Application',
-      type: 'Android Application',
-      stack: ['Java', 'Android Studio', 'APIs', 'OOP', 'Mobile Development'],
-      badge: 'Diploma Project',
-      origin: 'Developed as part of diploma engineering project work (Diploma in CO @ Govt. Polytechnic, Jalgaon).',
-      imageUrl: 'assets/images/agrismart_dashboard.jpg',
-      imageClass: 'portrait',
-      screenshots: [
-        { url: 'assets/images/agrismart_dashboard.jpg', label: '01 // Dashboard & Advisory (Dark)', tab: 'Dark UI' },
-        { url: 'assets/images/agrismart_light.jpg', label: '02 // Dashboard & Advisory (Light)', tab: 'Light UI' },
-        { url: 'assets/images/agrismart_dark.jpg', label: '03 // Agro-Telemetry & Advisory', tab: 'Telemetry' },
-        { url: 'assets/images/agrismart_crop_recommend.jpg', label: '04 // Crop Prediction Engine', tab: 'Crop Predict' },
-        { url: 'assets/images/agrismart_diagnosis.jpg', label: '05 // Vision AI Disease Scanner', tab: 'Diagnosis' },
-        { url: 'assets/images/agrismart_farming_tips.jpg', label: '06 // Agronomic Best Practices', tab: 'Farming Tips' }
-      ],
-      overview:
-        'AgriSmart is an agriculture-oriented mobile application built to provide farmers with practical tools, live agro-climatic intelligence, and vital market data directly on Android devices, designed for resilience and intuitive field usage.',
+      title: 'AURORA LEDGER',
+      subtitle: 'Automated Right to Be Forgotten (GDPR Article 17) Compliance Engine',
+      type: 'Database & Java Middleware System',
+      stack: ['Oracle AI Database 26ai', 'Java SE 11', 'PL/SQL', 'JDBC (ojdbc11)', 'HTML / CSS / JS'],
+      origin: 'B.Tech Major Project (AY 2026–27) @ Vishwakarma Institute of Technology (VIT), Pune.',
+      imageUrl: 'assets/images/aurora_gate_view.svg',
       modules: [
         {
-          title: 'Agro-Weather Telemetry',
-          desc: 'Integrates meteorological endpoints to provide localized precipitation forecasts, humidity thresholds, and temperature indices crucial for harvest and sowing operations.'
+          title: 'Item-Level Multi-Gate Evaluation',
+          desc: 'PL/SQL engine (PKG_COMPLIANCE_ENGINE.EVALUATE_ITEMS) evaluates each snapshotted personal record against statutory retention windows and active legal holds.'
         },
         {
-          title: 'Crop Recommendation Logic',
-          desc: 'Advisory evaluation mapping seasonal patterns and soil conditions to recommend suitable crop varieties for optimized yield.'
+          title: 'Retention Policies & Judicial Holds',
+          desc: 'Supports 9 personal data categories and USER_LEVEL, CATEGORY_LEVEL, and ITEM_SPECIFIC legal freezes managed via PKG_RULE_MANAGER.'
         },
         {
-          title: 'APMC Mandi Price Monitoring',
-          desc: 'Monitors regional commodity rates across agricultural markets, empowering farmers with transparent price discovery.'
+          title: 'Controlled Dry-Run & Soft-Purge',
+          desc: 'Defaults to dryRun: true simulation forecasts before explicit soft-purge anonymization ([PURGED_RTBF_VERIFIED]) while preserving audit referential integrity.'
         },
         {
-          title: 'Crop Disease Detection (Early Concept)',
-          desc: 'Visual diagnosis workflow concept for identifying common crop ailments and providing targeted treatment guidelines.'
-        },
-        {
-          title: 'Farmer-Centric Utility Suite',
-          desc: 'High-contrast typography, offline caching of critical data, and lightweight execution tailored for varied mobile hardware.'
+          title: 'Immutable Audit Trail & Dual Auth',
+          desc: 'Append-only AUDIT_LOGS protected by TRG_AUDIT_LOGS_IMMUTABLE (ORA-20050), paired with salted SHA-256 user auth and Firebase RS256 admin JWT verification.'
         }
       ],
       architecture: [
-        'Client: Native Android UI engineered in Java within Android Studio',
-        'Networking: Asynchronous HTTP client threads managing external API communication',
-        'Data: Local caching layer for resilient performance in low-connectivity areas'
+        'Presentation Tier (:3000): Portal Hub, User Portal, and Admin Command Centre with Live & Mock modes',
+        'Middleware Tier (:8080): Pure Java SE 11 com.sun.net.httpserver REST service (19 classes, 7 packages)',
+        'Database Tier (:1521/FREEPDB1): Oracle AI Database 26ai Free with 8 3NF tables, 3 PL/SQL packages, 3 triggers & 6 views'
       ],
-      githubUrl: 'https://github.com/ayush-justdev',
-      status: 'Functional Prototype // Diploma Project'
+      githubUrl: 'https://github.com/ayush-justdev/aurora-ledger',
+      status: 'Complete Academic System'
+    },
+
+    'peth-pune': {
+      id: '02',
+      title: 'PETH — Pune Metro',
+      subtitle: 'Place Explainer for Transit & Heritage (Audio-First Multilingual Companion)',
+      type: 'AI Transit Web Application',
+      stack: ['React 19', 'TypeScript', 'Express', 'Vite', 'Tailwind CSS v4', '@google/genai'],
+      origin: 'Built for the Build with Gemini: Pune Metro Hackathon Edition (Urban Mobility Track).',
+      imageUrl: 'assets/images/peth_transit_view.svg',
+      modules: [
+        {
+          title: '3-Mode Transit State Machine',
+          desc: 'Adapts dynamically across Station, In-Train, and Exit modes using browser Geolocation + speed telemetry (with DemoLabDrawer indoor simulator overrides).'
+        },
+        {
+          title: 'Grounded Search & Maps + Receipts',
+          desc: 'Queries Google Search and Google Maps grounding in parallel via @google/genai (gemini-4-hydrogen with gemini-3.1-flash-lite fallback) and displays Grounded vs. Ungrounded comparisons.'
+        },
+        {
+          title: 'Latency-Aware Multilingual Audio Pacing',
+          desc: 'Calculates language-calibrated word budgets (English, Hindi, Marathi) with a 6-second arrival closing reserve and Gemini TTS (gemini-3.8-flash-lite-tts).'
+        },
+        {
+          title: 'Offline Cached Fact Packs',
+          desc: 'Falls back smoothly to 25 authored inter-station fact packs and 5 Pune heritage landmarks with timed large-caption playback when signal drops.'
+        }
+      ],
+      architecture: [
+        'Client: React 19 + TypeScript + Tailwind CSS v4 with Geolocation, Web Audio chime, and live camera frame capture',
+        'Server: Express + tsx backend exposing /api/bootstrap, /api/narrate, /api/tts, /api/query, /api/receipts, /api/nearby',
+        'Data: 23 Pink Line stations (19 operational + 4 closed pass-throughs) plus Purple, Aqua, and Orange Line subsets'
+      ],
+      githubUrl: 'https://github.com/ayush-justdev/peth-pune',
+      status: 'Hackathon Prototype'
     },
 
     spotonjalgaon: {
-      id: '02',
+      id: '03',
       title: 'SpotOnJalgaon',
       subtitle: 'Hyperlocal Venue Discovery & Reservation Management Platform',
-      type: 'PHP Web Application',
-      stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'Database', 'Web Architecture'],
-      badge: 'Softanic Internship Capstone',
-      origin: 'Capstone and final project engineered during diploma internship at Softanic (Diploma in CO @ Govt. Polytechnic, Jalgaon).',
+      type: 'PHP & MySQL Web Application',
+      stack: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap 5'],
+      origin: 'Capstone project built during diploma internship at Softanic (Govt. Polytechnic, Jalgaon).',
       imageUrl: 'assets/images/spoton_hero.png',
       liveUrl: 'https://spotonjalgaon.great-site.net/?i=1',
-      screenshots: [
-        { url: 'assets/images/spoton_hero.png', label: '01 // Hero & Discovery Interface', tab: 'Hero / Search' },
-        { url: 'assets/images/spoton_library_search.png', label: '02 // Library & Category Filters', tab: 'Study Libraries' },
-        { url: 'assets/images/spoton_grid.png', label: '03 // Venue Catalog Grid', tab: 'Catalog Grid' },
-        { url: 'assets/images/spoton_listing.png', label: '04 // Listing & Booking Details', tab: 'Detail / Booking' }
-      ],
-      overview:
-        'SpotOnJalgaon is a full-featured venue discovery and booking management web application built for Jalgaon city. It connects citizens with local facilities while providing venue owners and administrators with end-to-end management tools.',
       modules: [
         {
           title: 'Multicategory Venue Discovery',
-          desc: 'Exploration catalog covering sports turfs, marriage banquet halls, study libraries, and gaming zones with real-time location details.'
+          desc: 'Catalog covering sports turfs, study libraries, marriage banquet halls, and gaming zones across Jalgaon.'
         },
         {
-          title: 'Booking Request Workflow',
-          desc: 'End-to-end reservation system allowing customers to check time-slot availability and submit booking requests with instant status feedback.'
+          title: 'Customer Booking Workflow',
+          desc: 'Session-authenticated customer sign-up/login (password_hash) and reservation requests persisted in MySQL with Pending / Confirmed / Rejected states.'
         },
         {
-          title: 'Owner Portal & Venue Management',
-          desc: 'Dedicated owner authentication, venue profile customization, slot scheduling, and reservation approval/rejection controls.'
-        },
-        {
-          title: 'Admin Dashboard & Earnings Tracking',
-          desc: 'Centralized administrative console with revenue analytics, booking frequency tracking, and platform moderation tools.'
+          title: 'Venue Owner Portal & Analytics',
+          desc: 'Dedicated owner login, venue onboarding forms, booking request approvals, and Chart.js monthly earnings tracking.'
         }
       ],
       architecture: [
-        'Presentation: Semantic HTML5, CSS layout, client-side JavaScript filtering and form validation',
-        'Backend Engine: Modular PHP request handling, session management, and role-based access control',
-        'Data Tier: Relational database schema with relational tables for users, venues, bookings, and slots'
+        'Presentation: Semantic HTML5, CSS3, Bootstrap 5, Tailwind CDN, and Chart.js dashboards',
+        'Backend: Modular PHP (mysqli & PDO) with native $_SESSION role handling',
+        'Database: MySQL tables for turfs, libraries, halls, gaming_zones, *_images, bookings, customers, owner_signup'
       ],
-      githubUrl: 'https://github.com/ayush-justdev',
-      status: 'Internship Capstone // Softanic'
+      githubUrl: 'https://github.com/ayush-justdev/SpotOnJalgaon',
+      status: 'Live Deployed Capstone'
+    },
+
+    agrismart: {
+      id: '04',
+      title: 'AgriSmart',
+      subtitle: 'Smart Agriculture Assistant & Farmer Utility Android App',
+      type: 'Android Application (Java)',
+      stack: ['Java 11', 'Android SDK 34', 'Volley', 'SQLite', 'Firebase Auth & RTDB'],
+      origin: 'Developed as diploma engineering project work at Govt. Polytechnic, Jalgaon.',
+      imageUrl: 'assets/images/agrismart_dashboard.jpg',
+      imageClass: 'portrait',
+      modules: [
+        {
+          title: 'Live Agro-Weather Telemetry',
+          desc: 'Queries OpenWeatherMap REST API via HttpURLConnection, provides rule-based farming suitability advisories, and caches weather reports in SharedPreferences.'
+        },
+        {
+          title: 'APMC Mandi Price Feeds',
+          desc: 'Uses Volley against api.data.gov.in across 12 crops with dynamic district chips and modal/min/max commodity rates.'
+        },
+        {
+          title: 'Offline Crop & Yield Tools',
+          desc: 'Rule-based crop recommendation scoring (weather, rainfall, soil texture) and per-acre yield calculator alongside EN/HI/MR localization and Dark/Light themes.'
+        },
+        {
+          title: 'AI Chat & Disease Module (Roadmap)',
+          desc: 'Single-turn Gemini Q&A (gemini-2.0-flash) is wired; DiseaseActivity currently pairs camera preview with local symptom-chip lookup—image ML classification is planned future work.'
+        }
+      ],
+      architecture: [
+        'Client: Native Java 11 Android UI (minSdk 24, targetSdk 34) with Material 3 Light/Dark themes & EN/HI/MR resources',
+        'Networking: Volley JSON requests (data.gov.in), HttpURLConnection (OpenWeatherMap), Google AI Android SDK',
+        'Persistence: Local SQLite (UserDatabaseHelper), SharedPreferences caches, and Firebase Auth / RTDB'
+      ],
+      githubUrl: 'https://github.com/ayush-justdev/AgriSmart',
+      status: 'Academic Android Prototype'
     }
   };
 
-  const modalOverlay = document.getElementById('project-modal');
+  const modalDialog = document.getElementById('project-modal');
   const modalContainer = document.getElementById('modal-content-area');
 
   function openProjectModal(projectId) {
     const project = projectsData[projectId];
-    if (!project || !modalOverlay || !modalContainer) return;
+    if (!project || !modalDialog || !modalContainer) return;
 
     if (window.SoundEngine) {
       window.SoundEngine.action();
@@ -126,11 +169,11 @@ const ProjectsManager = (function () {
     const modulesHtml = project.modules
       .map(
         (m) => `
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.1rem;">
-          <h4 style="font-family: var(--font-heading); color: #fff; font-size: 1rem; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: var(--rgb-cyan); font-size: 0.8rem;">▶</span> ${m.title}
-          </h4>
-          <p style="color: var(--text-secondary); font-size: 0.925rem; line-height: 1.65;">${m.desc}</p>
+        <div style="background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.05rem;">
+          <h3 style="font-family: var(--font-heading); color: var(--text-primary); font-size: 0.98rem; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--rgb-cyan); font-size: 0.8rem;" aria-hidden="true">▶</span> ${m.title}
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.65;">${m.desc}</p>
         </div>`
       )
       .join('');
@@ -138,8 +181,8 @@ const ProjectsManager = (function () {
     const archHtml = project.architecture
       .map(
         (a) => `
-        <li style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--text-secondary); display: flex; align-items: baseline; gap: 0.5rem;">
-          <span style="color: var(--rgb-magenta);">//</span> ${a}
+        <li style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: baseline; gap: 0.5rem;">
+          <span style="color: var(--rgb-violet);" aria-hidden="true">//</span> ${a}
         </li>`
       )
       .join('');
@@ -162,39 +205,37 @@ const ProjectsManager = (function () {
       <div class="modal-header">
         <div>
           <span class="project-tag-type">${project.type}</span>
-          <h2 style="font-family: var(--font-heading); font-size: 1.75rem; margin-top: 0.4rem; color: #fff;">
+          <h1 id="modal-dialog-title" style="font-family: var(--font-heading); font-size: 1.65rem; margin-top: 0.4rem; color: var(--text-primary);">
             ${project.title} <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">// ARCHITECTURE</span>
-          </h2>
+          </h1>
         </div>
-        <button class="modal-close-btn" id="modal-close" aria-label="Close modal">✕</button>
+        <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close architecture details" autofocus>✕</button>
       </div>
       <div class="modal-body">
         ${imgHtml}
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">${tagsHtml}</div>
-        
+
         <div>
-          <h3 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-cyan); margin-bottom: 0.5rem;">
-            // Project Context & Purpose
-          </h3>
-          <p style="color: var(--text-primary); font-size: 1.05rem; line-height: 1.7;">${project.overview}</p>
-          <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem; font-style: italic;">
-            ${project.origin}
-          </p>
+          <h2 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-cyan); margin-bottom: 0.5rem;">
+            // Project Context &amp; Purpose
+          </h2>
+          <p style="color: var(--text-primary); font-size: 1rem; line-height: 1.7;">${project.subtitle}</p>
+          <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.45rem;">${project.origin}</p>
         </div>
 
         <div>
-          <h3 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-blue); margin-bottom: 0.75rem;">
-            // Core Modules & Functional Capabilities
-          </h3>
+          <h2 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-blue); margin-bottom: 0.75rem;">
+            // Verified Modules &amp; Capabilities
+          </h2>
           <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem;">
             ${modulesHtml}
           </div>
         </div>
 
-        <div style="background: rgba(13, 13, 20, 0.95); border: 1px dashed rgba(139, 92, 246, 0.35); border-radius: 8px; padding: 1.25rem;">
-          <h3 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-violet); margin-bottom: 0.75rem;">
-            // Technical Pipeline & Architecture
-          </h3>
+        <div style="background: var(--bg-tertiary); border: 1px dashed rgba(139, 92, 246, 0.35); border-radius: 8px; padding: 1.2rem;">
+          <h2 style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rgb-violet); margin-bottom: 0.75rem;">
+            // System Architecture
+          </h2>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
             ${archHtml}
           </ul>
@@ -207,18 +248,18 @@ const ProjectsManager = (function () {
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
             ${liveBtnHtml}
             <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="${project.liveUrl ? 'btn-rgb-secondary' : 'btn-rgb-primary'}" style="padding: 0.6rem 1.25rem; font-size: 0.8rem;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              View on GitHub
+              <span>View Repository ↗</span>
             </a>
           </div>
         </div>
       </div>
     `;
 
-    modalOverlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    if (typeof modalDialog.showModal === 'function') {
+      modalDialog.showModal();
+    } else {
+      modalDialog.setAttribute('open', '');
+    }
 
     const closeBtn = document.getElementById('modal-close');
     if (closeBtn) {
@@ -227,9 +268,12 @@ const ProjectsManager = (function () {
   }
 
   function closeModal() {
-    if (!modalOverlay) return;
-    modalOverlay.classList.remove('open');
-    document.body.style.overflow = '';
+    if (!modalDialog) return;
+    if (typeof modalDialog.close === 'function' && modalDialog.open) {
+      modalDialog.close();
+    } else {
+      modalDialog.removeAttribute('open');
+    }
     if (window.SoundEngine) {
       window.SoundEngine.click();
     }
@@ -244,33 +288,29 @@ const ProjectsManager = (function () {
       });
     });
 
-    if (modalOverlay) {
-      modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) {
-          closeModal();
-        }
+    // Progressive fallback for browsers lacking <dialog closedby="any">
+    if (modalDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = modalDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      modalDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e);
+      });
+      modalDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) closeModal();
       });
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('open')) {
-        closeModal();
-      }
-    });
   }
 
   return {
-    init: init,
+    init,
     open: openProjectModal,
     close: closeModal
   };
 })();
 
-/**
- * Project Showcase Controller & Isolated 3D Screenshot Carousel Engine
- * 1. Outer Navigation: Switch between projects (01 AgriSmart, 02 SpotOnJalgaon)
- * 2. Inner 3D Carousel: Manages floating screenshot stack (prev/active/next) strictly confined to right column
- */
 const ProjectShowcaseController = (function () {
   'use strict';
 
@@ -278,13 +318,12 @@ const ProjectShowcaseController = (function () {
   const screenshotCarousels = [];
 
   const PROJECT_TITLES = [
-    { title: 'AGRISMART', color: 'var(--rgb-cyan)' },
-    { title: 'SPOTONJALGAON', color: '#10b981' }
+    { title: 'AURORA LEDGER', color: 'var(--rgb-violet)' },
+    { title: 'PETH — PUNE METRO', color: 'var(--rgb-cyan)' },
+    { title: 'SPOTONJALGAON', color: '#10b981' },
+    { title: 'AGRISMART', color: 'var(--rgb-cyan)' }
   ];
 
-  /**
-   * Class managing an isolated 3D screenshot carousel for a single project
-   */
   class ScreenshotCarousel {
     constructor(container) {
       this.container = container;
@@ -302,32 +341,22 @@ const ProjectShowcaseController = (function () {
       this.currentX = 0;
 
       if (!this.stage || this.totalCards === 0) return;
-
       this.bindEvents();
       this.updateState();
     }
 
     updateState(direction = 'next', outgoingIndex = -1) {
-      if (this.cleanupTimer) {
-        clearTimeout(this.cleanupTimer);
-      }
-
+      if (this.cleanupTimer) clearTimeout(this.cleanupTimer);
       const total = this.totalCards;
 
       this.cards.forEach((card, idx) => {
         card.classList.remove(
-          'active',
-          'prev',
-          'next',
-          'hidden',
-          'shot-in-from-right',
-          'shot-in-from-left',
-          'shot-out-to-left',
-          'shot-out-to-right'
+          'active', 'prev', 'next', 'hidden',
+          'shot-in-from-right', 'shot-in-from-left',
+          'shot-out-to-left', 'shot-out-to-right'
         );
 
         const offset = (idx - this.currentIndex + total) % total;
-
         if (offset === 0) {
           card.classList.add('active');
           if (direction === 'next' && outgoingIndex !== -1 && outgoingIndex !== this.currentIndex) {
@@ -350,58 +379,39 @@ const ProjectShowcaseController = (function () {
         }
       });
 
-      // Cleanup directional animation classes after spring completes
       this.cleanupTimer = setTimeout(() => {
         this.cards.forEach((card) => {
-          card.classList.remove(
-            'shot-in-from-right',
-            'shot-in-from-left',
-            'shot-out-to-left',
-            'shot-out-to-right'
-          );
+          card.classList.remove('shot-in-from-right', 'shot-in-from-left', 'shot-out-to-left', 'shot-out-to-right');
         });
       }, 550);
 
-      // Update Active View Label
       const activeCard = this.cards[this.currentIndex];
       if (activeCard && this.labelEl) {
         const label = activeCard.getAttribute('data-label');
-        if (label) {
-          this.labelEl.innerHTML = label;
-        }
+        if (label) this.labelEl.textContent = label;
       }
 
-      // Update Tabs Strip
       this.tabs.forEach((tab, idx) => {
-        if (idx === this.currentIndex) {
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-        } else {
-          tab.classList.remove('active');
-          tab.setAttribute('aria-selected', 'false');
-        }
+        const active = idx === this.currentIndex;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
       });
     }
 
     goTo(targetIndex, direction = 'next') {
       if (this.totalCards <= 1) return;
-
       if (targetIndex >= this.totalCards) targetIndex = 0;
       if (targetIndex < 0) targetIndex = this.totalCards - 1;
       if (targetIndex === this.currentIndex) return;
 
       const outgoing = this.currentIndex;
       this.currentIndex = targetIndex;
-
       this.updateState(direction, outgoing);
 
-      if (window.SoundEngine) {
-        window.SoundEngine.click();
-      }
+      if (window.SoundEngine) window.SoundEngine.click();
     }
 
     bindEvents() {
-      // Step Buttons
       if (this.prevBtn) {
         this.prevBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -416,7 +426,6 @@ const ProjectShowcaseController = (function () {
         });
       }
 
-      // Tab Buttons
       this.tabs.forEach((tab, index) => {
         tab.addEventListener('click', (e) => {
           e.preventDefault();
@@ -426,26 +435,19 @@ const ProjectShowcaseController = (function () {
         });
       });
 
-      // Direct Clicking on 3D Floating Cards (Prev / Next)
       this.cards.forEach((card) => {
         card.addEventListener('click', (e) => {
-          // If clicking an external link inside the browser mockup bar, let it work
           if (e.target.closest('a, button, input')) return;
-
-          if (card.classList.contains('next')) {
+          if (card.classList.contains('next') || card.classList.contains('active')) {
             e.preventDefault();
             this.goTo(this.currentIndex + 1, 'next');
           } else if (card.classList.contains('prev')) {
             e.preventDefault();
             this.goTo(this.currentIndex - 1, 'prev');
-          } else if (card.classList.contains('active')) {
-            // Clicking active mockup advances to next view
-            this.goTo(this.currentIndex + 1, 'next');
           }
         });
       });
 
-      // Pointer & Touch Swipe on Stage
       this.initSwipe();
     }
 
@@ -468,13 +470,8 @@ const ProjectShowcaseController = (function () {
         if (!this.isDragging) return;
         this.isDragging = false;
         const deltaX = this.currentX - this.startX;
-        const threshold = 40;
-
-        if (deltaX < -threshold) {
-          this.goTo(this.currentIndex + 1, 'next');
-        } else if (deltaX > threshold) {
-          this.goTo(this.currentIndex - 1, 'prev');
-        }
+        if (deltaX < -40) this.goTo(this.currentIndex + 1, 'next');
+        else if (deltaX > 40) this.goTo(this.currentIndex - 1, 'prev');
       };
 
       stage.addEventListener('mousedown', onStart);
@@ -486,9 +483,6 @@ const ProjectShowcaseController = (function () {
     }
   }
 
-  /**
-   * Switch active project card (01 AgriSmart, 02 SpotOnJalgaon)
-   */
   function switchProject(targetIndex) {
     const cards = document.querySelectorAll('.project-showcase-card');
     const totalProjects = cards.length;
@@ -500,58 +494,37 @@ const ProjectShowcaseController = (function () {
 
     currentProjectIndex = targetIndex;
 
-    // Update Project Cards Display
     cards.forEach((card, idx) => {
-      if (idx === currentProjectIndex) {
-        card.classList.add('active');
-      } else {
-        card.classList.remove('active');
-      }
+      card.classList.toggle('active', idx === currentProjectIndex);
     });
 
-    // Update HUD Counter
     const counterEl = document.getElementById('project-current-num');
     if (counterEl) {
       counterEl.textContent = `0${currentProjectIndex + 1}`;
     }
 
-    // Update Project Indicator Title & Dot
     const titleEl = document.getElementById('project-active-title');
     const dotEl = document.getElementById('project-indicator-dot');
     const meta = PROJECT_TITLES[currentProjectIndex] || PROJECT_TITLES[0];
 
-    if (titleEl) {
-      titleEl.textContent = meta.title;
-    }
-    if (dotEl) {
-      dotEl.style.background = meta.color;
-    }
+    if (titleEl) titleEl.textContent = meta.title;
+    if (dotEl) dotEl.style.background = meta.color;
 
-    // Update Bottom Thumbnail Pills
     const thumbPills = document.querySelectorAll('.project-thumb-pill');
     thumbPills.forEach((pill, idx) => {
-      if (idx === currentProjectIndex) {
-        pill.classList.add('active');
-        pill.setAttribute('aria-selected', 'true');
-      } else {
-        pill.classList.remove('active');
-        pill.setAttribute('aria-selected', 'false');
-      }
+      const active = idx === currentProjectIndex;
+      pill.classList.toggle('active', active);
+      pill.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    if (window.SoundEngine) {
-      window.SoundEngine.click();
-    }
+    if (window.SoundEngine) window.SoundEngine.click();
   }
 
   function init() {
-    // 1. Initialize Inner Screenshot Carousels for each project
-    const cards = document.querySelectorAll('.project-showcase-card');
-    cards.forEach((card) => {
+    document.querySelectorAll('.project-showcase-card').forEach((card) => {
       screenshotCarousels.push(new ScreenshotCarousel(card));
     });
 
-    // 2. Bind Outer Project Switcher Navigation Buttons
     const prevBtn = document.getElementById('project-prev-btn');
     const nextBtn = document.getElementById('project-next-btn');
 
@@ -569,18 +542,13 @@ const ProjectShowcaseController = (function () {
       });
     }
 
-    // 3. Bind Bottom Quick Switcher Pills
-    const thumbPills = document.querySelectorAll('.project-thumb-pill');
-    thumbPills.forEach((pill) => {
+    document.querySelectorAll('.project-thumb-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         const target = parseInt(pill.getAttribute('data-project-target'), 10);
-        if (!isNaN(target)) {
-          switchProject(target);
-        }
+        if (!isNaN(target)) switchProject(target);
       });
     });
 
-    // 4. Keyboard Arrow Navigation (when in projects section viewport)
     window.addEventListener('keydown', (e) => {
       const carouselEl = document.getElementById('projects');
       if (!carouselEl) return;
@@ -589,36 +557,23 @@ const ProjectShowcaseController = (function () {
 
       if (inView && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         if (e.key === 'ArrowRight') {
-          if (e.shiftKey) {
-            switchProject(currentProjectIndex + 1);
-          } else {
-            const activeCarousel = screenshotCarousels[currentProjectIndex];
-            if (activeCarousel) {
-              activeCarousel.goTo(activeCarousel.currentIndex + 1, 'next');
-            }
-          }
+          if (e.shiftKey) switchProject(currentProjectIndex + 1);
+          else screenshotCarousels[currentProjectIndex]?.goTo(screenshotCarousels[currentProjectIndex].currentIndex + 1, 'next');
         } else if (e.key === 'ArrowLeft') {
-          if (e.shiftKey) {
-            switchProject(currentProjectIndex - 1);
-          } else {
-            const activeCarousel = screenshotCarousels[currentProjectIndex];
-            if (activeCarousel) {
-              activeCarousel.goTo(activeCarousel.currentIndex - 1, 'prev');
-            }
-          }
+          if (e.shiftKey) switchProject(currentProjectIndex - 1);
+          else screenshotCarousels[currentProjectIndex]?.goTo(screenshotCarousels[currentProjectIndex].currentIndex - 1, 'prev');
         }
       }
     });
   }
 
   return {
-    init: init,
-    switchProject: switchProject,
+    init,
+    switchProject,
     getCarousels: () => screenshotCarousels
   };
 })();
 
-// Provide BBCarousel alias for backward compatibility
 const BBCarousel = ProjectShowcaseController;
 window.ProjectShowcaseController = ProjectShowcaseController;
 window.BBCarousel = BBCarousel;

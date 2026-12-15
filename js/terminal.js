@@ -1,6 +1,6 @@
 /**
  * Interactive Developer Terminal // Ayush Thakur Portfolio
- * Emulates a cybernetic developer shell (ayush_shell v2.1.0)
+ * Emulates a developer shell (ayush_shell v2.2.0)
  */
 
 (function () {
@@ -16,14 +16,14 @@
 
   const terminalResponses = {
     help: `
-AVAILABLE COMMANDS // AYUSH_SHELL v2.1.0:
+AVAILABLE COMMANDS // AYUSH_SHELL v2.2.0:
   • about       : Display developer identity & background
   • skills      : List verified technical competencies
-  • projects    : Review featured builds (AgriSmart, SpotOnJalgaon)
-  • education   : View academic achievements (VIT Pune, GP Jalgaon 83.18%, 150th Rank in Category — Maharashtra)
+  • projects    : Review featured systems (AURORA LEDGER, PETH, SpotOnJalgaon, AgriSmart)
+  • education   : View academic trajectory (VIT Pune, GP Jalgaon)
   • contact     : Transmit verified social channels (GitHub, LinkedIn, Instagram)
   • status      : Current system coordinates & operational telemetry
-  • matrix      : Execute cyber visual stream
+  • matrix      : Execute visual hex stream
   • clear       : Clear terminal window
   • date        : Print current timestamp & local time
   • theme       : Switch interface mode ('theme light', 'theme dark', 'theme toggle')
@@ -31,31 +31,40 @@ AVAILABLE COMMANDS // AYUSH_SHELL v2.1.0:
 
     about: `
 IDENTITY // AYUSH THAKUR:
-  • Role         : Computer Science & AI Student + Developer
+  • Role         : B.Tech Computer Science & AI Student
   • Institute    : Vishwakarma Institute of Technology (VIT), Pune
-  • Focus Areas  : Software Development, Android, AI, Web Architecture, APIs
-  • Philosophy   : Practical builder turning ideas into real software.
+  • Focus Areas  : Java & Oracle Systems, Android, Full-Stack Web, Applied AI, UI/UX
+  • Philosophy   : Engineering ideas into useful digital experiences.
 `,
 
     skills: `
 VERIFIED TECHNICAL ARSENAL:
   [Programming]       : C, C++, Java, Python
-  [Web Engineering]   : HTML, CSS, JavaScript, PHP
-  [Development]       : Android Studio, Android Development, API Integration
-  [Computer Science]  : OOP, Data Structures & Algorithms, Problem Solving
-  [Tools]             : Git, GitHub, Turbo C++
+  [Web Engineering]   : HTML5, CSS3, JavaScript, PHP
+  [Android]           : Android Studio, Android SDK
+  [Databases]         : SQL, MySQL, Oracle Database
+  [Core Concepts]     : OOP, Data Structures & Algorithms, REST APIs, UI/UX
+  [Tools]             : Git, GitHub, VS Code
 `,
 
     projects: `
-FEATURED BUILDS:
-  01. AgriSmart [Android Application]
-      - Stack: Java, Android Studio, Weather & Mandi APIs
-      - Purpose: Agriculture-focused assistant for weather telemetry, crop recommendations & disease detection.
-  
-  02. SpotOnJalgaon [PHP Web Application]
-      - Stack: PHP, HTML, CSS, JavaScript, Database
-      - Purpose: Hyperlocal venue discovery & booking platform (Turfs, Marriage halls, Libraries, Gaming zones). Capstone at Softanic.
+FEATURED ENGINEERING SYSTEMS:
+  01. AURORA LEDGER [Privacy Compliance Engine]
+      - Stack: Oracle AI Database 26ai, Java SE 11, JDBC, PL/SQL, HTML/CSS/JS
+      - Purpose: GDPR Article 17 evaluation, retention rules, legal holds, dry-run simulation & immutable audit logs.
+
+  02. PETH — Pune Metro [Audio-First Transit & Heritage AI]
+      - Stack: React 19, TypeScript, Express, Vite, @google/genai (Search + Maps + TTS)
+      - Purpose: Multilingual (EN/HI/MR), latency-aware metro companion with offline pack fallback.
+
+  03. SpotOnJalgaon [PHP Web Platform]
+      - Stack: PHP, MySQL, HTML5, CSS3, JavaScript
+      - Purpose: Local venue discovery & booking workflow (Turfs, Libraries, Halls, Gaming Zones).
       - Live Project: https://spotonjalgaon.great-site.net/?i=1
+
+  04. AgriSmart [Android Application]
+      - Stack: Java 11, Android SDK, Volley, SQLite, Firebase
+      - Purpose: Live agro-weather, APMC mandi rates, crop & yield tools (image ML planned).
 `,
 
     education: `
@@ -63,28 +72,27 @@ ACADEMIC TRAJECTORY:
   [CURRENT - PRIMARY]
   • Degree      : B.Tech in Computer Science & Artificial Intelligence
   • Institute   : Vishwakarma Institute of Technology (VIT), Pune
-  
+
   [FOUNDATIONAL DIPLOMA]
-  • Qualification: Diploma in CO @ Govt. Polytechnic, Jalgaon (2023–2026)
-  • Institute   : Govt. Polytechnic, Jalgaon
+  • Qualification: Diploma in Computer Engineering @ Govt. Polytechnic, Jalgaon (2023–2026)
   • Aggregate   : 83.18%
   • Distinction : 150th Rank in Category — Maharashtra
 `,
 
     contact: `
-VERIFIED TRANSMISSION CHANNELS:
+VERIFIED CHANNELS:
   • GitHub      : https://github.com/ayush-justdev
   • LinkedIn    : https://www.linkedin.com/in/ayush-thakur-vit/
-  • Instagram   : https://www.instagram.com/ayush._.yoru/
+  • Instagram   : https://www.instagram.com/ayush._.innerverse/
   • Location    : Pune, Maharashtra, India
 `,
 
     status: `
 SYSTEM TELEMETRY:
-  • Status      : OPERATIONAL [100% ONLINE]
+  • Status      : OPERATIONAL [ONLINE]
   • Coordinates : 18.5204° N, 73.8567° E [Pune, India]
-  • Anchor      : VIT Pune // CS & AI
-  • Availability: Open to Internships & High-Impact Software Initiatives
+  • Anchor      : VIT Pune // B.Tech CS & AI
+  • Availability: Open to Internships & Collaborative Engineering Builds
 `
   };
 
@@ -98,7 +106,7 @@ SYSTEM TELEMETRY:
     historyIndex = commandHistory.length;
 
     const userLine = document.createElement('div');
-    userLine.innerHTML = `<span style="color: var(--rgb-cyan);">ayush@vit-pune:~$</span> <span style="color: #fff;">${escapeHtml(rawCmd)}</span>`;
+    userLine.innerHTML = `<span style="color: var(--rgb-cyan);">ayush@vit-pune:~$</span> <span style="color: var(--text-primary);">${escapeHtml(rawCmd)}</span>`;
     termOutput.appendChild(userLine);
 
     if (window.SoundEngine) {
@@ -183,9 +191,9 @@ SYSTEM TELEMETRY:
       count++;
       if (termBody) termBody.scrollTop = termBody.scrollHeight;
 
-      if (count > 16) {
+      if (count > 14) {
         clearInterval(interval);
-        matrixDiv.textContent = '>> SPECTRUM STREAM COMPLETED // AYUSH_SHELL STABLE.';
+        matrixDiv.textContent = '>> NEURAL STREAM COMPLETED // AYUSH_SHELL STABLE.';
       }
     }, 60);
   }
@@ -228,5 +236,5 @@ SYSTEM TELEMETRY:
     });
   });
 
-  printOutput(`>> AYUSH_SHELL v2.1.0 INITIALIZED.\n>> Environment: VIT Pune [CS & AI]\n>> Type 'help' or click hint badges to inspect.`);
+  printOutput(`>> AYUSH_SHELL v2.2.0 INITIALIZED.\n>> Environment: VIT Pune [B.Tech CS & AI]\n>> Type 'help' or click quick commands above to inspect.`);
 })();

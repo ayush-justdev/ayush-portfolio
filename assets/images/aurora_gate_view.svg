@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" role="img" aria-label="AURORA LEDGER Compliance Evaluation View">
+  <rect width="800" height="500" fill="#080B12"/>
+  <!-- Sidebar -->
+  <rect width="190" height="500" fill="#0C101B"/>
+  <line x1="190" y1="0" x2="190" y2="500" stroke="#1E293B"/>
+  <text x="22" y="38" font-family="monospace" font-size="13" font-weight="700" fill="#A78BFA">AURORA LEDGER</text>
+  <text x="22" y="56" font-family="monospace" font-size="10" fill="#64748B">COMPLIANCE SUITE</text>
+
+  <rect x="14" y="80" width="162" height="32" rx="6" fill="#1E1B4B" stroke="#6366F1" stroke-opacity="0.5"/>
+  <text x="28" y="100" font-family="sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">Deletion Requests</text>
+  <text x="28" y="136" font-family="sans-serif" font-size="12" fill="#94A3B8">Retention Policies</text>
+  <text x="28" y="168" font-family="sans-serif" font-size="12" fill="#94A3B8">Legal Holds</text>
+  <text x="28" y="200" font-family="sans-serif" font-size="12" fill="#94A3B8">Audit Ledger</text>
+
+  <!-- Main Header -->
+  <text x="218" y="42" font-family="sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">GDPR Article 17 — Item-Level Evaluation</text>
+  <rect x="618" y="22" width="156" height="26" rx="13" fill="#052E16" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="696" y="39" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="600" fill="#34D399">DRY_RUN: ENABLED</text>
+
+  <!-- KPI Row -->
+  <g transform="translate(218, 70)">
+    <rect width="174" height="74" rx="8" fill="#0F1422" stroke="#1E293B"/>
+    <text x="14" y="24" font-family="monospace" font-size="10" fill="#64748B">TOTAL ITEMS</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">18</text>
+
+    <rect x="190" width="174" height="74" rx="8" fill="#0F1422" stroke="#1E293B"/>
+    <text x="204" y="24" font-family="monospace" font-size="10" fill="#34D399">APPROVED PURGE</text>
+    <text x="204" y="54" font-family="sans-serif" font-size="24" font-weight="700" fill="#34D399">11</text>
+
+    <rect x="380" width="176" height="74" rx="8" fill="#0F1422" stroke="#1E293B"/>
+    <text x="394" y="24" font-family="monospace" font-size="10" fill="#F59E0B">RETAINED (HOLD/TAX)</text>
+    <text x="394" y="54" font-family="sans-serif" font-size="24" font-weight="700" fill="#FBBF24">7</text>
+  </g>
+
+  <!-- Table Card -->
+  <g transform="translate(218, 166)">
+    <rect width="556" height="304" rx="10" fill="#0C111E" stroke="#1E293B"/>
+    <text x="18" y="28" font-family="monospace" font-size="11" fill="#22D3EE">PKG_COMPLIANCE_ENGINE.EVALUATE_ITEMS</text>
+    <line x1="0" y1="44" x2="556" y2="44" stroke="#1E293B"/>
+
+    <!-- Row 1 -->
+    <text x="18" y="76" font-family="monospace" font-size="11.5" fill="#E2E8F0">PURCHASE_HISTORY</text>
+    <text x="220" y="76" font-family="monospace" font-size="11" fill="#94A3B8">730d Statutory</text>
+    <rect x="424" y="60" width="112" height="22" rx="4" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="480" y="75" text-anchor="middle" font-family="monospace" font-size="10" fill="#FBBF24">RETAINED</text>
+
+    <!-- Row 2 -->
+    <line x1="18" y1="96" x2="538" y2="96" stroke="#1E293B" stroke-opacity="0.6"/>
+    <text x="18" y="126" font-family="monospace" font-size="11.5" fill="#E2E8F0">MARKETING_PREFS</text>
+    <text x="220" y="126" font-family="monospace" font-size="11" fill="#94A3B8">Expired · No Hold</text>
+    <rect x="424" y="110" width="112" height="22" rx="4" fill="#052E16" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="480" y="125" text-anchor="middle" font-family="monospace" font-size="10" fill="#34D399">APPROVED</text>
+
+    <!-- Row 3 -->
+    <line x1="18" y1="146" x2="538" y2="146" stroke="#1E293B" stroke-opacity="0.6"/>
+    <text x="18" y="176" font-family="monospace" font-size="11.5" fill="#E2E8F0">SESSION_TELEMETRY</text>
+    <text x="220" y="176" font-family="monospace" font-size="11" fill="#94A3B8">3d Ephemeral</text>
+    <rect x="424" y="160" width="112" height="22" rx="4" fill="#052E16" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="480" y="175" text-anchor="middle" font-family="monospace" font-size="10" fill="#34D399">APPROVED</text>
+
+    <!-- Row 4 -->
+    <line x1="18" y1="196" x2="538" y2="196" stroke="#1E293B" stroke-opacity="0.6"/>
+    <text x="18" y="226" font-family="monospace" font-size="11.5" fill="#E2E8F0">KYC_VERIFICATION</text>
+    <text x="220" y="226" font-family="monospace" font-size="11" fill="#94A3B8">Active Legal Hold</text>
+    <rect x="424" y="210" width="112" height="22" rx="4" fill="#3B0764" stroke="#A855F7" stroke-opacity="0.6"/>
+    <text x="480" y="225" text-anchor="middle" font-family="monospace" font-size="10" fill="#E9D5FF">FROZEN HOLD</text>
+
+    <!-- Footer Note -->
+    <rect x="18" y="254" width="520" height="34" rx="6" fill="#080C16" stroke="#1E293B"/>
+    <text x="30" y="275" font-family="monospace" font-size="10.5" fill="#94A3B8">TRG_AUDIT_LOGS_IMMUTABLE: ORA-20050 Active · Soft-Purge Protected</text>
+  </g>
+</svg>

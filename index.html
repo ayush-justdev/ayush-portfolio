@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <!-- Ambient RGB Light Blooms & Cursor -->
   <div class="ambient-rgb-blobs">
@@ -68,7 +69,7 @@
       <!-- HUD Controls -->
       <div class="nav-actions">
         <!-- Advance Theme Mode Toggle -->
-        <button id="theme-toggle" class="hud-btn theme-toggle-btn" title="Toggle Light / Dark UI Mode" aria-label="Toggle Theme Mode">
+        <button id="theme-toggle" class="hud-btn theme-toggle-btn hud-desktop-only" title="Toggle Light / Dark UI Mode" aria-label="Toggle Theme Mode">
           <span class="theme-icon-slot">
             <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -88,9 +89,14 @@
           <span class="theme-status-text">DARK</span>
         </button>
 
+        <!-- Ambient Motion Toggle (WCAG 2.2.2) -->
+        <button id="motion-toggle" class="hud-btn hud-desktop-only" title="Pause or resume background animations" aria-label="Pause background animations">
+          <span>MOTION: <span class="motion-status">LIVE</span></span>
+        </button>
+
         <!-- SFX Synthesizer Toggle -->
-        <button id="sfx-toggle" class="hud-btn" title="Toggle cybernetic audio feedback" aria-label="Toggle Sound Effects">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button id="sfx-toggle" class="hud-btn hud-desktop-only" title="Toggle audio feedback" aria-label="Toggle Sound Effects">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
@@ -98,14 +104,14 @@
         </button>
 
         <!-- GitHub Quick Icon -->
-        <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="hud-btn" title="GitHub Profile">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="hud-btn hud-desktop-only" title="GitHub Profile" aria-label="GitHub Profile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
         </a>
 
         <!-- Mobile Menu Trigger -->
-        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
           <span></span>
@@ -144,35 +150,40 @@
         </span>
         <span class="theme-status-text">DARK</span>
       </button>
+      <button id="mobile-motion-toggle" class="hud-btn" style="flex: 1; justify-content: center;">
+        <span>MOTION: <span class="motion-status">LIVE</span></span>
+      </button>
+      <button id="mobile-sfx-toggle" class="hud-btn" style="flex: 1; justify-content: center;">
+        <span>SFX: <span class="sfx-status">OFF</span></span>
+      </button>
     </div>
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="content-wrapper">
+  <main id="main-content" class="content-wrapper">
 
-    <!-- HERO SECTION // PATH DRAWING CENTERPIECE -->
+    <!-- HERO SECTION // CHOREOGRAPHED INTRODUCTION -->
     <section id="hero" class="hero-section">
       <div class="hero-inner">
-        
-        <!-- Eyebrow -->
-        <div class="hero-eyebrow reveal-init">
-          <span class="eyebrow-dot"></span>
-          <span>CS &amp; AI • DEVELOPER</span>
+        <h1 class="visually-hidden">Ayush Thakur — Computer Science &amp; AI Student at VIT Pune</h1>
+
+        <!-- Step 2: Availability / Developer Status Indicator -->
+        <div class="hero-eyebrow hero-step-status">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>AVAILABLE FOR INTERNSHIPS &amp; BUILDS · VIT PUNE</span>
         </div>
 
-        <!-- Path Drawing SVG Name Centerpiece -->
-        <div class="path-drawing-container reveal-init delay-1" title="Click to replay path drawing">
+        <!-- Step 3: Path Drawing SVG Name Centerpiece -->
+        <div class="path-drawing-container" title="Click to replay path drawing">
           <div class="hero-name-ambient-glow" aria-hidden="true"></div>
 
-          <svg 
-            class="path-drawing-svg" 
-            viewBox="0 0 1020 180" 
+          <svg
+            class="path-drawing-svg"
+            viewBox="0 0 1020 175"
             preserveAspectRatio="xMidYMid meet"
-            role="img" 
-            aria-label="Ayush Thakur"
+            aria-hidden="true"
           >
             <defs>
-              <!-- Continuous RGB Light Spectrum Gradient: Cyan -> Electric Blue -> Violet -> Magenta -> Pink -->
               <linearGradient id="rgb-name-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#00F5FF"/>
                 <stop offset="25%" stop-color="#3B82F6"/>
@@ -181,9 +192,8 @@
                 <stop offset="100%" stop-color="#FF4ECD"/>
               </linearGradient>
 
-              <!-- Layered Soft Glow Filter -->
               <filter id="path-glow-filter" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -191,10 +201,9 @@
               </filter>
             </defs>
 
-            <!-- Vector Glyph Stroke for AYUSH THAKUR -->
             <text
               x="50%"
-              y="55%"
+              y="54%"
               text-anchor="middle"
               dominant-baseline="central"
               stroke="url(#rgb-name-gradient)"
@@ -209,39 +218,42 @@
           </svg>
         </div>
 
-        <!-- Tagline -->
-        <p class="hero-tagline reveal-init delay-2">
-          Computer Science &amp; AI student building software, Android applications, and ideas into reality.
+        <!-- Step 4: Role -->
+        <p class="hero-role hero-step-role">Computer Science &amp; AI Student | VIT Pune</p>
+
+        <!-- Step 5: Tagline -->
+        <p class="hero-tagline hero-step-tagline">
+          Engineering ideas into useful digital experiences across Java, Android, databases, and applied AI.
         </p>
 
-        <!-- Primary Actions -->
-        <div class="hero-actions reveal-init delay-3">
+        <!-- Step 6: Staggered Primary Actions -->
+        <div class="hero-actions hero-step-actions">
           <a href="#projects" class="btn-rgb-primary">
             <span>VIEW PROJECTS</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
 
           <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
             </svg>
             <span>GITHUB</span>
           </a>
 
           <a href="https://www.linkedin.com/in/ayush-thakur-vit/" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.92 0 1.67-.75 1.67-1.67 0-.93-.75-1.68-1.67-1.68-.93 0-1.68.75-1.68 1.68 0 .92.75 1.67 1.68 1.67m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
             </svg>
             <span>LINKEDIN</span>
           </a>
         </div>
 
-        <!-- Scroll Indicator -->
-        <a href="#about" class="hero-scroll-indicator reveal-init delay-4" aria-label="Scroll to About section">
+        <!-- Step 7: Scroll Indicator -->
+        <a href="#about" class="hero-scroll-indicator hero-step-scroll" aria-label="Scroll to About section">
           <span>↓ SCROLL</span>
-          <span class="scroll-line-anim"></span>
+          <span class="scroll-line-anim" aria-hidden="true"></span>
         </a>
 
       </div>
@@ -305,7 +317,7 @@
 
               <div class="dossier-item">
                 <span class="dossier-k">Education</span>
-                <span class="dossier-v" style="color: #fff; font-weight: 500;">
+                <span class="dossier-v" style="font-weight: 500;">
                   B.Tech CS &amp; AI @ VIT Pune
                 </span>
               </div>
@@ -371,30 +383,45 @@
           <div class="skill-category-card reveal-init delay-1">
             <div class="skill-cat-header">
               <h3 class="skill-cat-title">
-                <span class="skill-cat-icon">🌐</span> Web
+                <span class="skill-cat-icon" aria-hidden="true">🌐</span> Web
               </h3>
               <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">STACK</span>
             </div>
             <div class="skill-badge-container">
-              <span class="skill-badge"><span class="skill-badge-dot"></span>HTML</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>CSS</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>HTML5</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>CSS3</span>
               <span class="skill-badge"><span class="skill-badge-dot"></span>JavaScript</span>
               <span class="skill-badge"><span class="skill-badge-dot"></span>PHP</span>
             </div>
           </div>
 
-          <!-- Development -->
+          <!-- Android -->
           <div class="skill-category-card reveal-init delay-2">
             <div class="skill-cat-header">
               <h3 class="skill-cat-title">
-                <span class="skill-cat-icon">📱</span> Development
+                <span class="skill-cat-icon" aria-hidden="true">📱</span> Android
               </h3>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">SYSTEMS</span>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">MOBILE</span>
             </div>
             <div class="skill-badge-container">
               <span class="skill-badge"><span class="skill-badge-dot"></span>Android Studio</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Android Development</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>API Integration</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>Android SDK</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>REST API Integration</span>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skill-category-card reveal-init delay-2">
+            <div class="skill-cat-header">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true">🗄️</span> Databases
+              </h3>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">DATA</span>
+            </div>
+            <div class="skill-badge-container">
+              <span class="skill-badge"><span class="skill-badge-dot"></span>SQL</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>MySQL</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>Oracle Database</span>
             </div>
           </div>
 
@@ -402,14 +429,15 @@
           <div class="skill-category-card reveal-init delay-3">
             <div class="skill-cat-header">
               <h3 class="skill-cat-title">
-                <span class="skill-cat-icon">🧠</span> Computer Science
+                <span class="skill-cat-icon" aria-hidden="true">🧠</span> Concepts
               </h3>
               <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">CORE</span>
             </div>
             <div class="skill-badge-container">
               <span class="skill-badge"><span class="skill-badge-dot"></span>OOP</span>
               <span class="skill-badge"><span class="skill-badge-dot"></span>DSA</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Problem Solving</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>Database Management</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>UI/UX Design</span>
             </div>
           </div>
 
@@ -417,14 +445,14 @@
           <div class="skill-category-card reveal-init delay-4">
             <div class="skill-cat-header">
               <h3 class="skill-cat-title">
-                <span class="skill-cat-icon">⚡</span> Tools
+                <span class="skill-cat-icon" aria-hidden="true">⚡</span> Tools
               </h3>
               <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">WORKFLOW</span>
             </div>
             <div class="skill-badge-container">
               <span class="skill-badge"><span class="skill-badge-dot"></span>Git</span>
               <span class="skill-badge"><span class="skill-badge-dot"></span>GitHub</span>
-              <span class="skill-badge"><span class="skill-badge-dot"></span>Turbo C++</span>
+              <span class="skill-badge"><span class="skill-badge-dot"></span>VS Code</span>
             </div>
           </div>
 
@@ -433,10 +461,10 @@
       </div>
     </section>
 
-    <!-- PROJECTS SECTION // 3 BUILDS -->
+    <!-- PROJECTS SECTION // 4 FEATURED SYSTEMS -->
     <section id="projects" class="section">
       <div class="container">
-        
+
         <div class="section-header reveal-init">
           <span class="section-num" style="color: var(--rgb-cyan);">03 — FEATURED SYSTEMS</span>
           <h2 class="section-title">
@@ -444,7 +472,7 @@
           </h2>
           <span class="section-line projects-line"></span>
           <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.75rem; font-family: var(--font-mono); letter-spacing: 0.02em;">
-            // Production architectures &amp; native systems engineered with full-stack discipline.
+            // Compliance engines, AI transit tools, web platforms, and Android utilities.
           </p>
         </div>
 
@@ -454,43 +482,369 @@
             <div class="project-counter-box">
               <span class="project-current-num" id="project-current-num">01</span>
               <span class="project-slash">/</span>
-              <span class="project-total-num">02</span>
+              <span class="project-total-num">04</span>
             </div>
 
             <div class="project-name-indicator" id="project-name-indicator">
-              <span class="eyebrow-dot" id="project-indicator-dot" style="background: var(--rgb-cyan);"></span>
-              <span id="project-active-title">AGRISMART</span>
+              <span class="eyebrow-dot" id="project-indicator-dot" style="background: var(--rgb-violet);"></span>
+              <span id="project-active-title">AURORA LEDGER</span>
             </div>
 
             <div class="project-nav-buttons">
-              <button class="project-nav-btn" id="project-prev-btn" aria-label="Previous project" title="Previous Project (←)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <button class="project-nav-btn" id="project-prev-btn" aria-label="Previous project" title="Previous Project">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M15 18l-6-6 6-6"/>
                 </svg>
               </button>
-              <button class="project-nav-btn" id="project-next-btn" aria-label="Next project" title="Next Project (→)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <button class="project-nav-btn" id="project-next-btn" aria-label="Next project" title="Next Project">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9 18l6-6-6-6"/>
                 </svg>
               </button>
             </div>
           </div>
 
-          <!-- Project Cards Stage: Static Left Side + Isolated 3D Screenshot Carousel Right Side -->
+          <!-- Project Cards Stage -->
           <div class="project-cards-stage" id="project-cards-stage">
 
             <!-- ==========================================
-                 PROJECT 01: AGRISMART (ANDROID / JAVA)
+                 PROJECT 01: AURORA LEDGER
                  ========================================== -->
-            <article class="project-showcase-card active" data-index="0" data-project-id="agrismart">
-              <!-- Left Column: Static Project Information (Zero Carousel Motion) -->
+            <article class="project-showcase-card active" data-index="0" data-project-id="aurora-ledger">
+              <div class="project-info-column">
+                <div>
+                  <div class="project-top-meta">
+                    <span class="project-tag-type" style="background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); color: var(--rgb-violet);">
+                      Database &amp; Java System
+                    </span>
+                    <span class="project-id-num">// 01</span>
+                  </div>
+
+                  <h3 class="project-title">AURORA LEDGER</h3>
+                  <div class="project-origin-tag">
+                    <span class="eyebrow-dot" style="background: var(--rgb-violet);"></span>
+                    <span>GDPR Article 17 Compliance Engine • VIT Pune Major Project</span>
+                  </div>
+
+                  <p class="project-summary">
+                    An automated Right to Be Forgotten privacy compliance and data governance engine built on Oracle AI Database 26ai and pure Java SE 11, evaluating erasure requests at the individual item level before anonymization.
+                  </p>
+
+                  <ul class="project-features-list">
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Item-Level Evaluation:</strong> PL/SQL packages score each snapshotted record against retention rules and legal holds.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Dry-Run Simulation:</strong> Defaults to safe forecast mode before irreversible soft-purge anonymization.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Immutable Audit Trail:</strong> Trigger-enforced append-only logs (ORA-20050) with Firebase RS256 admin auth.</span>
+                    </li>
+                  </ul>
+
+                  <div class="project-tech-tags">
+                    <span class="p-tech-tag">Oracle 26ai</span>
+                    <span class="p-tech-tag">Java SE 11</span>
+                    <span class="p-tech-tag">PL/SQL</span>
+                    <span class="p-tech-tag">JDBC</span>
+                    <span class="p-tech-tag">HTML / CSS / JS</span>
+                  </div>
+                </div>
+
+                <div class="project-bottom-actions">
+                  <button type="button" class="btn-rgb-primary" data-inspect-project="aurora-ledger">
+                    <span>Inspect Architecture</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                  </button>
+                  <a href="https://github.com/ayush-justdev/aurora-ledger" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
+                    <span>GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-media-column">
+                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.24) 0%, rgba(0, 240, 255, 0.12) 50%, transparent 75%);" aria-hidden="true"></div>
+                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="aurora-carousel">
+                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Multi-Gate Erasure Evaluation">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
+                        <div class="browser-address">localhost:3000/admin-panel/</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/aurora_gate_view.svg" alt="AURORA LEDGER Item-Level Evaluation View" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // 3-Tier Oracle &amp; Java Architecture">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
+                        <div class="browser-address">oracle://FREEPDB1/AURORA_APP</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/aurora_audit_view.svg" alt="AURORA LEDGER Multi-Tier Architecture View" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="screenshot-meta-bar">
+                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous View">‹</button>
+                  <div class="screenshot-active-badge">
+                    <span class="eyebrow-dot" style="background: var(--rgb-violet);"></span>
+                    <span class="screenshot-label-text">01 // Multi-Gate Erasure Evaluation</span>
+                  </div>
+                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next View">›</button>
+                </div>
+                <div class="screenshot-tabs-strip" role="tablist" aria-label="AURORA LEDGER Views">
+                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Evaluation</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Architecture</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==========================================
+                 PROJECT 02: PETH PUNE
+                 ========================================== -->
+            <article class="project-showcase-card" data-index="1" data-project-id="peth-pune">
+              <div class="project-info-column">
+                <div>
+                  <div class="project-top-meta">
+                    <span class="project-tag-type" style="background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.35); color: var(--rgb-cyan);">
+                      AI Transit Web App
+                    </span>
+                    <span class="project-id-num">// 02</span>
+                  </div>
+
+                  <h3 class="project-title">PETH — Pune Metro</h3>
+                  <div class="project-origin-tag">
+                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
+                    <span>Pune Metro Hackathon • Audio-First Transit &amp; Heritage</span>
+                  </div>
+
+                  <p class="project-summary">
+                    An audio-first, multilingual (English, Hindi, Marathi) Pune Metro companion delivering Google Search and Maps grounded transit narration dynamically paced to inter-station arrival windows.
+                  </p>
+
+                  <ul class="project-features-list">
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>3-Mode State Machine:</strong> Transitions across Station, In-Train, and Exit views with GPS telemetry &amp; Demo Lab controls.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Latency-Aware Pacing:</strong> Dynamic word budgeting per language, Gemini TTS, and 6-second arrival closing reserve.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Receipts &amp; Offline Packs:</strong> Side-by-side Grounded vs. Ungrounded proofs plus 25 offline segment fact packs.</span>
+                    </li>
+                  </ul>
+
+                  <div class="project-tech-tags">
+                    <span class="p-tech-tag">React 19</span>
+                    <span class="p-tech-tag">TypeScript</span>
+                    <span class="p-tech-tag">@google/genai</span>
+                    <span class="p-tech-tag">Express + Vite</span>
+                    <span class="p-tech-tag">Tailwind CSS</span>
+                  </div>
+                </div>
+
+                <div class="project-bottom-actions">
+                  <button type="button" class="btn-rgb-primary" data-inspect-project="peth-pune">
+                    <span>Inspect Architecture</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                  </button>
+                  <a href="https://github.com/ayush-justdev/peth-pune" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
+                    <span>GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-media-column">
+                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(0, 240, 255, 0.22) 0%, rgba(59, 130, 246, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
+                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="peth-carousel">
+                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // In-Train Audio Narration &amp; Pacing">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
+                        <div class="browser-address">peth://in-train/PMR-L3</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/peth_transit_view.svg" alt="PETH Pune In-Train Audio Pacing View" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Search &amp; Maps Grounding Receipts">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background:#ef4444"></div><div class="b-dot" style="background:#f59e0b"></div><div class="b-dot" style="background:#10b981"></div></div>
+                        <div class="browser-address">peth://receipts/grounded-vs-ungrounded</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/peth_receipts_view.svg" alt="PETH Pune Grounded Receipts View" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="screenshot-meta-bar">
+                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous View">‹</button>
+                  <div class="screenshot-active-badge">
+                    <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
+                    <span class="screenshot-label-text">01 // In-Train Audio Narration &amp; Pacing</span>
+                  </div>
+                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next View">›</button>
+                </div>
+                <div class="screenshot-tabs-strip" role="tablist" aria-label="PETH Views">
+                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Transit UI</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Receipts</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==========================================
+                 PROJECT 03: SPOTONJALGAON (PHP WEB)
+                 ========================================== -->
+            <article class="project-showcase-card" data-index="2" data-project-id="spotonjalgaon">
+              <div class="project-info-column">
+                <div>
+                  <div class="project-top-meta">
+                    <span class="project-tag-type" style="background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: var(--rgb-blue);">
+                      PHP &amp; MySQL Web App
+                    </span>
+                    <span class="project-id-num">// 03</span>
+                  </div>
+
+                  <h3 class="project-title">SpotOnJalgaon</h3>
+                  <div class="project-origin-tag">
+                    <span class="eyebrow-dot" style="background: #10b981;"></span>
+                    <span>Softanic Internship Capstone • Jalgaon Venue Booking</span>
+                  </div>
+
+                  <p class="project-summary">
+                    A full-stack venue discovery and reservation platform for Jalgaon connecting citizens with local sports turfs, study libraries, marriage halls, and gaming zones alongside a dedicated venue-owner portal.
+                  </p>
+
+                  <ul class="project-features-list">
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Multicategory Discovery:</strong> Browsing across Turfs, Libraries, Marriage Halls, and Gaming Zones.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Booking Workflow:</strong> Session-authenticated customer reservations persisted in MySQL.</span>
+                    </li>
+                    <li class="project-feature-item">
+                      <span class="feature-check">✔</span>
+                      <span><strong>Owner Portal:</strong> Venue onboarding, booking approval/rejection controls, and Chart.js metrics.</span>
+                    </li>
+                  </ul>
+
+                  <div class="project-tech-tags">
+                    <span class="p-tech-tag">PHP</span>
+                    <span class="p-tech-tag">MySQL</span>
+                    <span class="p-tech-tag">HTML5 / CSS3</span>
+                    <span class="p-tech-tag">JavaScript</span>
+                    <span class="p-tech-tag">Bootstrap 5</span>
+                  </div>
+                </div>
+
+                <div class="project-bottom-actions">
+                  <a href="https://spotonjalgaon.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" class="btn-rgb-primary">
+                    <span>Live Platform ↗</span>
+                  </a>
+                  <button type="button" class="btn-rgb-secondary" data-inspect-project="spotonjalgaon">
+                    <span>Inspect Architecture</span>
+                  </button>
+                  <a href="https://github.com/ayush-justdev/SpotOnJalgaon" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
+                    <span>GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-media-column">
+                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(59, 130, 246, 0.22) 0%, rgba(139, 92, 246, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
+                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="spoton-carousel">
+                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Hero &amp; Discovery Interface">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
+                        <div class="browser-address">https://spotonjalgaon.great-site.net/?i=1</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon Hero UI" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Library &amp; Category Filters">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
+                        <div class="browser-address">spotonjalgaon/libraries</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/spoton_library_search.png" alt="SpotOnJalgaon Study Libraries UI" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shot-3d-card hidden" data-shot-index="2" data-label="03 // Venue Catalog Grid">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
+                        <div class="browser-address">spotonjalgaon/catalog</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/spoton_grid.png" alt="SpotOnJalgaon Venue Catalog UI" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shot-3d-card prev" data-shot-index="3" data-label="04 // Listing &amp; Booking Details">
+                    <div class="browser-mockup">
+                      <div class="browser-bar">
+                        <div class="browser-dots"><div class="b-dot" style="background: #ef4444;"></div><div class="b-dot" style="background: #f59e0b;"></div><div class="b-dot" style="background: #10b981;"></div></div>
+                        <div class="browser-address">spotonjalgaon/booking</div>
+                      </div>
+                      <div class="browser-canvas browser-canvas-has-img">
+                        <img src="assets/images/spoton_listing.png" alt="SpotOnJalgaon Booking Details UI" class="browser-screen-img" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="screenshot-meta-bar">
+                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot">‹</button>
+                  <div class="screenshot-active-badge">
+                    <span class="eyebrow-dot" style="background: #10b981;"></span>
+                    <span class="screenshot-label-text">01 // Hero &amp; Discovery Interface</span>
+                  </div>
+                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next Screenshot">›</button>
+                </div>
+                <div class="screenshot-tabs-strip" role="tablist" aria-label="SpotOnJalgaon Views">
+                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Hero</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Libraries</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Catalog</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Booking</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==========================================
+                 PROJECT 04: AGRISMART (ANDROID / JAVA)
+                 ========================================== -->
+            <article class="project-showcase-card" data-index="3" data-project-id="agrismart">
               <div class="project-info-column">
                 <div>
                   <div class="project-top-meta">
                     <span class="project-tag-type" style="background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.35); color: var(--rgb-cyan);">
                       Android Application
                     </span>
-                    <span class="project-id-num">// 01</span>
+                    <span class="project-id-num">// 04</span>
                   </div>
 
                   <h3 class="project-title">AgriSmart</h3>
@@ -500,340 +854,117 @@
                   </div>
 
                   <p class="project-summary">
-                    An agriculture-oriented mobile utility application engineered to empower farmers with timely agro-climatic intelligence, soil-to-crop advisory algorithms, and live APMC market commodity rates directly in the field.
+                    A native Java Android application providing farmers with OpenWeatherMap telemetry, live APMC mandi prices via data.gov.in, rule-based crop suitability and yield tools, and multilingual EN/HI/MR support.
                   </p>
 
                   <ul class="project-features-list">
                     <li class="project-feature-item">
                       <span class="feature-check">✔</span>
-                      <span><strong>Live Agro-Weather:</strong> Real-time atmospheric metrics &amp; localized precipitation warnings.</span>
+                      <span><strong>Live Weather &amp; Mandi Feeds:</strong> Real-time weather advisories and Volley-powered APMC commodity rates.</span>
                     </li>
                     <li class="project-feature-item">
                       <span class="feature-check">✔</span>
-                      <span><strong>Crop Recommendation Engine:</strong> Advisory logic mapping soil conditions &amp; seasonal suitability.</span>
+                      <span><strong>Crop &amp; Yield Tools:</strong> Offline rule-based crop scoring, yield calculator, and EN/HI/MR Light/Dark UI.</span>
                     </li>
                     <li class="project-feature-item">
                       <span class="feature-check">✔</span>
-                      <span><strong>Mandi Price Feeds:</strong> APMC commodity rates for transparent pricing insights.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Farmer Utility Suite:</strong> High-contrast interface designed for outdoor sunlight readability.</span>
+                      <span><strong>Planned Roadmap:</strong> Image-based leaf disease ML classification (currently symptom-chip lookup) &amp; multi-turn AI chat.</span>
                     </li>
                   </ul>
 
                   <div class="project-tech-tags">
-                    <span class="p-tech-tag">Java</span>
-                    <span class="p-tech-tag">Android Studio</span>
-                    <span class="p-tech-tag">REST APIs</span>
-                    <span class="p-tech-tag">OOP Architecture</span>
-                    <span class="p-tech-tag">Govt. Polytechnic Jalgaon</span>
+                    <span class="p-tech-tag">Java 11</span>
+                    <span class="p-tech-tag">Android SDK 34</span>
+                    <span class="p-tech-tag">Volley</span>
+                    <span class="p-tech-tag">SQLite</span>
+                    <span class="p-tech-tag">Firebase</span>
                   </div>
                 </div>
 
                 <div class="project-bottom-actions">
-                  <button class="btn-rgb-primary" data-inspect-project="agrismart">
+                  <button type="button" class="btn-rgb-primary" data-inspect-project="agrismart">
                     <span>Inspect Architecture</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
                     </svg>
                   </button>
-                  <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub</span>
+                  <a href="https://github.com/ayush-justdev/AgriSmart" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
+                    <span>GitHub ↗</span>
                   </a>
                 </div>
               </div>
 
-              <!-- Right Column: Isolated 3D Floating Screenshot Carousel Stage -->
               <div class="project-media-column">
                 <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(0, 240, 255, 0.22) 0%, rgba(16, 185, 129, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
-
-                <!-- 3D Carousel Stage Confined to Right Box -->
                 <div class="screenshot-carousel-stage phone-stage" data-carousel-id="agrismart-carousel">
-                  <!-- 01: Dashboard (Dark) (Active Foreground Card) -->
                   <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Dashboard &amp; Advisory (Dark)">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart Dashboard & Advisory Dark UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_dashboard.jpg" alt="AgriSmart Dashboard Dark UI" class="phone-screen-img" /></div></div>
                   </div>
-
-                  <!-- 02: Dashboard (Light) (Next Floating Behind Right) -->
                   <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Dashboard &amp; Advisory (Light)">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_light.jpg" alt="AgriSmart Dashboard & Advisory Light UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_light.jpg" alt="AgriSmart Dashboard Light UI" class="phone-screen-img" /></div></div>
                   </div>
-
-                  <!-- 03: Telemetry (Hidden in Stack) -->
                   <div class="shot-3d-card hidden" data-shot-index="2" data-label="03 // Agro-Telemetry &amp; Advisory">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_dark.jpg" alt="AgriSmart Agro-Telemetry UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_dark.jpg" alt="AgriSmart Agro-Telemetry UI" class="phone-screen-img" /></div></div>
                   </div>
-
-                  <!-- 04: Crop Prediction (Hidden in Stack) -->
-                  <div class="shot-3d-card hidden" data-shot-index="3" data-label="04 // Crop Prediction Engine">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_crop_recommend.jpg" alt="AgriSmart Crop Prediction Engine UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                  <div class="shot-3d-card hidden" data-shot-index="3" data-label="04 // Crop Recommendation">
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_crop_recommend.jpg" alt="AgriSmart Crop Recommendation UI" class="phone-screen-img" /></div></div>
                   </div>
-
-                  <!-- 05: Disease Diagnosis (Hidden in Stack) -->
-                  <div class="shot-3d-card hidden" data-shot-index="4" data-label="05 // Vision AI Disease Scanner">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_diagnosis.jpg" alt="AgriSmart Disease Diagnosis UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                  <div class="shot-3d-card hidden" data-shot-index="4" data-label="05 // Symptom Diagnosis UI">
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_diagnosis.jpg" alt="AgriSmart Disease Diagnosis UI" class="phone-screen-img" /></div></div>
                   </div>
-
-                  <!-- 06: Farming Tips (Prev Floating Behind Left) -->
-                  <div class="shot-3d-card prev" data-shot-index="5" data-label="06 // Agronomic Best Practices">
-                    <div class="phone-mockup">
-                      <div class="phone-notch"></div>
-                      <div class="phone-screen phone-screen-has-img">
-                        <img src="assets/images/agrismart_farming_tips.jpg" alt="AgriSmart Agronomic Tips UI" class="phone-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
+                  <div class="shot-3d-card prev" data-shot-index="5" data-label="06 // Farming Tips">
+                    <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen phone-screen-has-img"><img src="assets/images/agrismart_farming_tips.jpg" alt="AgriSmart Farming Tips UI" class="phone-screen-img" /></div></div>
                   </div>
                 </div>
-
-                <!-- Screenshot Step Controls & Active Label -->
                 <div class="screenshot-meta-bar">
-                  <button class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot" title="Previous Screenshot (‹)">
-                    ‹
-                  </button>
+                  <button type="button" class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot">‹</button>
                   <div class="screenshot-active-badge">
                     <span class="eyebrow-dot" style="background: var(--rgb-cyan);"></span>
                     <span class="screenshot-label-text">01 // Dashboard &amp; Advisory (Dark)</span>
                   </div>
-                  <button class="shot-step-btn shot-step-next" aria-label="Next Screenshot" title="Next Screenshot (›)">
-                    ›
-                  </button>
+                  <button type="button" class="shot-step-btn shot-step-next" aria-label="Next Screenshot">›</button>
                 </div>
-
-                <!-- Screenshot Quick Selector Tabs -->
                 <div class="screenshot-tabs-strip" role="tablist" aria-label="AgriSmart Views">
-                  <button class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Dark UI</button>
-                  <button class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Light UI</button>
-                  <button class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Telemetry</button>
-                  <button class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Crop Predict</button>
-                  <button class="shot-tab-btn" data-target-index="4" role="tab" aria-selected="false"><span>05</span> Diagnosis</button>
-                  <button class="shot-tab-btn" data-target-index="5" role="tab" aria-selected="false"><span>06</span> Farming Tips</button>
+                  <button type="button" class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Dark UI</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Light UI</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Telemetry</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Crop Logic</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="4" role="tab" aria-selected="false"><span>05</span> Diagnosis</button>
+                  <button type="button" class="shot-tab-btn" data-target-index="5" role="tab" aria-selected="false"><span>06</span> Tips</button>
                 </div>
               </div>
             </article>
-
-            <!-- ==========================================
-                 PROJECT 02: SPOTONJALGAON (PHP WEB)
-                 ========================================== -->
-            <article class="project-showcase-card" data-index="1" data-project-id="spotonjalgaon">
-              <!-- Left Column: Static Project Information (Zero Carousel Motion) -->
-              <div class="project-info-column">
-                <div>
-                  <div class="project-top-meta">
-                    <span class="project-tag-type" style="background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: var(--rgb-blue);">
-                      PHP Web Application
-                    </span>
-                    <span class="project-id-num">// 02</span>
-                  </div>
-
-                  <h3 class="project-title">SpotOnJalgaon</h3>
-                  <div class="project-origin-tag">
-                    <span class="eyebrow-dot" style="background: #10b981;"></span>
-                    <span>Softanic Internship Capstone • Jalgaon City Venue Booking</span>
-                  </div>
-
-                  <p class="project-summary">
-                    A comprehensive venue discovery and reservation management platform built for Jalgaon. Connects citizens with local turfs, marriage halls, study libraries, and gaming facilities with live slot scheduling, owner portals, and administrator controls.
-                  </p>
-
-                  <ul class="project-features-list">
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Multicategory Discovery:</strong> Real-time search &amp; filter across sports turfs, banquet halls, and libraries.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Slot Booking Engine:</strong> Instant availability checking with automated reservation workflows.</span>
-                    </li>
-                    <li class="project-feature-item">
-                      <span class="feature-check">✔</span>
-                      <span><strong>Owner &amp; Admin Suite:</strong> Full venue customization, slot moderation, and analytics dashboard.</span>
-                    </li>
-                  </ul>
-
-                  <div class="project-tech-tags">
-                    <span class="p-tech-tag">PHP</span>
-                    <span class="p-tech-tag">HTML5 / CSS3</span>
-                    <span class="p-tech-tag">JavaScript</span>
-                    <span class="p-tech-tag">Relational Database</span>
-                    <span class="p-tech-tag">Softanic Capstone</span>
-                  </div>
-                </div>
-
-                <div class="project-bottom-actions">
-                  <a href="https://spotonjalgaon.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" class="btn-rgb-primary">
-                    <span>Live Platform ↗</span>
-                  </a>
-                  <button class="btn-rgb-secondary" data-inspect-project="spotonjalgaon">
-                    <span>Architecture Spec</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                    </svg>
-                  </button>
-                  <a href="https://github.com/ayush-justdev" target="_blank" rel="noopener noreferrer" class="btn-rgb-secondary">
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Right Column: Isolated 3D Floating Screenshot Carousel Stage -->
-              <div class="project-media-column">
-                <div class="media-ambient-glow" style="background: radial-gradient(circle at center, rgba(59, 130, 246, 0.22) 0%, rgba(139, 92, 246, 0.14) 50%, transparent 75%);" aria-hidden="true"></div>
-
-                <!-- 3D Carousel Stage Confined to Right Box -->
-                <div class="screenshot-carousel-stage browser-stage" data-carousel-id="spoton-carousel">
-                  <!-- 01: Hero & Discovery (Active Foreground Card) -->
-                  <div class="shot-3d-card active" data-shot-index="0" data-label="01 // Hero &amp; Discovery Interface">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots">
-                          <div class="b-dot" style="background: #ef4444;"></div>
-                          <div class="b-dot" style="background: #f59e0b;"></div>
-                          <div class="b-dot" style="background: #10b981;"></div>
-                        </div>
-                        <div class="browser-address">https://spotonjalgaon.great-site.net/?i=1</div>
-                        <a href="https://spotonjalgaon.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" class="browser-ext-link" title="Open Live Site">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                          </svg>
-                        </a>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_hero.png" alt="SpotOnJalgaon Hero UI" class="browser-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 02: Libraries Filter (Next Floating Behind Right) -->
-                  <div class="shot-3d-card next" data-shot-index="1" data-label="02 // Library &amp; Category Filters">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots">
-                          <div class="b-dot" style="background: #ef4444;"></div>
-                          <div class="b-dot" style="background: #f59e0b;"></div>
-                          <div class="b-dot" style="background: #10b981;"></div>
-                        </div>
-                        <div class="browser-address">https://spotonjalgaon.great-site.net/libraries</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_library_search.png" alt="SpotOnJalgaon Study Libraries UI" class="browser-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 03: Catalog Grid (Hidden in Stack) -->
-                  <div class="shot-3d-card hidden" data-shot-index="2" data-label="03 // Venue Catalog Grid">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots">
-                          <div class="b-dot" style="background: #ef4444;"></div>
-                          <div class="b-dot" style="background: #f59e0b;"></div>
-                          <div class="b-dot" style="background: #10b981;"></div>
-                        </div>
-                        <div class="browser-address">https://spotonjalgaon.great-site.net/catalog</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_grid.png" alt="SpotOnJalgaon Venue Catalog UI" class="browser-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 04: Booking Detail (Prev Floating Behind Left) -->
-                  <div class="shot-3d-card prev" data-shot-index="3" data-label="04 // Listing &amp; Booking Details">
-                    <div class="browser-mockup">
-                      <div class="browser-bar">
-                        <div class="browser-dots">
-                          <div class="b-dot" style="background: #ef4444;"></div>
-                          <div class="b-dot" style="background: #f59e0b;"></div>
-                          <div class="b-dot" style="background: #10b981;"></div>
-                        </div>
-                        <div class="browser-address">https://spotonjalgaon.great-site.net/booking</div>
-                      </div>
-                      <div class="browser-canvas browser-canvas-has-img">
-                        <img src="assets/images/spoton_listing.png" alt="SpotOnJalgaon Booking Details UI" class="browser-screen-img" />
-                        <div class="scan-beam"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Screenshot Step Controls & Active Label -->
-                <div class="screenshot-meta-bar">
-                  <button class="shot-step-btn shot-step-prev" aria-label="Previous Screenshot" title="Previous Screenshot (‹)">
-                    ‹
-                  </button>
-                  <div class="screenshot-active-badge">
-                    <span class="eyebrow-dot" style="background: #10b981;"></span>
-                    <span class="screenshot-label-text">01 // Hero &amp; Discovery Interface</span>
-                  </div>
-                  <button class="shot-step-btn shot-step-next" aria-label="Next Screenshot" title="Next Screenshot (›)">
-                    ›
-                  </button>
-                </div>
-
-                <!-- Screenshot Quick Selector Tabs -->
-                <div class="screenshot-tabs-strip" role="tablist" aria-label="SpotOnJalgaon Views">
-                  <button class="shot-tab-btn active" data-target-index="0" role="tab" aria-selected="true"><span>01</span> Hero / Search</button>
-                  <button class="shot-tab-btn" data-target-index="1" role="tab" aria-selected="false"><span>02</span> Study Libraries</button>
-                  <button class="shot-tab-btn" data-target-index="2" role="tab" aria-selected="false"><span>03</span> Catalog Grid</button>
-                  <button class="shot-tab-btn" data-target-index="3" role="tab" aria-selected="false"><span>04</span> Detail / Booking</button>
-                </div>
-              </div>
-            </article>
-
 
           </div>
 
           <!-- Bottom Thumbnail Quick Switcher Strip for Outer Projects -->
           <div class="project-bottom-thumbnails" role="tablist" aria-label="Project Quick Selector">
-            <button class="project-thumb-pill active" data-project-target="0" role="tab" aria-selected="true">
+            <button type="button" class="project-thumb-pill active" data-project-target="0" role="tab" aria-selected="true">
               <span class="pill-num">01</span>
+              <div class="pill-info">
+                <span class="pill-title">AURORA LEDGER</span>
+                <span class="pill-sub">Oracle 26ai / Java 11 · GDPR Art. 17</span>
+              </div>
+            </button>
+            <button type="button" class="project-thumb-pill" data-project-target="1" role="tab" aria-selected="false">
+              <span class="pill-num">02</span>
+              <div class="pill-info">
+                <span class="pill-title">PETH — Pune Metro</span>
+                <span class="pill-sub">React / TypeScript / Gemini AI</span>
+              </div>
+            </button>
+            <button type="button" class="project-thumb-pill" data-project-target="2" role="tab" aria-selected="false">
+              <span class="pill-num">03</span>
+              <div class="pill-info">
+                <span class="pill-title">SpotOnJalgaon</span>
+                <span class="pill-sub">PHP / MySQL · Live Platform</span>
+              </div>
+            </button>
+            <button type="button" class="project-thumb-pill" data-project-target="3" role="tab" aria-selected="false">
+              <span class="pill-num">04</span>
               <div class="pill-info">
                 <span class="pill-title">AgriSmart</span>
                 <span class="pill-sub">Android / Java · 6 Views</span>
-              </div>
-            </button>
-            <button class="project-thumb-pill" data-project-target="1" role="tab" aria-selected="false">
-              <span class="pill-num">02</span>
-              <div class="pill-info">
-                <span class="pill-title">SpotOnJalgaon</span>
-                <span class="pill-sub">PHP Web / Capstone · 4 Views</span>
               </div>
             </button>
           </div>
@@ -930,7 +1061,7 @@
       <div class="container">
         
         <div class="section-header reveal-init">
-          <span class="section-num" style="color: var(--rgb-violet);">05 — AYUSH_SHELL v2.1.0</span>
+          <span class="section-num" style="color: var(--rgb-violet);">05 — AYUSH_SHELL v2.2.0</span>
           <h2 class="section-title">
             DEVELOPER CONSOLE
           </h2>
@@ -1046,16 +1177,16 @@
                 </a>
 
                 <!-- Instagram -->
-                <a href="https://www.instagram.com/ayush._.yoru/" target="_blank" rel="noopener noreferrer" class="channel-link">
+                <a href="https://www.instagram.com/ayush._.innerverse/" target="_blank" rel="noopener noreferrer" class="channel-link">
                   <div class="channel-left">
                     <span class="channel-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                       </svg>
                     </span>
                     <div>
                       <div class="channel-name">Instagram</div>
-                      <div class="channel-action">@ayush._.yoru</div>
+                      <div class="channel-action">@ayush._.innerverse</div>
                     </div>
                   </div>
                   <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--rgb-magenta);">
@@ -1127,12 +1258,12 @@
     </div>
   </footer>
 
-  <!-- PROJECT DETAIL MODAL DIALOG -->
-  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-container" id="modal-content-area">
+  <!-- PROJECT DETAIL NATIVE DIALOG -->
+  <dialog id="project-modal" class="modal-dialog" closedby="any" aria-labelledby="modal-dialog-title">
+    <div id="modal-content-area">
       <!-- Populated dynamically by js/projects.js -->
     </div>
-  </div>
+  </dialog>
 
   <!-- Scripts -->
   <script src="js/sound.js"></script>
