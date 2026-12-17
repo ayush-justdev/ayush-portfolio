@@ -1,7 +1,8 @@
 /* ==========================================================================
-   ANIMATIONS CSS // MOTIONSITES × SPIDER-VERSE 4.3
-   - 7.2s Physics-Clean Spider-Man 180° Inverted Hang & Full 360° Somersault Loop
-   - MotionSites-Inspired Masked WordsPullUp, Dual Kinetic Marquee & Portal Iris
+   ANIMATIONS CSS // SPIDER-VERSE 4.5 (ONE-TIME WEB-DROP ENTRANCE)
+   - Replaces repetitive swinging with an iconic one-time vertical upside-down drop
+   - Both Miles (Dark) & Gwen (Light) descend inverted and stay perched upside-down
+   - MotionSites WordsPullUp, Dual Kinetic Marquee, Intro & Dimension Transitions
    ========================================================================== */
 
 :root {
@@ -82,8 +83,8 @@
 @keyframes txColliderSpin { 0% { opacity: 0; transform: scale(0.4) rotate(0deg); } 40% { opacity: 0.9; transform: scale(1.05) rotate(110deg); } 100% { opacity: 0; transform: scale(1.7) rotate(220deg); } }
 
 @keyframes heroPortalPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.82; }
-  50% { transform: translate(-50%, -50%) scale(1.05) rotate(12deg); opacity: 1; }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.84; }
+  50% { transform: translate(-50%, -50%) scale(1.03); opacity: 0.98; }
 }
 @keyframes collisionPortalRotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -111,170 +112,54 @@
 @keyframes shotOutToRight { 0% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: blur(0px); } 100% { opacity: 0.45; transform: translate3d(52px, -10px, -70px) rotateY(-14deg) scale(0.85); filter: blur(2px); } }
 
 /* ==========================================================================
-   SPIDER-MAN 7.2s PHYSICS-CLEAN 180-DEGREE INVERTED HANG + FULL 360° FLIP
-   Ceiling Anchor: (160, 0) | Web End: (160, 210) | COM Pivot: (160, 298)
-   0deg Upright Grip (y=210) <-> Release Flip <-> 180deg Boot Hook Hang (y=210)
+   ICONIC ONE-TIME UPSIDE-DOWN WEB-DROP ENTRANCE (MILES & GWEN)
+   Zero continuous swinging/spinning. Enters inverted, settles cleanly, stays inverted.
    ========================================================================== */
-@keyframes swingerPendulum43 {
-  0%, 100% { transform: rotate(-7deg); }
-  12%      { transform: rotate(-11deg); }
-  22%      { transform: rotate(4deg); }
-  39%      { transform: rotate(6deg); }
-  51%      { transform: rotate(0deg); }
-  61%      { transform: rotate(-5deg); }
-  82%      { transform: rotate(3deg); }
+@keyframes webDropDescend45 {
+  0%   { opacity: 0; transform: translate3d(0, -520px, 0); }
+  12%  { opacity: 1; transform: translate3d(0, -400px, 0); }
+  66%  { opacity: 1; transform: translate3d(0, 18px, 0); }
+  84%  { opacity: 1; transform: translate3d(0, -6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes swingerWebRelease43 {
-  0%, 18%  { opacity: 1; transform: scaleY(1); }
-  23%      { opacity: 0.22; transform: scaleY(0.82); }
-  33%      { opacity: 0.14; transform: scaleY(0.76); }
-  39%, 61% { opacity: 1; transform: scaleY(1); }
-  66%      { opacity: 0.18; transform: scaleY(0.78); }
-  76%      { opacity: 0.22; transform: scaleY(0.84); }
-  82%, 100%{ opacity: 1; transform: scaleY(1); }
+@keyframes webTensionDrop45 {
+  0%   { transform: scaleY(0.92); }
+  66%  { transform: scaleY(1.035); }
+  84%  { transform: scaleY(0.99); }
+  100% { transform: scaleY(1); }
 }
 
-@keyframes swingerAcrobatFlip43 {
-  0%   { transform: rotate(-8deg) scale(1); }
-  12%  { transform: rotate(-16deg) scale(0.99); }
-  22%  { transform: rotate(14deg) scale(1.01); }
-  30%  { transform: rotate(95deg) scale(0.96); }
-  39%  { transform: rotate(180deg) scale(1.02); }
-  51%  { transform: rotate(182deg) scale(1.02); }
-  61%  { transform: rotate(178deg) scale(1.02); }
-  71%  { transform: rotate(268deg) scale(0.96); }
-  82%  { transform: rotate(344deg) scale(1.01); }
-  92%, 100% { transform: rotate(352deg) scale(1); }
+@keyframes heroDropArmSettle45 {
+  0%   { transform: rotate(-16deg); }
+  66%  { transform: rotate(12deg); }
+  100% { transform: rotate(4deg); }
 }
 
-@keyframes swingerFlipArcs43 {
-  0%, 21%, 38%, 62%, 79%, 100% { opacity: 0; transform: scale(0.82) rotate(0deg); }
-  28% { opacity: 0.92; transform: scale(1.06) rotate(45deg); }
-  33% { opacity: 0.85; transform: scale(1.12) rotate(90deg); }
-  68% { opacity: 0.92; transform: scale(1.06) rotate(-45deg); }
-  74% { opacity: 0.85; transform: scale(1.12) rotate(-90deg); }
-}
-
-@keyframes swingerThwipShot43 {
-  0%, 39%, 61%, 100% { opacity: 0; transform: scaleY(0.1); }
-  44%                { opacity: 0.95; transform: scaleY(0.75); }
-  51%                { opacity: 1; transform: scaleY(1.18); }
-  57%                { opacity: 0.65; transform: scaleY(1.26); }
-}
-
-@keyframes swingerFreeArmMotion43 {
-  0%, 100% { transform: rotate(4deg); }
-  12%      { transform: rotate(12deg); }
-  30%      { transform: rotate(-28deg); }
-  39%, 61% { transform: rotate(22deg); }
-  71%      { transform: rotate(-24deg); }
-}
-
-@keyframes swingerLegTuck43 {
-  0%, 100% { transform: rotate(0deg); }
-  28%, 35% { transform: rotate(-22deg); }
-  39%, 61% { transform: rotate(10deg); }
-  68%, 75% { transform: rotate(-20deg); }
-}
-
-@keyframes swingerSensePulseLoop43 {
-  0%, 37%, 60%, 100% { opacity: 0; transform: scale(0.6); }
-  45%                { opacity: 0.82; transform: scale(1.18); }
-  54%                { opacity: 0; transform: scale(1.95); }
-}
-
-/* ==========================================================================
-   GWEN STACY (LIGHT MODE) 7.6s COUNTER-CLOCKWISE ACROBATIC 180° FLIP LOOP
-   Ceiling Anchor: (160, 0) | Web End: (160, 210) | COM Pivot: (160, 298)
-   0deg Upright -> Counter-Clockwise -95deg -> -180deg Inverted -> -360deg
-   ========================================================================== */
-@keyframes gwenPendulum44 {
-  0%, 100% { transform: rotate(8deg); }
-  14%      { transform: rotate(12deg); }
-  25%      { transform: rotate(-6deg); }
-  40%      { transform: rotate(-8deg); }
-  52%      { transform: rotate(1deg); }
-  63%      { transform: rotate(6deg); }
-  82%      { transform: rotate(-4deg); }
-}
-
-@keyframes gwenWebRelease44 {
-  0%, 19%  { opacity: 1; transform: scaleY(1); }
-  24%      { opacity: 0.2; transform: scaleY(0.8); }
-  34%      { opacity: 0.14; transform: scaleY(0.75); }
-  40%, 62% { opacity: 1; transform: scaleY(1); }
-  67%      { opacity: 0.18; transform: scaleY(0.78); }
-  77%      { opacity: 0.22; transform: scaleY(0.84); }
-  83%, 100%{ opacity: 1; transform: scaleY(1); }
-}
-
-@keyframes gwenAcrobatFlip44 {
-  0%   { transform: rotate(6deg) scale(1); }
-  14%  { transform: rotate(15deg) scale(0.99); }
-  24%  { transform: rotate(-14deg) scale(1.01); }
-  32%  { transform: rotate(-98deg) scale(0.96); }
-  40%  { transform: rotate(-180deg) scale(1.02); }
-  51%  { transform: rotate(-182deg) scale(1.02); }
-  62%  { transform: rotate(-178deg) scale(1.02); }
-  72%  { transform: rotate(-270deg) scale(0.96); }
-  83%  { transform: rotate(-346deg) scale(1.01); }
-  92%, 100% { transform: rotate(-354deg) scale(1); }
-}
-
-@keyframes gwenFlipArcs44 {
-  0%, 22%, 39%, 63%, 80%, 100% { opacity: 0; transform: scale(0.82) rotate(0deg); }
-  29% { opacity: 0.94; transform: scale(1.06) rotate(-45deg); }
-  35% { opacity: 0.88; transform: scale(1.12) rotate(-90deg); }
-  69% { opacity: 0.94; transform: scale(1.06) rotate(45deg); }
-  75% { opacity: 0.88; transform: scale(1.12) rotate(90deg); }
-}
-
-@keyframes gwenThwipShot44 {
-  0%, 40%, 62%, 100% { opacity: 0; transform: scaleY(0.1); }
-  45%                { opacity: 0.96; transform: scaleY(0.78); }
-  52%                { opacity: 1; transform: scaleY(1.2); }
-  58%                { opacity: 0.7; transform: scaleY(1.28); }
-}
-
-@keyframes gwenFreeArmMotion44 {
-  0%, 100% { transform: rotate(-6deg); }
-  14%      { transform: rotate(-16deg); }
-  32%      { transform: rotate(26deg); }
-  40%, 62% { transform: rotate(-24deg); }
-  72%      { transform: rotate(24deg); }
-}
-
-@keyframes gwenLegTuck44 {
-  0%, 100% { transform: rotate(4deg); }
-  29%, 36% { transform: rotate(24deg); }
-  40%, 62% { transform: rotate(-14deg); }
-  69%, 76% { transform: rotate(20deg); }
-}
-
-@keyframes gwenSensePulseLoop44 {
-  0%, 38%, 61%, 100% { opacity: 0; transform: scale(0.58); }
-  46%                { opacity: 0.85; transform: scale(1.2); }
-  55%                { opacity: 0; transform: scale(2); }
-}
-
-/* Dual-Hero Animated Switch (Web Release Swing-Out + Portal Burst + Swing-In) */
-@keyframes heroSwingExit44 {
-  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  30%  { opacity: 0.95; transform: translate3d(-14px, 10px, 0) rotate(10deg) scale(0.98); }
-  100% { opacity: 0; transform: translate3d(135px, -110px, 0) rotate(-32deg) scale(0.78); }
-}
-
-@keyframes heroSwingEnter44 {
-  0%   { opacity: 0; transform: translate3d(-135px, -115px, 0) rotate(30deg) scale(0.8); }
-  65%  { opacity: 1; transform: translate3d(10px, 10px, 0) rotate(-6deg) scale(1.02); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+@keyframes webDropExitUp45 {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0); }
+  22%  { opacity: 0.96; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 0; transform: translate3d(0, -520px, 0); }
 }
 
 @keyframes dualPortalFlash44 {
-  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
-  38%  { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08) rotate(90deg); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65) rotate(190deg); }
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  38%  { opacity: 0.92; transform: translate(-50%, -50%) scale(1.06) rotate(75deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(160deg); }
+}
+
+/* Extremely subtle vertical breathing / web elasticity while settled inverted (NO swinging) */
+@keyframes heroIdleBreath45 {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(2.2px); }
+}
+
+/* Interactive click-only downward thwip shot (never auto-loops) */
+@keyframes thwipClickShot45 {
+  0%   { opacity: 0; transform: scaleY(0.15); }
+  24%  { opacity: 1; transform: scaleY(1); }
+  75%  { opacity: 0.85; transform: scaleY(1.18); }
+  100% { opacity: 0; transform: scaleY(1.3); }
 }
 
 .hero-step-status, .hero-step-role, .hero-step-tagline, .hero-step-actions > *, .hero-step-scroll { opacity: 1; transform: none; }
@@ -286,7 +171,23 @@
 .delay-3 { transition-delay: 0.24s; }
 .delay-4 { transition-delay: 0.32s; }
 
-/* Intro keyframes apply normally AND whenever user explicitly clicks Replay (.intro-force-replay) */
+/* Permanent Upside-Down Hanging Pose Geometry (180deg around COM 160, 298) */
+.swinger-acrobat {
+  transform-box: view-box;
+  transform-origin: 160px 298px;
+  transform: rotate(180deg);
+}
+.gwen-acrobat {
+  transform-box: view-box;
+  transform-origin: 160px 298px;
+  transform: rotate(-180deg);
+}
+.swinger-flip-arcs,
+.gwen-flip-arcs {
+  display: none !important;
+}
+
+/* Intro keyframes */
 .cinematic-intro:not(.intro-hidden) .intro-singularity { animation: introSingularityPulse 1.5s var(--ease-out-expo) forwards; }
 .cinematic-intro:not(.intro-hidden) .intro-ring--1 { animation: introRingOrbit 9s linear infinite; }
 .cinematic-intro:not(.intro-hidden) .intro-ring--2 { animation: introRingOrbit 6.5s linear reverse infinite; }
@@ -316,29 +217,44 @@
   .marquee-track--forward { animation: marqueeScroll43 26s linear infinite; }
   .motion-marquee-band:hover .marquee-track--forward { animation-play-state: paused; }
 
-  /* 7.2s Continuous Spider-Man Acrobatic 180-Degree Flip System */
-  .swinger-pendulum { transform-box: view-box; transform-origin: 160px 0px; animation: swingerPendulum43 7.2s ease-in-out infinite; will-change: transform; }
-  .swinger-web-group { transform-box: view-box; transform-origin: 160px 0px; animation: swingerWebRelease43 7.2s linear infinite; }
-  .swinger-acrobat { transform-box: view-box; transform-origin: 160px 298px; animation: swingerAcrobatFlip43 7.2s ease-in-out infinite; will-change: transform; }
-  .swinger-flip-arcs { transform-box: view-box; transform-origin: 160px 298px; animation: swingerFlipArcs43 7.2s linear infinite; }
-  .swinger-thwip-shot { transform-box: view-box; transform-origin: 160px 204px; animation: swingerThwipShot43 7.2s linear infinite; }
-  .swinger-free-arm { transform-box: view-box; transform-origin: 143px 274px; animation: swingerFreeArmMotion43 7.2s ease-in-out infinite; }
-  .swinger-leg-tucked { transform-box: view-box; transform-origin: 148px 315px; animation: swingerLegTuck43 7.2s ease-in-out infinite; }
-  .hero-swinger-sense-loop { transform-box: view-box; transform-origin: 156px 250px; animation: swingerSensePulseLoop43 7.2s linear infinite; }
+  /* One-Time Upside-Down Web-Drop Entrance & Exit */
+  .hero-char.drop-entering {
+    animation: webDropDescend45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    will-change: transform, opacity;
+  }
+  .hero-char.drop-entering .swinger-web-group,
+  .hero-char.drop-entering .gwen-web-group {
+    transform-box: view-box;
+    transform-origin: 160px 210px;
+    animation: webTensionDrop45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+  .hero-char.drop-entering .swinger-free-arm,
+  .hero-char.drop-entering .gwen-free-arm {
+    transform-box: view-box;
+    transform-origin: 143px 274px;
+    animation: heroDropArmSettle45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
 
-  /* 7.6s Continuous Gwen Stacy / Ghost-Spider Acrobatic Flip System */
-  .gwen-pendulum { transform-box: view-box; transform-origin: 160px 0px; animation: gwenPendulum44 7.6s ease-in-out infinite; will-change: transform; }
-  .gwen-web-group { transform-box: view-box; transform-origin: 160px 0px; animation: gwenWebRelease44 7.6s linear infinite; }
-  .gwen-acrobat { transform-box: view-box; transform-origin: 160px 298px; animation: gwenAcrobatFlip44 7.6s ease-in-out infinite; will-change: transform; }
-  .gwen-flip-arcs { transform-box: view-box; transform-origin: 160px 298px; animation: gwenFlipArcs44 7.6s linear infinite; }
-  .gwen-thwip-shot { transform-box: view-box; transform-origin: 160px 204px; animation: gwenThwipShot44 7.6s linear infinite; }
-  .gwen-free-arm { transform-box: view-box; transform-origin: 143px 274px; animation: gwenFreeArmMotion44 7.6s ease-in-out infinite; }
-  .gwen-leg-front { transform-box: view-box; transform-origin: 148px 315px; animation: gwenLegTuck44 7.6s ease-in-out infinite; }
-  .gwen-sense-loop { transform-box: view-box; transform-origin: 156px 250px; animation: gwenSensePulseLoop44 7.6s linear infinite; }
+  .hero-char.drop-exiting {
+    animation: webDropExitUp45 0.42s cubic-bezier(0.55, 0, 0.85, 0.35) 1 forwards;
+    will-change: transform, opacity;
+  }
 
-  .hero-char.is-exiting { animation: heroSwingExit44 0.44s var(--ease-out-expo) forwards; }
-  .hero-char.is-entering { animation: heroSwingEnter44 0.56s var(--ease-out-expo) forwards; }
-  .dual-hero-portal-flash.is-bursting { animation: dualPortalFlash44 0.62s var(--ease-out-expo) forwards; }
+  /* Extremely Subtle Static-Perch Idle (zero swinging or rotation) */
+  .hero-char.drop-settled .swinger-torso-group,
+  .hero-char.drop-settled .gwen-torso-group {
+    animation: heroIdleBreath45 5.4s ease-in-out infinite;
+  }
+
+  /* Click-triggered thwip shot only */
+  .hero-swinger.thwip-firing .hero-char.drop-settled .swinger-thwip-shot,
+  .hero-swinger.thwip-firing .hero-char.drop-settled .gwen-thwip-shot {
+    transform-box: view-box;
+    transform-origin: 160px 204px;
+    animation: thwipClickShot45 0.68s var(--ease-out-expo) 1 forwards;
+  }
+
+  .dual-hero-portal-flash.is-bursting { animation: dualPortalFlash44 0.62s var(--ease-out-expo) 1 forwards; }
 
   .reveal-init { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo); }
   .reveal-visible { opacity: 1; transform: translateY(0); }
@@ -366,38 +282,10 @@
 .motion-paused .timeline-node.highlight-node::before,
 .motion-paused .web-strand,
 .motion-paused .marquee-track--forward,
-.motion-paused .swinger-pendulum,
-.motion-paused .swinger-web-group,
-.motion-paused .swinger-acrobat,
-.motion-paused .swinger-flip-arcs,
-.motion-paused .swinger-thwip-shot,
-.motion-paused .swinger-free-arm,
-.motion-paused .swinger-leg-tucked,
-.motion-paused .hero-swinger-sense-loop,
-.motion-paused .gwen-pendulum,
-.motion-paused .gwen-web-group,
-.motion-paused .gwen-acrobat,
-.motion-paused .gwen-flip-arcs,
-.motion-paused .gwen-thwip-shot,
-.motion-paused .gwen-free-arm,
-.motion-paused .gwen-leg-front,
-.motion-paused .gwen-sense-loop,
-.swinger-offscreen .swinger-pendulum,
-.swinger-offscreen .swinger-web-group,
-.swinger-offscreen .swinger-acrobat,
-.swinger-offscreen .swinger-flip-arcs,
-.swinger-offscreen .swinger-thwip-shot,
-.swinger-offscreen .swinger-free-arm,
-.swinger-offscreen .swinger-leg-tucked,
-.swinger-offscreen .hero-swinger-sense-loop,
-.swinger-offscreen .gwen-pendulum,
-.swinger-offscreen .gwen-web-group,
-.swinger-offscreen .gwen-acrobat,
-.swinger-offscreen .gwen-flip-arcs,
-.swinger-offscreen .gwen-thwip-shot,
-.swinger-offscreen .gwen-free-arm,
-.swinger-offscreen .gwen-leg-front,
-.swinger-offscreen .gwen-sense-loop {
+.motion-paused .hero-char.drop-settled .swinger-torso-group,
+.motion-paused .hero-char.drop-settled .gwen-torso-group,
+.swinger-offscreen .hero-char.drop-settled .swinger-torso-group,
+.swinger-offscreen .hero-char.drop-settled .gwen-torso-group {
   animation-play-state: paused !important;
 }
 
@@ -410,5 +298,7 @@
   .timeline-node.highlight-node::before,
   .hero-portal-ring,
   .collision-portal-backdrop,
-  .marquee-track--forward { animation: none !important; }
+  .marquee-track--forward,
+  .hero-char.drop-settled .swinger-torso-group,
+  .hero-char.drop-settled .gwen-torso-group { animation: none !important; }
 }

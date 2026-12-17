@@ -799,8 +799,8 @@
   cursor: pointer;
   margin-top: -0.65rem;
   transform-origin: 50% 0%;
-  transform: translate3d(var(--swinger-px, 0px), 0, 0) rotate(var(--swinger-tilt, 0deg));
-  transition: transform 0.42s var(--ease-expo), opacity 0.35s ease;
+  transform: translate3d(var(--swinger-px, 0px), 0, 0);
+  transition: transform 0.48s var(--ease-expo), opacity 0.35s ease;
 }
 @media (min-width: 1480px) { .hero-swinger { width: 294px; } }
 .hero-swinger-rig { position: relative; width: 100%; transform-origin: 50% 0%; }
@@ -821,16 +821,37 @@
 .hero-swinger-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.94)); }
 [data-theme="light"] .hero-swinger-svg { filter: drop-shadow(0 16px 28px rgba(15, 13, 24, 0.22)); }
 
-.hero-char { transition: opacity 0.22s ease; }
+.hero-char { position: relative; width: 100%; }
 .hero-char--miles { position: relative; width: 100%; z-index: 2; }
 .hero-char--gwen { position: absolute; top: 0; left: 0; width: 100%; z-index: 3; }
-.hero-char.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
-.hero-char.is-inactive { opacity: 0; visibility: hidden; pointer-events: none; }
-.hero-char.is-exiting,
-.hero-char.is-entering { opacity: 1; visibility: visible; }
+
+.hero-char.drop-waiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -520px, 0);
+}
+.hero-char.is-inactive {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-char.drop-entering,
+.hero-char.drop-exiting {
+  opacity: 1;
+  visibility: visible;
+}
+.hero-char.drop-exiting { pointer-events: none; }
+.hero-char.drop-settled,
+.hero-char.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
 
 /* Pre-JS flash guard on initial Light Mode load */
-html[data-theme="light"] .hero-char--miles:not(.is-exiting):not(.is-entering):not(.is-active) {
+html[data-theme="light"] .hero-char--miles:not(.drop-exiting):not(.drop-entering):not(.drop-settled) {
   opacity: 0; visibility: hidden; pointer-events: none;
 }
 

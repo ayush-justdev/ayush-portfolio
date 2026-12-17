@@ -21,9 +21,9 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <script>try{var _t=localStorage.getItem('ayush_portfolio_theme');document.documentElement.setAttribute('data-theme',_t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-  <link rel="stylesheet" href="css/main.css?v=4.4">
-  <link rel="stylesheet" href="css/components.css?v=4.4">
-  <link rel="stylesheet" href="css/animations.css?v=4.4">
+  <link rel="stylesheet" href="css/main.css?v=4.5">
+  <link rel="stylesheet" href="css/components.css?v=4.5">
+  <link rel="stylesheet" href="css/animations.css?v=4.5">
 </head>
 <body data-dimension="1610">
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -364,7 +364,7 @@
               <div class="hero-swinger-rig">
                 <div class="hero-swinger-ambient"></div>
                 <div id="dual-hero-portal-flash" class="dual-hero-portal-flash" aria-hidden="true"></div>
-                <div id="hero-miles" class="hero-char hero-char--miles is-active" data-hero="miles">
+                <div id="hero-miles" class="hero-char hero-char--miles drop-waiting" data-hero="miles">
                   <svg class="hero-swinger-svg" viewBox="0 0 320 520" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <linearGradient id="smWebSilk" x1="160" y1="0" x2="160" y2="210" gradientUnits="userSpaceOnUse">
@@ -399,15 +399,10 @@
                     </linearGradient>
                   </defs>
 
-                  <g class="swinger-ceiling-anchor" opacity="0.72">
-                    <circle cx="160" cy="2" r="2.4" fill="#FF315B"/>
-                    <path d="M148 1 L160 4 L172 1 M154 0 L160 6 L166 0" stroke="#F4F0E8" stroke-opacity="0.55" stroke-width="0.9"/>
-                  </g>
-
                   <g class="swinger-pendulum">
                     <g class="swinger-web-group">
-                      <line x1="160" y1="-24" x2="160" y2="210" stroke="url(#smWebSilk)" stroke-width="1.8" stroke-linecap="round"/>
-                      <line x1="159" y1="4" x2="159" y2="208" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.65" stroke-dasharray="6 9"/>
+                      <line x1="160" y1="-460" x2="160" y2="210" stroke="url(#smWebSilk)" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="159" y1="-440" x2="159" y2="208" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.65" stroke-dasharray="6 9"/>
                       <circle cx="160" cy="210" r="2.5" fill="#FF315B"/>
                     </g>
 
@@ -446,7 +441,8 @@
                         </g>
                       </g>
 
-                      <g class="swinger-torso-group">
+                      <ellipse cx="160" cy="385" rx="9" ry="3.2" fill="#F4F0E8" fill-opacity="0.92" stroke="#FF315B" stroke-width="1"/>
+                        <g class="swinger-torso-group">
                         <g class="swinger-torso">
                           <path d="M144 268 C154 262, 169 264, 173 272 C175 284, 172 300, 168 317 C163 324, 151 324, 146 317 C142 301, 140 282, 144 268 Z" fill="url(#smObsidianMain)"/>
                           <path d="M144 268 C154 262, 169 264, 173 272 L169 283 C161 278, 151 278, 143 283 Z" fill="url(#smCrimsonSuit)"/>
@@ -506,7 +502,7 @@
                   </g>
                 </svg>
                 </div>
-                <div id="hero-gwen" class="hero-char hero-char--gwen is-inactive" data-hero="gwen">
+                <div id="hero-gwen" class="hero-char hero-char--gwen is-inactive drop-waiting" data-hero="gwen">
                   <svg class="hero-swinger-svg hero-gwen-svg" viewBox="0 0 320 520" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <linearGradient id="gwWebSilk" x1="160" y1="0" x2="160" y2="210" gradientUnits="userSpaceOnUse">
@@ -542,15 +538,10 @@
                     </linearGradient>
                   </defs>
 
-                  <g class="gwen-ceiling-anchor" opacity="0.8">
-                    <circle cx="160" cy="2" r="2.4" fill="#FF3B9A"/>
-                    <path d="M148 1 L160 4 L172 1 M154 0 L160 6 L166 0" stroke="#22D3EE" stroke-opacity="0.72" stroke-width="0.95"/>
-                  </g>
-
                   <g class="gwen-pendulum">
                     <g class="gwen-web-group">
-                      <line x1="160" y1="-24" x2="160" y2="210" stroke="url(#gwWebSilk)" stroke-width="1.8" stroke-linecap="round"/>
-                      <line x1="158.9" y1="6" x2="158.9" y2="208" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="0.7" stroke-dasharray="6 9"/>
+                      <line x1="160" y1="-460" x2="160" y2="210" stroke="url(#gwWebSilk)" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="158.9" y1="-440" x2="158.9" y2="208" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="0.7" stroke-dasharray="6 9"/>
                       <circle cx="160" cy="210" r="2.6" fill="#FF3B9A" stroke="#22D3EE" stroke-width="0.8"/>
                     </g>
 
@@ -596,7 +587,8 @@
                       </g>
 
                       <!-- Sculpted Ghost-Spider Torso, Free Arm, Front Leg & Iconic Hooded Mask -->
-                      <g class="gwen-torso-group">
+                      <ellipse cx="160" cy="384" rx="9" ry="3.2" fill="#FFFFFF" fill-opacity="0.95" stroke="#22D3EE" stroke-width="1.1"/>
+                        <g class="gwen-torso-group">
                         <g class="gwen-torso">
                           <!-- White Upper / Black Core Costume Split -->
                           <path d="M145 268 C154 262, 168 264, 172 272 C174 284, 171 299, 167 316 C162 323, 151 323, 146 316 C142 301, 141 282, 145 268 Z" fill="url(#gwBlackSuit)"/>
@@ -668,7 +660,7 @@
                 </div>
               </div>
             </div>
-            <div id="hero-swinger-hint" class="hero-swinger-hint">CLICK MILES FOR WEB THWIP • FULL 180° INVERT LOOP</div>
+            <div id="hero-swinger-hint" class="hero-swinger-hint">CLICK MILES FOR WEB THWIP • EARTH-1610 PERCH</div>
           </div>
         </div>
 
@@ -1734,10 +1726,10 @@
     <div id="modal-content-area"></div>
   </dialog>
 
-  <script src="js/sound.js?v=4.4"></script>
-  <script src="js/background.js?v=4.4"></script>
-  <script src="js/projects.js?v=4.4"></script>
-  <script src="js/terminal.js?v=4.4"></script>
-  <script src="js/app.js?v=4.4"></script>
+  <script src="js/sound.js?v=4.5"></script>
+  <script src="js/background.js?v=4.5"></script>
+  <script src="js/projects.js?v=4.5"></script>
+  <script src="js/terminal.js?v=4.5"></script>
+  <script src="js/app.js?v=4.5"></script>
 </body>
 </html>

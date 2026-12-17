@@ -128,7 +128,7 @@
   window.ThemeManager = ThemeManager;
   ThemeManager.init();
 
-  // --- Spider-Verse 4.4 Dual-Hero Character System (Miles Morales <-> Gwen Stacy) ---
+  // --- Spider-Verse 4.5 Dual-Hero Web-Drop System (One-Time Inverted Entrance) ---
   const DualHeroController = (function () {
     const swingerContainer = document.getElementById('hero-swinger');
     const milesEl = document.getElementById('hero-miles');
@@ -138,35 +138,49 @@
 
     let activeHero = 'miles';
     let switchToken = 0;
-    let switchTimers = [];
+    let actionTimers = [];
+    let settledHero = null;
 
     function clearTimers() {
-      switchTimers.forEach((t) => clearTimeout(t));
-      switchTimers = [];
+      actionTimers.forEach((t) => clearTimeout(t));
+      actionTimers = [];
     }
 
     function targetHeroForTheme(theme) {
       return theme === 'light' ? 'gwen' : 'miles';
     }
 
+    function getEl(hero) {
+      return hero === 'gwen' ? gwenEl : milesEl;
+    }
+
     function updateHint(hero) {
       if (!hintEl) return;
       hintEl.textContent = hero === 'gwen'
-        ? 'CLICK GWEN FOR WEB THWIP • GHOST-SPIDER 180° FLIP'
-        : 'CLICK MILES FOR WEB THWIP • FULL 180° INVERT LOOP';
+        ? 'CLICK GWEN FOR WEB THWIP • GHOST-SPIDER PERCH'
+        : 'CLICK MILES FOR WEB THWIP • EARTH-1610 PERCH';
     }
 
-    function applyClasses(targetEl, otherEl) {
-      if (targetEl) {
-        targetEl.classList.remove('is-inactive', 'is-exiting', 'is-entering');
-        targetEl.classList.add('is-active');
-        targetEl.setAttribute('aria-hidden', 'false');
+    function setWaiting(el, hidden) {
+      if (!el) return;
+      el.classList.remove('is-active', 'drop-entering', 'drop-exiting', 'drop-settled');
+      el.classList.add('drop-waiting');
+      if (hidden) el.classList.add('is-inactive');
+      else el.classList.remove('is-inactive');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    function setSettled(el, otherEl, hero) {
+      if (portalFlash) portalFlash.className = 'dual-hero-portal-flash';
+      if (el) {
+        el.classList.remove('is-inactive', 'drop-waiting', 'drop-entering', 'drop-exiting');
+        el.classList.add('is-active', 'drop-settled');
+        el.setAttribute('aria-hidden', 'false');
       }
       if (otherEl) {
-        otherEl.classList.remove('is-active', 'is-exiting', 'is-entering');
-        otherEl.classList.add('is-inactive');
-        otherEl.setAttribute('aria-hidden', 'true');
+        setWaiting(otherEl, true);
       }
+      settledHero = hero;
     }
 
     function syncImmediate(theme) {
@@ -174,15 +188,86 @@
       const target = targetHeroForTheme(theme || ThemeManager.get());
       activeHero = target;
       if (swingerContainer) swingerContainer.setAttribute('data-active-hero', target);
-      if (portalFlash) portalFlash.className = 'dual-hero-portal-flash';
-      applyClasses(target === 'gwen' ? gwenEl : milesEl, target === 'gwen' ? milesEl : gwenEl);
       updateHint(target);
+      setSettled(getEl(target), getEl(target === 'gwen' ? 'miles' : 'gwen'), target);
+    }
+
+    function prepareInitialWaiting(theme) {
+      clearTimers();
+      const target = targetHeroForTheme(theme || ThemeManager.get());
+      activeHero = target;
+      settledHero = null;
+      if (swingerContainer) swingerContainer.setAttribute('data-active-hero', target);
+      updateHint(target);
+      if (prefersReducedMotion) {
+        setSettled(getEl(target), getEl(target === 'gwen' ? 'miles' : 'gwen'), target);
+      } else {
+        setWaiting(milesEl, target !== 'miles');
+        setWaiting(gwenEl, target !== 'gwen');
+      }
+    }
+
+    function startDropEntrance(target) {
+      const incomingEl = getEl(target);
+      const otherEl = getEl(target === 'gwen' ? 'miles' : 'gwen');
+      if (!incomingEl) return;
+
+      clearTimers();
+      switchToken += 1;
+      const myToken = switchToken;
+
+      activeHero = target;
+      settledHero = null;
+      if (swingerContainer) swingerContainer.setAttribute('data-active-hero', target);
+      updateHint(target);
+
+      setWaiting(otherEl, true);
+
+      if (prefersReducedMotion) {
+        setSettled(incomingEl, otherEl, target);
+        return;
+      }
+
+      // Reset cleanly to top above viewport, force reflow, run 1.45s one-shot upside-down descent
+      incomingEl.classList.remove('is-inactive', 'is-active', 'drop-exiting', 'drop-settled');
+      incomingEl.classList.add('drop-waiting');
+      void incomingEl.offsetWidth;
+      incomingEl.classList.remove('drop-waiting');
+      incomingEl.classList.add('drop-entering');
+      incomingEl.setAttribute('aria-hidden', 'false');
+
+      const finishDrop = () => {
+        if (myToken !== switchToken) return;
+        setSettled(incomingEl, otherEl, target);
+      };
+
+      const onEnd = (ev) => {
+        if (ev.target === incomingEl && ev.animationName === 'webDropDescend45') {
+          incomingEl.removeEventListener('animationend', onEnd);
+          finishDrop();
+        }
+      };
+      incomingEl.addEventListener('animationend', onEnd);
+
+      // Watchdog ensures drop-settled applies cleanly if animationend doesn't fire
+      actionTimers.push(setTimeout(() => {
+        incomingEl.removeEventListener('animationend', onEnd);
+        finishDrop();
+      }, 1520));
+    }
+
+    function triggerInitialEntrance() {
+      const target = targetHeroForTheme(ThemeManager.get());
+      if (settledHero === target) return;
+      const el = getEl(target);
+      if (el && el.classList.contains('drop-entering')) return;
+      startDropEntrance(target);
     }
 
     function switchTo(theme) {
       const target = targetHeroForTheme(theme);
       if (!milesEl || !gwenEl) return;
-      if (prefersReducedMotion || target === activeHero) {
+      if (prefersReducedMotion) {
         syncImmediate(theme);
         return;
       }
@@ -190,20 +275,22 @@
       clearTimers();
       switchToken += 1;
       const myToken = switchToken;
-      const incomingEl = target === 'gwen' ? gwenEl : milesEl;
-      const outgoingEl = target === 'gwen' ? milesEl : gwenEl;
+      const incomingEl = getEl(target);
+      const outgoingEl = getEl(target === 'gwen' ? 'miles' : 'gwen');
 
       activeHero = target;
+      settledHero = null;
       if (swingerContainer) swingerContainer.setAttribute('data-active-hero', target);
       updateHint(target);
 
-      // 1. Outgoing hero releases web and swings out; incoming stays hidden briefly
-      outgoingEl.classList.remove('is-active', 'is-entering', 'is-inactive');
-      outgoingEl.classList.add('is-exiting');
-      incomingEl.classList.remove('is-active', 'is-exiting', 'is-entering');
-      incomingEl.classList.add('is-inactive');
+      // 1. Outgoing hero gently releases web & exits upward out of hero
+      if (outgoingEl && !outgoingEl.classList.contains('is-inactive')) {
+        outgoingEl.classList.remove('is-active', 'drop-settled', 'drop-entering', 'drop-waiting');
+        outgoingEl.classList.add('drop-exiting');
+        outgoingEl.setAttribute('aria-hidden', 'true');
+      }
+      setWaiting(incomingEl, true);
 
-      // 2. Dimensional portal flash (pink/cyan for Gwen, crimson/violet for Miles)
       if (portalFlash) {
         portalFlash.className = `dual-hero-portal-flash ${target === 'miles' ? 'portal-to-miles' : ''}`;
         void portalFlash.offsetWidth;
@@ -213,34 +300,25 @@
         window.SoundEngine.swing();
       }
 
-      // 3. Incoming hero swings into active hero position mid-portal
-      switchTimers.push(setTimeout(() => {
+      // 2. After exit clears (~280ms), hide outgoing and trigger incoming hero's 1-time web-drop descent
+      actionTimers.push(setTimeout(() => {
         if (myToken !== switchToken) return;
-        outgoingEl.classList.remove('is-exiting', 'is-active', 'is-entering');
-        outgoingEl.classList.add('is-inactive');
-        outgoingEl.setAttribute('aria-hidden', 'true');
-
-        incomingEl.classList.remove('is-inactive', 'is-exiting', 'is-active');
-        incomingEl.classList.add('is-entering');
-        incomingEl.setAttribute('aria-hidden', 'false');
-      }, 210));
-
-      // 4. Settle cleanly into continuous active acrobatic loop (watchdog guarantee)
-      switchTimers.push(setTimeout(() => {
-        if (myToken !== switchToken) return;
-        syncImmediate(theme);
-      }, 760));
+        setWaiting(outgoingEl, true);
+        startDropEntrance(target);
+      }, 280));
     }
 
-    syncImmediate(ThemeManager.get());
+    prepareInitialWaiting(ThemeManager.get());
     window.addEventListener('themechange', (e) => {
       switchTo(e?.detail?.theme || ThemeManager.get());
     });
 
     return {
       syncImmediate,
+      triggerInitialEntrance,
       switchTo,
-      getActiveHero: () => activeHero
+      getActiveHero: () => activeHero,
+      isSettled: () => Boolean(settledHero && settledHero === activeHero)
     };
   })();
 
@@ -339,6 +417,10 @@
       if (window.BackgroundEngine) {
         window.BackgroundEngine.triggerPulse();
       }
+      // Drop hero in smoothly right after intro exits (never duplicates already-settled character)
+      if (window.DualHeroController && !window.DualHeroController.isSettled()) {
+        setTimeout(() => window.DualHeroController.triggerInitialEntrance(), 120);
+      }
     }
 
     function replay() {
@@ -373,6 +455,7 @@
         introOverlay.classList.add('intro-hidden', 'intro-gone');
         introOverlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('intro-locked');
+        requestAnimationFrame(() => window.DualHeroController?.triggerInitialEntrance());
       } else {
         introOverlay.classList.remove('intro-hidden', 'intro-gone');
         document.body.classList.add('intro-locked');
@@ -762,8 +845,7 @@
         w.style.setProperty('--web-py', `${(ny * -10).toFixed(1)}px`);
       });
       if (heroSwinger) {
-        heroSwinger.style.setProperty('--swinger-px', `${(nx * 14).toFixed(1)}px`);
-        heroSwinger.style.setProperty('--swinger-tilt', `${(nx * -2.4).toFixed(2)}deg`);
+        heroSwinger.style.setProperty('--swinger-px', `${(nx * 5).toFixed(1)}px`);
       }
     }, { passive: true });
 
@@ -831,9 +913,15 @@
     }
   };
 
+  let thwipResetTimer = null;
   if (heroSwinger) {
     heroSwinger.addEventListener('click', () => {
       fireSensePulse(heroSwinger, true);
+      heroSwinger.classList.remove('thwip-firing');
+      void heroSwinger.offsetWidth;
+      heroSwinger.classList.add('thwip-firing');
+      clearTimeout(thwipResetTimer);
+      thwipResetTimer = setTimeout(() => heroSwinger.classList.remove('thwip-firing'), 720);
       const isGwen = DualHeroController.getActiveHero() === 'gwen';
       window.showToast(isGwen ? 'GHOST-WEB THWIP FIRED // EARTH-65' : 'WEB THWIP FIRED // EARTH-1610', 1800);
     });
