@@ -118,9 +118,16 @@
 @keyframes webDropDescend45 {
   0%   { opacity: 0; transform: translate3d(0, -520px, 0); }
   12%  { opacity: 1; transform: translate3d(0, -400px, 0); }
-  66%  { opacity: 1; transform: translate3d(0, 18px, 0); }
-  84%  { opacity: 1; transform: translate3d(0, -6px, 0); }
+  68%  { opacity: 1; transform: translate3d(0, 14px, 0); }
+  86%  { opacity: 1; transform: translate3d(0, -4px, 0); }
   100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes webDropSwing47 {
+  0%   { transform: rotate(-5.5deg); }
+  56%  { transform: rotate(2.8deg); }
+  82%  { transform: rotate(-1.1deg); }
+  100% { transform: rotate(0deg); }
 }
 
 @keyframes webTensionDrop45 {
@@ -148,16 +155,17 @@
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(160deg); }
 }
 
-/* Extremely subtle vertical breathing / web elasticity while settled inverted (NO swinging) */
+/* Slow continuous pendulum sway + gentle vertical breathing while hanging upside down */
 @keyframes heroIdleBreath45 {
   0%, 100% { transform: translateY(0px); }
   50%      { transform: translateY(2.2px); }
 }
 
-@keyframes milesGentleHang46 {
+@keyframes vinylPendulumIdle47 {
   0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(-0.75deg); }
-  70%      { transform: rotate(0.75deg); }
+  25%      { transform: rotate(-3.4deg); }
+  50%      { transform: rotate(0deg); }
+  75%      { transform: rotate(3.4deg); }
 }
 
 @keyframes milesLegsBounce46 {
@@ -187,14 +195,10 @@
 .delay-3 { transition-delay: 0.24s; }
 .delay-4 { transition-delay: 0.32s; }
 
-/* Permanent Upside-Down Hanging Pose Geometry */
-.hero-miles-vinyl-svg .swinger-acrobat {
+/* Permanent Upside-Down Hanging Pose Geometry (both sculpted directly upside down) */
+.hero-miles-vinyl-svg .swinger-acrobat,
+.hero-gwen-vinyl-svg .gwen-acrobat {
   transform: none;
-}
-.gwen-acrobat {
-  transform-box: view-box;
-  transform-origin: 160px 298px;
-  transform: rotate(-180deg);
 }
 .swinger-flip-arcs,
 .gwen-flip-arcs {
@@ -231,33 +235,40 @@
   .marquee-track--forward { animation: marqueeScroll43 26s linear infinite; }
   .motion-marquee-band:hover .marquee-track--forward { animation-play-state: paused; }
 
-  /* One-Time Upside-Down Web-Drop Entrance & Exit (Miles 1.05s = -0.4s | Gwen 1.45s) */
+  /* Fast One-Time Upside-Down Web-Drop Entrance & Exit (Miles 0.65s = -0.4s | Gwen 1.05s = -0.4s) */
   .hero-char.drop-entering {
-    animation: webDropDescend45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    animation: webDropDescend45 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
     will-change: transform, opacity;
   }
   .hero-char--miles.drop-entering {
-    animation-duration: 1.05s;
+    animation-duration: 0.65s;
+  }
+  .hero-char.drop-entering .swinger-pendulum,
+  .hero-char.drop-entering .gwen-pendulum {
+    transform-box: view-box;
+    transform-origin: 160px 56px;
+    animation: webDropSwing47 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+  .hero-char--miles.drop-entering .swinger-pendulum {
+    animation-duration: 0.65s;
   }
   .hero-char.drop-entering .swinger-web-group,
   .hero-char.drop-entering .gwen-web-group {
     transform-box: view-box;
-    transform-origin: 160px 210px;
-    animation: webTensionDrop45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    transform-origin: 160px 56px;
+    animation: webTensionDrop45 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
   .hero-char--miles.drop-entering .swinger-web-group {
-    transform-origin: 160px 56px;
-    animation-duration: 1.05s;
+    animation-duration: 0.65s;
   }
   .hero-char.drop-entering .swinger-free-arm,
   .hero-char.drop-entering .gwen-free-arm {
     transform-box: view-box;
-    transform-origin: 143px 274px;
-    animation: heroDropArmSettle45 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    transform-origin: 184px 274px;
+    animation: heroDropArmSettle45 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
   .hero-char--miles.drop-entering .swinger-free-arm {
-    transform-origin: 184px 274px;
-    animation-duration: 1.05s;
+    animation-duration: 0.65s;
   }
 
   .hero-char.drop-exiting {
@@ -265,16 +276,23 @@
     will-change: transform, opacity;
   }
 
-  /* Gentle Non-Swinging Hanging Idle After Entrance */
+  /* Slow Continuous Pendulum Swing + Web Flutter After Entrance */
   .hero-char--miles.drop-settled .swinger-pendulum {
     transform-box: view-box;
     transform-origin: 160px 56px;
-    animation: milesGentleHang46 8.2s ease-in-out infinite;
+    animation: vinylPendulumIdle47 7.8s ease-in-out infinite;
   }
-  .hero-char--miles.drop-settled .miles-bent-legs {
+  .hero-char--gwen.drop-settled .gwen-pendulum {
+    transform-box: view-box;
+    transform-origin: 160px 56px;
+    animation: vinylPendulumIdle47 8.4s ease-in-out infinite;
+  }
+  .hero-char--miles.drop-settled .miles-bent-legs,
+  .hero-char--gwen.drop-settled .gwen-bent-legs {
     animation: milesLegsBounce46 4.8s ease-in-out infinite;
   }
-  .hero-char--miles.drop-settled .miles-web-ripple {
+  .hero-char--miles.drop-settled .miles-web-ripple,
+  .hero-char--gwen.drop-settled .gwen-web-ripple {
     animation: milesWebRipple46 3.8s ease-in-out infinite;
   }
   .hero-char.drop-settled .swinger-torso-group,
@@ -283,14 +301,10 @@
   }
 
   /* Click-triggered thwip shot only */
-  .hero-swinger.thwip-firing .hero-char--miles.drop-settled .swinger-thwip-shot {
-    transform-box: view-box;
-    transform-origin: 215px 308px;
-    animation: thwipClickShot45 0.68s var(--ease-out-expo) 1 forwards;
-  }
+  .hero-swinger.thwip-firing .hero-char--miles.drop-settled .swinger-thwip-shot,
   .hero-swinger.thwip-firing .hero-char--gwen.drop-settled .gwen-thwip-shot {
     transform-box: view-box;
-    transform-origin: 160px 204px;
+    transform-origin: 215px 308px;
     animation: thwipClickShot45 0.68s var(--ease-out-expo) 1 forwards;
   }
 
@@ -323,13 +337,19 @@
 .motion-paused .web-strand,
 .motion-paused .marquee-track--forward,
 .motion-paused .hero-char--miles.drop-settled .swinger-pendulum,
+.motion-paused .hero-char--gwen.drop-settled .gwen-pendulum,
 .motion-paused .hero-char--miles.drop-settled .miles-bent-legs,
+.motion-paused .hero-char--gwen.drop-settled .gwen-bent-legs,
 .motion-paused .hero-char--miles.drop-settled .miles-web-ripple,
+.motion-paused .hero-char--gwen.drop-settled .gwen-web-ripple,
 .motion-paused .hero-char.drop-settled .swinger-torso-group,
 .motion-paused .hero-char.drop-settled .gwen-torso-group,
 .swinger-offscreen .hero-char--miles.drop-settled .swinger-pendulum,
+.swinger-offscreen .hero-char--gwen.drop-settled .gwen-pendulum,
 .swinger-offscreen .hero-char--miles.drop-settled .miles-bent-legs,
+.swinger-offscreen .hero-char--gwen.drop-settled .gwen-bent-legs,
 .swinger-offscreen .hero-char--miles.drop-settled .miles-web-ripple,
+.swinger-offscreen .hero-char--gwen.drop-settled .gwen-web-ripple,
 .swinger-offscreen .hero-char.drop-settled .swinger-torso-group,
 .swinger-offscreen .hero-char.drop-settled .gwen-torso-group {
   animation-play-state: paused !important;
@@ -346,8 +366,11 @@
   .collision-portal-backdrop,
   .marquee-track--forward,
   .hero-char--miles.drop-settled .swinger-pendulum,
+  .hero-char--gwen.drop-settled .gwen-pendulum,
   .hero-char--miles.drop-settled .miles-bent-legs,
+  .hero-char--gwen.drop-settled .gwen-bent-legs,
   .hero-char--miles.drop-settled .miles-web-ripple,
+  .hero-char--gwen.drop-settled .gwen-web-ripple,
   .hero-char.drop-settled .swinger-torso-group,
   .hero-char.drop-settled .gwen-torso-group { animation: none !important; }
 }

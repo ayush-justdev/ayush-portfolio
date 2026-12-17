@@ -157,8 +157,8 @@
     function updateHint(hero) {
       if (!hintEl) return;
       hintEl.textContent = hero === 'gwen'
-        ? 'CLICK GWEN FOR WEB THWIP • GHOST-SPIDER PERCH'
-        : 'CLICK MILES FOR WEB THWIP • EARTH-1610 PERCH';
+        ? 'CLICK GWEN FOR WEB THWIP • GHOST-SPIDER SWING'
+        : 'CLICK MILES FOR WEB THWIP • EARTH-1610 SWING';
     }
 
     function setWaiting(el, hidden) {
@@ -228,7 +228,7 @@
         return;
       }
 
-      // Reset cleanly to top above viewport, force reflow, run 1.45s one-shot upside-down descent
+      // Reset cleanly to top above viewport, force reflow, run fast one-shot upside-down descent (-0.4s)
       incomingEl.classList.remove('is-inactive', 'is-active', 'drop-exiting', 'drop-settled');
       incomingEl.classList.add('drop-waiting');
       void incomingEl.offsetWidth;
@@ -250,8 +250,8 @@
       incomingEl.addEventListener('animationend', onEnd);
 
       // Watchdog ensures drop-settled applies cleanly if animationend doesn't fire
-      // Miles 1.05s (-0.4s faster drop), Gwen 1.45s
-      const watchdogMs = target === 'miles' ? 1120 : 1520;
+      // Miles 0.65s (-0.4s faster drop), Gwen 1.05s (-0.4s faster drop)
+      const watchdogMs = target === 'miles' ? 720 : 1120;
       actionTimers.push(setTimeout(() => {
         incomingEl.removeEventListener('animationend', onEnd);
         finishDrop();
