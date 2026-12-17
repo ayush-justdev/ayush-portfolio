@@ -250,10 +250,12 @@
       incomingEl.addEventListener('animationend', onEnd);
 
       // Watchdog ensures drop-settled applies cleanly if animationend doesn't fire
+      // Miles 1.05s (-0.4s faster drop), Gwen 1.45s
+      const watchdogMs = target === 'miles' ? 1120 : 1520;
       actionTimers.push(setTimeout(() => {
         incomingEl.removeEventListener('animationend', onEnd);
         finishDrop();
-      }, 1520));
+      }, watchdogMs));
     }
 
     function triggerInitialEntrance() {
